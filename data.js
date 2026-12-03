@@ -259,6 +259,8 @@ const I18N = {
     a_arp8:'arpegio en corcheas', a_bass:'bajo simplificado', a_none:'ritmo original del estilo',
     footer:'Hecho para Luis Fader · todo se genera en tu navegador',
     roman:'Grado',
+    toEditor:'Abrir en el editor MIDI', toEditorHint:'Pasa la canción (melodía, acordes, bajo y batería) a Luis Fader Música Compositor para cambiar notas, agregar pistas o escribirla en partitura.',
+    editorOffline:'Se descargó el archivo .mid. Abrilo en el editor MIDI con «Abrir .mid» (el envío directo funciona en la página publicada).',
     bank:'Banco de sonidos', bankReal:'Grabado (instrumentos reales)', bankSynth:'Sintetizado (clásico)', kit:'Kit',
     loadingSounds:'Cargando sonidos…', soundsReady:'Sonidos grabados listos', soundsFail:'No se pudieron cargar algunos sonidos grabados; se usa el sintetizador.'
   },
@@ -292,6 +294,8 @@ const I18N = {
     a_arp8:'арпеджио восьмыми', a_bass:'упрощённый бас', a_none:'исходный ритм стиля',
     footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере',
     roman:'Ступень',
+    toEditor:'Открыть в MIDI-редакторе', toEditorHint:'Передаёт песню (мелодию, аккорды, бас и ударные) в Luis Fader Музыка Композитор, чтобы менять ноты, добавлять дорожки или записать её нотами.',
+    editorOffline:'Файл .mid скачан. Откройте его в MIDI-редакторе через «Открыть .mid» (прямая передача работает на опубликованной странице).',
     bank:'Банк звуков', bankReal:'Записанные (настоящие инструменты)', bankSynth:'Синтезированные (классика)', kit:'Набор',
     loadingSounds:'Загружаю звуки…', soundsReady:'Записанные звуки готовы', soundsFail:'Не удалось загрузить часть записанных звуков; используется синтезатор.'
   }

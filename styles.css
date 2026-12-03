@@ -87,6 +87,10 @@ canvas{display:block}
 .progress{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut)}
 .pbar{flex:0 0 160px;height:8px;border-radius:8px;background:var(--bg2);overflow:hidden}
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .2s}
+.editorBox{margin-top:4px;padding-top:12px;border-top:1px dashed var(--line)}
+.editorBox .hint{margin:8px 0 0}
+.editor{border:1px solid var(--sky);background:rgba(124,198,254,.12);padding:11px 16px;border-radius:11px;font-weight:750}
+.editor:hover{background:rgba(124,198,254,.22)}
 .result{margin-top:14px;padding:14px;border-radius:14px;background:var(--bg2);border:1px solid var(--gold);display:flex;flex-direction:column;gap:10px}
 .result .btnRow{margin:0}
 .resName{font-weight:650;word-break:break-all}

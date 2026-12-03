@@ -337,6 +337,51 @@ $('expMidi').addEventListener('click',()=>{
 });
 $('ending').addEventListener('change',e=>{S.ending=e.target.checked;hideResult();saveState();});
 
+
+/* -------------- enviar al editor MIDI (luisfader.github.io/midi) -------------- */
+const EDITOR_URL='../midi/';
+const MIDI_PPQ=96;                       // resolución del editor: 24 tics por semicorchea
+const KEY_FIFTHS=[0,-5,2,-3,4,-1,6,1,-4,3,-2,5];  // armadura de la tonalidad mayor de cada nota
+const KIT_GM={'acoustic-kit':0,Kit3:8,Kit8:0,LINN:24,CR78:25,Techno:24,Stark:24,R8:0,KPR77:25,'4OP-FM':24};
+const STYLE_KIT_GM={brush:40,e808:25,electro:24};
+function editorSong(){
+  const st=styleById(S.style);
+  const extra=S.ending?genEnding(S,st,GEN):null;
+  const tick=x=>Math.max(0,Math.round(x*MIDI_PPQ/4));
+  const tracks=[];
+  for(const t of TRACKS){
+    const tr=S.tracks[t];const list=[...GEN[t],...(extra?extra[t]:[])];
+    const notes=list.map(n=>{
+      const on=tick(n.t);
+      if(t==='drums')return{p:GM_DRUM[n.k],t:on,d:24,v:Math.max(1,Math.min(127,Math.round(n.v*110)+10))};
+      return{p:n.p,t:on,d:Math.max(6,tick(n.t+n.d)-on),v:Math.max(1,Math.min(127,Math.round(n.v*110)+10))};
+    }).filter(n=>n.p>=21&&n.p<=108);
+    const vol=Math.round(Math.min(1,tr.vol)*110)+10;
+    if(t==='drums'){
+      const kit=tr.kit==='synth'?(STYLE_KIT_GM[st.kit]||0):(KIT_GM[tr.kit]||0);
+      tracks.push({name:T('drums'),prog:0,kit,drum:true,vol,mute:!!tr.mute,solo:false,notes});
+    }else tracks.push({name:`${T(t)} · ${instName(tr.inst)}`,prog:gmProgram(tr.inst),drum:false,vol,mute:!!tr.mute,solo:false,notes});
+  }
+  const pc=S.mode==='minor'?(S.key+3)%12:S.key;
+  return{title:`${styleName(st)} · ${KEY_NAMES[S.lang][S.key]} ${T(S.mode).toLowerCase()}`,bpm:S.bpm,num:4,
+    bars:S.bars+(S.ending?1:0),key:KEY_FIFTHS[pc],tracks,from:'gran-compositor'};
+}
+$('toEditor').addEventListener('click',()=>{
+  const song=editorSong();
+  const sameSite=/github\.io$|^localhost$|^127\./.test(location.hostname);
+  if(sameSite){
+    try{localStorage.setItem('midi-fader-cancion',JSON.stringify(song));}catch(e){}
+    if(player.playing)player.stop();
+    location.href=EDITOR_URL;
+  }else{
+    // fuera del sitio publicado no se comparte el almacenamiento: se baja el .mid
+    const names={melody:T('melody'),comp:T('comp'),bass:T('bass'),drums:T('drums')};
+    S.ending=$('ending').checked;
+    download(buildMidi(S,GEN,S.ending?genEnding(S,styleById(S.style),GEN):null,names,T('appName')),`${fileBase()}.mid`);
+    alert(T('editorOffline'));
+  }
+});
+
 /* --------------------------- idioma --------------------------- */
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;saveState();applyLang();}));
 

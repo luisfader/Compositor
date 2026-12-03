@@ -16,6 +16,11 @@ Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia
 ## Cómo usar
 1. Elegí un estilo. 2. Elegí tonalidad y tempo. 3. Cambiá los acordes. 4. ▶ Escuchá y usá 🎲 para cambiar una pista. 5. Tocá «Crear MP3» y después «Descargar» o «Enviar a otra app».
 
+## Editor MIDI
+El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)
+a [Luis Fader Música Compositor](https://luisfader.github.io/midi/) para cambiar notas, agregar pistas o verla en partitura.
+Funciona en las páginas publicadas (las dos están en `luisfader.github.io`); fuera de ahí se descarga el `.mid` para abrirlo a mano.
+
 ## Banco de sonidos
 La app usa **instrumentos grabados** (piano, guitarras, violín, trompeta, tuba, gaita, acordeón, coro…) y **kits de batería grabados**.
 Se cargan solos según el estilo; si no se pueden cargar, suena el sintetizador. En «Pistas» se puede elegir *Grabado* o *Sintetizado* y el kit de batería.
