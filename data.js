@@ -78,6 +78,12 @@ const STYLES = [
     comp:{type:'block',inst:'pluck',hits:[[2,1,.85],[6,1,.85],[10,1,.85],[14,1,.85]],legato:.7},
     bass:{inst:'synthBass',pat:[[0,2,'R'],[3,1,'R'],[4,2,'5'],[8,2,'R'],[11,1,'R'],[12,2,'5'],[14,2,'8']]},
     mel:{inst:'squareLead',density:.65,oct:74,min:1,scale:'diatonic',legato:.85}},
+  { id:'cuarteto', es:'Cuarteto argentino', ru:'Аргентинский куартето', icon:'🎉', bpm:128, mode:'major', flavor:'triad', kit:'acoustic',
+    progs:[['I','V7','V7','I'],['I','IV','V7','I'],['vi','IV','V7','I'],['I','I7','IV','V7']],
+    drums:{K:'x...x...x...x...',S:'....x.......x...',G:'x.x.x.x.x.x.x.x.',R:'..x...x...x...x.'}, fill:true, crash:true, drumVol:.85,
+    comp:{type:'block',inst:'piano',hits:[[2,1,.9],[6,1,.85],[10,1,.9],[14,1,.85]],legato:.7},
+    bass:{inst:'fingerBass',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
+    mel:{inst:'accordion',density:.6,oct:72,min:1,scale:'diatonic',legato:.9}},
 
   { id:'hiphop', es:'Hip-Hop', ru:'Хип-хоп', icon:'🧢', bpm:90, mode:'minor', flavor:'seventh', kit:'boombap',
     progs:[['i','VI','iv','V'],['i7','iv7','i7','V7'],['i','VII','VI','VII']],

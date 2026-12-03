@@ -1,16 +1,16 @@
 # 🎼 Luis Fader Gran Compositor · Луис Фадер Великий Композитор
 
 **ES** — Generador de música en el navegador: **melodía, acompañamiento (acordes), bajo y batería**.
-23 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
+24 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
 Español y ruso.
 
 **RU** — Генератор музыки в браузере: **мелодия, аккомпанемент (аккорды), бас и ударные**.
-23 стиля, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
+24 стиля, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
 Испанский и русский языки.
 
 ## Estilos / Стили
 Pop · Rock · Balada · Jazz (swing) · Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
-Cumbia tropical argentina · Cumbia villera · Hip-Hop · Trap · Reggae · Lo-fi · Nu metal · Rap misterioso · Rap misterioso 2 ·
+Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Hip-Hop · Trap · Reggae · Lo-fi · Nu metal · Rap misterioso · Rap misterioso 2 ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia
 
 ## Cómo usar
