@@ -137,6 +137,18 @@ function cadenceRhythm(r,minLen){
   return pick(r,opts).map(x=>x.slice());
 }
 
+/* compás de 12/8 (tonada, celta): lleva la melodía a corcheas de tresillo */
+const TRI=4/3;
+function toTriplets(notes){
+  const out=[];let last=-1;
+  for(const n of notes){
+    const s=Math.round(n.s/TRI)*TRI;if(s<=last+1e-6||s>=16)continue;
+    out.push({s,d:Math.max(TRI,Math.round(n.d/TRI)*TRI),p:n.p});last=s;
+  }
+  for(let i=0;i<out.length-1;i++)out[i].d=Math.min(out[i].d,out[i+1].s-out[i].s);
+  return out;
+}
+
 function genMelody(song,st,seed){
   const r=mulberry32(seed);
   const minLen=melMinLen(st,song.bpm);
@@ -196,7 +208,7 @@ function genMelody(song,st,seed){
         });
       }
       store[ph][k]=notes;
-      for(const n of notes){
+      for(const n of (st.tri?toTriplets(notes):notes)){
         const strong=n.s%4===0;
         out.push({t:bar*16+n.s+swingOff(n.s,st.swing),d:n.d*st.mel.legato,p:n.p,v:(strong?.9:.75)+(r()-.5)*.1});
       }
@@ -310,7 +322,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','rapmist2','numetal','electrotango'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','rapmist2','numetal','electrotango','reggaetonit'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
@@ -371,6 +383,7 @@ const INST={
   violin:{osc:[{t:'sawtooth',det:-3},{t:'sawtooth',det:3}],a:.1,d:.3,s:.85,r:.25,f:{f:2100,track:.6,q:2},vib:{rate:5.8,depth:18,delay:.2},g:.16,gm:40},
   bell:{osc:[{t:'sine'}],fm:{ratio:3.5,index:2.5,dec:1},a:.002,d:2.4,s:0,r:.6,g:.33,gm:14},
   musicBox:{osc:[{t:'sine'},{t:'sine',o:2,g:.2}],fm:{ratio:5,index:1.2,dec:.4},a:.001,d:1.8,s:0,r:.5,g:.32,gm:10},
+  balalaika:{osc:[{t:'sawtooth'},{t:'triangle',o:1,g:.35}],a:.001,d:.55,s:.05,r:.1,f:{f:1400,track:1.2,env:4500,dec:.08,q:2.5},trem:{rate:14,depth:.35},g:.3,gm:105},
   marimba:{osc:[{t:'sine'},{t:'sine',o:2,g:.12}],fm:{ratio:4,index:1.2,dec:.05},a:.001,d:.5,s:0,r:.1,g:.5,gm:12},
   fingerBass:{osc:[{t:'triangle'},{t:'sawtooth',g:.35}],a:.005,d:.9,s:.45,r:.08,f:{f:300,track:.8,env:900,dec:.12,q:1},g:.6,gm:33},
   pickBass:{osc:[{t:'sawtooth'},{t:'square',g:.3}],a:.002,d:.7,s:.5,r:.06,f:{f:500,track:.8,env:2000,dec:.1,q:2},g:.4,gm:34},

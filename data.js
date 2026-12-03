@@ -79,20 +79,6 @@ const STYLES = [
     bass:{inst:'synthBass',pat:[[0,2,'R'],[3,1,'R'],[4,2,'5'],[8,2,'R'],[11,1,'R'],[12,2,'5'],[14,2,'8']]},
     mel:{inst:'squareLead',density:.65,oct:74,min:1,scale:'diatonic',legato:.85}},
 
-  { id:'disco', es:'Disco', ru:'Диско', icon:'🪩', bpm:120, mode:'minor', flavor:'seventh', kit:'electro',
-    progs:[['i','iv','VII','III'],['i7','iv7','i7','iv7'],['VI','VII','i','i']],
-    drums:{K:'x...x...x...x...',S:'....x.......x...',H:'x...x...x...x...',O:'..x...x...x...x.'}, fill:true, crash:true,
-    comp:{type:'block',inst:'strings',hits:[[0,6,.8],[6,2,.7],[8,6,.8],[14,2,.7]]},
-    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'8'],[4,2,'R'],[6,2,'8'],[8,2,'R'],[10,2,'8'],[12,2,'R'],[14,2,'8']]},
-    mel:{inst:'synthLead',density:.55,oct:72,min:1,scale:'diatonic',legato:.85}},
-
-  { id:'house', es:'House', ru:'Хаус', icon:'🎧', bpm:124, mode:'minor', flavor:'seventh', kit:'electro',
-    progs:[['i','VI','III','VII'],['i7','iv7','VI','V'],['i7','i7','iv7','iv7']],
-    drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'.x.x.x.x.x.x.x.x'}, fill:false, crash:true,
-    comp:{type:'block',inst:'piano',hits:[[2,2,.85],[6,1,.7],[10,2,.85],[13,2,.7]]},
-    bass:{inst:'synthBass',pat:[[2,2,'R'],[6,2,'R'],[10,2,'R'],[14,2,'8']]},
-    mel:{inst:'pluck',density:.5,oct:74,min:1,scale:'diatonic',legato:.8}},
-
   { id:'hiphop', es:'Hip-Hop', ru:'Хип-хоп', icon:'🧢', bpm:90, mode:'minor', flavor:'seventh', kit:'boombap',
     progs:[['i','VI','iv','V'],['i7','iv7','i7','V7'],['i','VII','VI','VII']],
     drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.45,g:16}, fill:false, adapt16:true,
@@ -107,20 +93,6 @@ const STYLES = [
     bass:{inst:'bass808',pat:[[0,6,'R'],[6,4,'R'],[10,6,'5']]},
     mel:{inst:'bell',density:.45,oct:74,min:2,scale:'diatonic',legato:.9}},
 
-  { id:'blues', es:'Blues', ru:'Блюз', icon:'🎺', bpm:88, mode:'major', flavor:'triad', kit:'acoustic',
-    progs:[['I7','IV7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','V7'],['I7','I7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','I7']],
-    drums:{K:'x.......x.......',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:1,g:8}, fill:true, crash:true,
-    comp:{type:'block',inst:'organ',hits:[[0,2,.8],[2,2,.6],[4,2,.8],[6,2,.6],[8,2,.8],[10,2,.6],[12,2,.8],[14,2,.6]],legato:.8},
-    bass:{inst:'fingerBass',pat:[[0,2,'R'],[2,2,'3'],[4,2,'5'],[6,2,'6'],[8,2,'b7'],[10,2,'6'],[12,2,'5'],[14,2,'3']]},
-    mel:{inst:'sax',density:.5,oct:70,min:2,scale:'blues',legato:.9}},
-
-  { id:'country', es:'Country', ru:'Кантри', icon:'🤠', bpm:110, mode:'major', flavor:'triad', kit:'brush',
-    progs:[['I','IV','I','V'],['I','IV','V','I'],['I','V','IV','I']],
-    drums:{K:'x.......x.......',S:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:false,
-    comp:{type:'strum',inst:'steel',hits:[[4,3,.8],[6,1,.55],[12,3,.8],[14,1,.55]]},
-    bass:{inst:'fingerBass',pat:[[0,4,'R'],[8,4,'5']]},
-    mel:{inst:'violin',density:.55,oct:72,min:1,scale:'penta',legato:.9}},
-
   { id:'reggae', es:'Reggae', ru:'Регги', icon:'🦁', bpm:76, mode:'major', flavor:'triad', kit:'soft',
     progs:[['I','IV','V','IV'],['vi','IV','I','V'],['I','I','IV','IV']],
     drums:{K:'........x.......',R:'........x.......',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.25,g:16}, fill:true, crash:false,
@@ -128,26 +100,12 @@ const STYLES = [
     bass:{inst:'fingerBass',pat:[[2,2,'R'],[4,3,'R'],[8,2,'5'],[10,2,'8'],[12,4,'5']]},
     mel:{inst:'brass',density:.45,oct:70,min:1,scale:'diatonic',legato:.9}},
 
-  { id:'synthwave', es:'Synthwave', ru:'Синтвейв', icon:'🌆', bpm:100, mode:'minor', flavor:'triad', kit:'electro',
-    progs:[['i','VI','III','VII'],['VI','VII','i','i'],['i','iv','VI','VII']],
-    drums:{K:'x...x...x...x...',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
-    comp:{type:'arp',inst:'pluck',grid:1,seq:[0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]},
-    bass:{inst:'synthBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'8']]},
-    mel:{inst:'synthLead',density:.45,oct:72,min:2,scale:'diatonic',legato:.95}},
-
   { id:'lofi', es:'Lo-fi', ru:'Лоу-фай', icon:'☕', bpm:80, mode:'major', flavor:'seventh', kit:'lofi',
     progs:[['IV','iii','ii','I'],['ii','V7','I','vi'],['I','vi','ii','V7']],
     drums:{K:'x.....x...x.....',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.6,g:16}, fill:false,
     comp:{type:'strum',inst:'epiano',hits:[[0,6,.75],[6,4,.6],[10,6,.7]]},
     bass:{inst:'upright',pat:[[0,5,'R'],[6,2,'5'],[8,6,'R'],[14,2,'A']]},
     mel:{inst:'flute',density:.4,oct:72,min:2,scale:'penta',legato:.9}},
-
-  { id:'metal', es:'Metal', ru:'Метал', icon:'🤘', bpm:150, mode:'minor', flavor:'triad', kit:'acoustic',
-    progs:[['i','VI','VII','i'],['i','bII','i','VII'],['i','i','VI','VII']],
-    drums:{K:'xxxxxxxxxxxxxxxx',S:'....X.......X...',Y:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
-    comp:{type:'power',inst:'distGuitar',hits:[[0,1,.9],[1,1,.6],[2,1,.7],[3,1,.6],[4,1,.9],[5,1,.6],[6,1,.7],[7,1,.6],[8,1,.9],[9,1,.6],[10,1,.7],[11,1,.6],[12,1,.9],[13,1,.6],[14,1,.7],[15,1,.6]],legato:.8},
-    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
-    mel:{inst:'distGuitar',density:.6,oct:67,min:2,scale:'diatonic',legato:.95}},
 
   { id:'numetal', es:'Nu metal', ru:'Ню-метал', icon:'⛓️', bpm:100, mode:'minor', flavor:'triad', kit:'acoustic',
     progs:[['i','i','bII','i'],['i','VI','bII','VII'],['i','i','VI','V'],['i','iv','bII','i']],
@@ -169,6 +127,48 @@ const STYLES = [
     comp:{type:'arp',inst:'piano',grid:4/3,seq:[0,1,2,0,1,2,1,2,3,1,2,3]},
     bass:{inst:'bass808',pat:[[0,7,'R'],[7,1,'R'],[10,6,'5']]},
     mel:{inst:'violin',density:.35,oct:72,min:2,scale:'diatonic',legato:1}},
+
+  { id:'reggaetonit', es:'Reggaetón italiano romántico', ru:'Итальянский романтический реггетон', icon:'💘', bpm:90, mode:'minor', flavor:'triad', kit:'e808',
+    progs:[['i','VI','III','VII'],['VI','VII','i','i'],['i','iv','VI','V'],['iv','VI','III','VII']],
+    drums:{K:'x...x...x...x...',S:'...x..x....x..x.',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, fill:false, crash:true, drumVol:.8,
+    comp:{type:'arp',inst:'nylon',grid:2,seq:[0,1,2,3,2,1,2,1]},
+    bass:{inst:'synthBass',pat:[[0,3,'R'],[3,3,'R'],[6,2,'5'],[8,3,'R'],[11,3,'R'],[14,2,'5']]},
+    mel:{inst:'violin',density:.45,oct:72,min:1,scale:'diatonic',legato:1}},
+
+  { id:'tonada', es:'Tonada mendocina', ru:'Мендосская тонада', icon:'🍇', bpm:96, mode:'major', flavor:'triad', kit:'soft', tri:true,
+    progs:[['I','IV','V7','I'],['vi','ii','V7','I'],['I','V7','V7','I'],['I','I7','IV','V7']],
+    drums:{K:'x.......x.......',R:'....x.......x...'}, fill:false, drumVol:.35,
+    comp:{type:'strum',inst:'nylon',hits:[[0,4/3,1],[8/3,4/3,.6],[4,4/3,.85],[20/3,4/3,.6],[8,4/3,1],[32/3,4/3,.6],[12,4/3,.85],[44/3,4/3,.6]],legato:.8},
+    bass:{inst:'upright',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
+    mel:{inst:'violin',density:.5,oct:72,min:2,scale:'diatonic',legato:1}},
+
+  { id:'flamenco', es:'Flamenco', ru:'Фламенко', icon:'🌺', bpm:112, mode:'minor', flavor:'triad', kit:'soft',
+    progs:[['i','VII','VI','V'],['iv','i','VII','VI','V','V','V','V'],['i','VII','VI','V7'],['VI','V','VI','V']],
+    drums:{K:'x..x...x..x.....',S:'....x.......x..x',C:'..x...x...x...x.'}, fill:false, drumVol:.75,
+    comp:{type:'strum',inst:'nylon',hits:[[0,2,1],[3,1,.7],[4,2,.9],[6,2,.7],[8,2,1],[11,1,.7],[12,2,.9],[14,2,.75]],legato:.7},
+    bass:{inst:'upright',pat:[[0,3,'R'],[3,1,'5'],[4,4,'R'],[8,3,'R'],[11,1,'5'],[12,4,'R']]},
+    mel:{inst:'nylon',density:.6,oct:69,min:1,scale:'diatonic',legato:.95}},
+
+  { id:'celta', es:'Celta', ru:'Кельтская', icon:'☘️', bpm:110, mode:'major', flavor:'triad', kit:'soft', tri:true,
+    progs:[['I','bVII','IV','I'],['vi','IV','I','V'],['I','IV','I','V'],['I','bVII','I','bVII']],
+    drums:{K:'x...x...x...x...',T:'........x.......',M:'....x.......x...'}, fill:false, drumVol:.6,
+    comp:{type:'strum',inst:'steel',hits:[[0,4/3,1],[4/3,4/3,.55],[8/3,4/3,.7],[4,4/3,.9],[16/3,4/3,.55],[20/3,4/3,.7],[8,4/3,1],[28/3,4/3,.55],[32/3,4/3,.7],[12,4/3,.9],[40/3,4/3,.55],[44/3,4/3,.7]],legato:.85},
+    bass:{inst:'upright',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
+    mel:{inst:'flute',density:.8,oct:74,min:1,scale:'diatonic',legato:.9}},
+
+  { id:'rusa', es:'Música tradicional rusa', ru:'Русская народная музыка', icon:'🪆', bpm:120, mode:'minor', flavor:'triad', kit:'soft',
+    progs:[['i','iv','V7','i'],['i','III','VII','III'],['iv','i','V7','i'],['i','VII','III','V7']],
+    drums:{K:'x.......x.......',R:'....x.......x...',P:'x.x.x.x.x.x.x.x.'}, fill:false, drumVol:.5,
+    comp:{type:'block',inst:'bandoneon',hits:[[2,2,.8],[6,2,.75],[10,2,.8],[14,2,.75]],legato:.6},
+    bass:{inst:'upright',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
+    mel:{inst:'balalaika',density:.65,oct:72,min:1,scale:'diatonic',legato:.9}},
+
+  { id:'serbia', es:'Serbia', ru:'Сербия', icon:'🎺', bpm:140, mode:'minor', flavor:'triad', kit:'acoustic',
+    progs:[['i','iv','V7','i'],['i','VII','VI','V7'],['iv','i','V7','i'],['i','i','iv','V7']],
+    drums:{K:'x...x...x...x...',S:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'block',inst:'bandoneon',hits:[[2,2,.85],[6,2,.8],[10,2,.85],[14,2,.8]],legato:.6},
+    bass:{inst:'fingerBass',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
+    mel:{inst:'brass',density:.65,oct:72,min:1,scale:'diatonic',legato:.9}},
 ];
 
 /* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
@@ -192,7 +192,7 @@ const MARKOV = {
 };
 
 /* ---------- Instrumentos (síntesis Web Audio) ---------- */
-const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','synthLead','squareLead','pluck','nylon','steel','cleanGuitar','distGuitar','clav','brass','bandoneon','flute','sax','violin','bell','musicBox','marimba'];
+const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','synthLead','squareLead','pluck','nylon','steel','cleanGuitar','distGuitar','clav','brass','bandoneon','flute','sax','violin','balalaika','bell','musicBox','marimba'];
 const BASSES = ['fingerBass','pickBass','synthBass','bass808','upright'];
 
 const INST_NAMES = {
@@ -201,7 +201,7 @@ const INST_NAMES = {
   pluck:['Pluck','Плак'], nylon:['Guitarra criolla','Нейлоновая гитара'], steel:['Guitarra acústica','Акустическая гитара'],
   cleanGuitar:['Guitarra limpia','Чистая гитара'], distGuitar:['Guitarra distorsionada','Гитара с перегрузом'], clav:['Clavinet','Клавинет'],
   brass:['Metales','Духовые'], bandoneon:['Bandoneón / acordeón','Бандонеон / аккордеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
-  violin:['Violín','Скрипка'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
+  violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
   fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
   bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
   drums:['Batería','Ударные']
@@ -223,7 +223,7 @@ const I18N = {
       'Elegí la <b>tonalidad</b> y el <b>tempo</b>. Los ritmos se adaptan solos a la velocidad.',
       'Cambiá los <b>acordes</b> tocando cada compás, o probá «Progresión del estilo» y «Acordes al azar».',
       'Tocá <b>▶</b> para escuchar. Con <b>🎲</b> cambiás una sola pista: melodía, acompañamiento, bajo o batería.',
-      'Cuando te guste, tocá <b>Crear MP3</b>. Después podés <b>descargarla</b> o <b>enviarla</b> a Telegram, WhatsApp u otra app (o creá un <b>MIDI</b> para seguir editándola).'
+      'Cuando te guste, tocá <b>Crear MP3</b>. Después podés <b>descargarla</b> o <b>enviarla</b> a otra app (o creá un <b>MIDI</b> para seguir editándola).'
     ],
     sStyle:'Estilo', sKeyTempo:'Tonalidad y tempo', sChords:'Acordes', sTracks:'Pistas', sExport:'Exportar',
     key:'Tonalidad', mode:'Modo', major:'Mayor', minor:'Menor', bars:'Compases', meter:'Compás',
@@ -234,8 +234,8 @@ const I18N = {
     instrument:'Instrumento', volume:'Volumen', mute:'Silenciar', regen:'Nueva',
     generateAll:'Generar todo', play:'Reproducir', stop:'Parar', loop:'Repetir',
     ending:'Agregar final (acorde de cierre)', mp3:'Crear MP3', midi:'Crear MIDI', wav:'Crear WAV',
-    download:'Descargar', share:'Enviar a… (Telegram, WhatsApp)',
-    shareNo:'Este navegador no puede enviar archivos directo a otras apps, así que se descargó. Abrí Telegram, tocá 📎 y elegí el archivo descargado. (En el celular el botón «Enviar» abre Telegram directamente.)',
+    download:'Descargar', share:'Enviar a otra app',
+    shareNo:'Este navegador no puede enviar archivos directo a otras apps, así que se descargó. Abrí la app que quieras y adjuntá el archivo descargado. (En el celular el botón «Enviar» abre la lista de apps directamente.)',
     rendering:'Grabando el audio…', encoding:'Creando el MP3…', ready:'¡Listo! Se descargó',
     mp3fail:'No se pudo cargar el codificador MP3 (hace falta internet). Te bajo el archivo en WAV.',
     adaptTitle:'Adaptación al tempo',
@@ -254,7 +254,7 @@ const I18N = {
       'Выберите <b>тональность</b> и <b>темп</b>. Ритмы сами подстраиваются под скорость.',
       'Меняйте <b>аккорды</b>, нажимая на такт, или попробуйте «Прогрессия стиля» и «Случайные аккорды».',
       'Нажмите <b>▶</b>, чтобы послушать. Кнопка <b>🎲</b> меняет только одну дорожку: мелодию, аккомпанемент, бас или ударные.',
-      'Когда понравится — нажмите <b>Создать MP3</b>. Потом можно <b>скачать</b> файл или <b>отправить</b> его в Telegram, WhatsApp и другие приложения (или создайте <b>MIDI</b>, чтобы редактировать дальше).'
+      'Когда понравится — нажмите <b>Создать MP3</b>. Потом можно <b>скачать</b> файл или <b>отправить</b> его в другое приложение (или создайте <b>MIDI</b>, чтобы редактировать дальше).'
     ],
     sStyle:'Стиль', sKeyTempo:'Тональность и темп', sChords:'Аккорды', sTracks:'Дорожки', sExport:'Экспорт',
     key:'Тональность', mode:'Лад', major:'Мажор', minor:'Минор', bars:'Такты', meter:'Размер',
@@ -265,8 +265,8 @@ const I18N = {
     instrument:'Инструмент', volume:'Громкость', mute:'Без звука', regen:'Заново',
     generateAll:'Создать всё', play:'Играть', stop:'Стоп', loop:'Повтор',
     ending:'Добавить концовку (финальный аккорд)', mp3:'Создать MP3', midi:'Создать MIDI', wav:'Создать WAV',
-    download:'Скачать', share:'Отправить… (Telegram, WhatsApp)',
-    shareNo:'Этот браузер не умеет отправлять файлы напрямую в приложения, поэтому файл скачан. Откройте Telegram, нажмите 📎 и выберите скачанный файл. (На телефоне кнопка «Отправить» сразу открывает Telegram.)',
+    download:'Скачать', share:'Отправить в приложение',
+    shareNo:'Этот браузер не умеет отправлять файлы напрямую в приложения, поэтому файл скачан. Откройте нужное приложение и прикрепите скачанный файл. (На телефоне кнопка «Отправить» сразу открывает список приложений.)',
     rendering:'Записываю звук…', encoding:'Создаю MP3…', ready:'Готово! Файл скачан',
     mp3fail:'Не удалось загрузить MP3-кодировщик (нужен интернет). Скачиваю файл в WAV.',
     adaptTitle:'Подстройка под темп',
