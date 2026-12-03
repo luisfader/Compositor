@@ -119,3 +119,8 @@ dialog form>button{margin-top:12px;width:100%}
 .opt strong{color:var(--sky)}
 .opt em{font-style:normal;font-size:11.5px;color:var(--mut)}
 .opt.on{border-color:var(--gold);background:rgba(242,193,78,.14)}
+.transport .magic{border:0;color:#fff;background:linear-gradient(135deg,#9b5cff,#ff5fa2);box-shadow:0 6px 18px rgba(155,92,255,.35)}
+@media(max-width:480px){.transport{gap:6px;padding-left:6px;padding-right:6px}.transport button{padding:11px 8px;font-size:13px}.transport .play{min-width:96px}}
+.mixTag{margin-left:auto;font-size:11.5px;font-weight:650;padding:3px 8px;border-radius:999px;background:rgba(155,92,255,.18);border:1px solid rgba(155,92,255,.45);color:#e6d6ff;white-space:nowrap}
+.th{flex-wrap:wrap}
+@media(max-width:480px){.transport button{white-space:nowrap}.transport .gen span,.transport .loop span{display:none}}

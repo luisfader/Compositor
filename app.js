@@ -151,7 +151,7 @@ function renderTracks(){
     const sel=list?`<select data-t="${t}" class="inst">${list.map(k=>`<option value="${k}"${k===tr.inst?' selected':''}>${instName(k)}</option>`).join('')}</select>`
                   :`<select data-t="drums" class="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===tr.kit?' selected':''}>${kitName(k)}</option>`).join('')}</select>`;
     return`<div class="track" style="--c:${COLORS[t]}">
-      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong></div>
+      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong>${S.mix&&S.mix[t]?`<span class="mixTag">🪄 ${T('rhythmOf')} ${styleById(S.mix[t]).icon} ${styleName(styleById(S.mix[t]))}</span>`:''}</div>
       <label class="lbl"><span>${T('instrument')}</span>${sel}</label>${t==='melody'?`<label class="lbl"><span>${T('melType')}</span><select data-t="melody" class="mtype">${MEL_TYPES.map((m,i)=>`<option value="${i}"${i===(tr.type|0)?' selected':''}>${i+1}. ${S.lang==='ru'?m.ru:m.es}</option>`).join('')}</select></label>`:''}
       <div class="tc">
         <input type="range" min="0" max="1.2" step="0.01" value="${tr.vol}" data-t="${t}" class="vol" aria-label="${T('volume')}">
@@ -204,6 +204,47 @@ function afterGen(){
   if(player.playing)player.update(S,flatten(S,GEN),loopLen());
 }
 $('genAll').addEventListener('click',()=>{for(const t of TRACKS)S.tracks[t].seed=newSeed();regenerate();flash($('genAll'));});
+/* ---------- Magia: combinación aleatoria ---------- */
+function randomProgLoop(mode){
+  const mk=MARKOV[mode];const tonic=mode==='major'?'I':'i';const loop=[tonic];
+  while(loop.length<4){const prev=loop[loop.length-1];const o=mk[prev]||Object.keys(mk);loop.push(o[Math.floor(Math.random()*o.length)]);}
+  if(loop[3]===tonic)loop[3]=mode==='major'?'V':'VII';
+  return loop;
+}
+function magic(){
+  const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
+  const st=pk(STYLES);
+  const keep=S;S=defaultState(st.id,keep);
+  S.key=Math.floor(R()*12);
+  if(R()<.25)S.mode=S.mode==='major'?'minor':'major';
+  // cada pista toma el ritmo de un estilo cualquiera (entre todos los estilos)
+  S.mix={};
+  const srcs={};
+  for(const t of TRACKS){const src=R()<.25?st:pk(STYLES);srcs[t]=src;if(src.id!==st.id)S.mix[t]=src.id;}
+  // tempo: entre el del estilo principal y el del estilo de la batería
+  const b2=srcs.drums.bpm;S.bpm=Math.max(50,Math.min(200,Math.round((st.bpm+b2)/2*(0.9+R()*0.2))));
+  S.bars=st.progs[0].length===12?12:pk([8,8,16]);
+  let base;
+  if(R()<.5){base=pk(pk(STYLES.filter(x=>x.progs[0].length!==12||S.bars%12===0)).progs);const srcMode=base.some(id=>/^(i|iv|VI|VII|III|bII|i7|iv7)$/.test(id))?'minor':'major';
+    if(srcMode!==S.mode){const map=S.mode==='minor'?MODE_MAP.toMinor:MODE_MAP.toMajor;base=base.map(id=>map[id]||id);}
+    base=base.filter(id=>CHORDS[S.mode][id]);if(!base.length)base=randomProgLoop(S.mode);}
+  else base=randomProgLoop(S.mode);
+  S.prog=expandProg(base,S.bars);
+  // instrumentos del estilo de origen de cada pista, a veces otro cualquiera
+  S.tracks.melody.inst=R()<.7?srcs.melody.mel.inst:pk(MELODIC.filter(i=>!['pad','darkPad','strings','organ'].includes(i)));
+  S.tracks.comp.inst=R()<.7?srcs.comp.comp.inst:pk(MELODIC);
+  S.tracks.bass.inst=R()<.7?srcs.bass.bass.inst:pk(BASSES);
+  if(MELODIC.indexOf(S.tracks.melody.inst)<0)S.tracks.melody.inst=st.mel.inst;
+  if(MELODIC.indexOf(S.tracks.comp.inst)<0)S.tracks.comp.inst=st.comp.inst;
+  if(BASSES.indexOf(S.tracks.bass.inst)<0)S.tracks.bass.inst=st.bass.inst;
+  S.tracks.drums.kit=srcs.drums.sampleKit||KIT_DEFAULT[srcs.drums.kit]||S.tracks.drums.kit;
+  if(srcs.melody.melType!=null)S.tracks.melody.type=srcs.melody.melType;else if(R()<.5)S.tracks.melody.type=Math.floor(R()*MEL_TYPES.length);
+  for(const t of TRACKS)S.tracks[t].seed=newSeed();
+  syncControls();regenerate();renderStyles();renderTracks();
+  if(typeof preloadSounds==='function')preloadSounds();
+  flash($('magic'));
+}
+$('magic').addEventListener('click',magic);
 function flash(el){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 
 /* ------------------------ reproducción ------------------------ */

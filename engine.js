@@ -413,8 +413,17 @@ function genEnding(song,st,gen){
   };
 }
 
+/* estilo de una pista: con «Magia» cada pista puede tomar el ritmo de otro estilo,
+   pero la armonía y el swing siguen siendo los del estilo principal */
+function trackStyle(name,song){
+  const base=styleById(song.style);
+  const id=song.mix&&song.mix[name];
+  if(!id||id===base.id)return base;
+  const src=styleById(id);
+  return Object.assign({},src,{flavor:base.flavor,progs:base.progs,swing:base.swing,mode:base.mode});
+}
 function generateTrack(name,song){
-  const st=styleById(song.style);const seed=song.tracks[name].seed;
+  const st=trackStyle(name,song);const seed=song.tracks[name].seed;
   if(name==='melody')return genMelody(song,st,seed);
   if(name==='comp')return genComp(song,st,seed);
   if(name==='bass')return genBass(song,st,seed);
@@ -687,7 +696,7 @@ function playDrumSample(ctx,out,k,t,vel,kit){
 
 /* lista plana de eventos (en segundos) */
 function flatten(song,gen,extra){
-  const sp=60/song.bpm/4;const ev=[];const st=styleById(song.style);
+  const sp=60/song.bpm/4;const ev=[];const st=trackStyle('drums',song);
   const add=(tr,list)=>{for(const n of list){
     if(tr==='drums')ev.push({time:n.t*sp,tr,k:n.k,v:n.v});
     else ev.push({time:n.t*sp,tr,p:n.p,d:n.d*sp,v:n.v});
