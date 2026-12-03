@@ -1,4 +1,4 @@
-# 🎼 Luis Fader Gran Compositor
+# 🎼 Luis Fader Gran Compositor · Луис Фадер Великий Композитор
 
 **ES** — Generador de música en el navegador: **melodía, acompañamiento (acordes), bajo y batería**.
 20 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4. Exporta en **MP3**, **MIDI** y **WAV**.

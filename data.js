@@ -194,6 +194,7 @@ const KEY_NAMES = {
 /* ---------- Textos ES / RU ---------- */
 const I18N = {
   es:{
+    nameA:'Luis Fader', nameB:'Gran Compositor', appName:'Luis Fader Gran Compositor',
     subtitle:'Generador de música: melodía, acordes, bajo y batería',
     helpTitle:'Instrucciones fáciles',
     help:[
@@ -222,6 +223,7 @@ const I18N = {
     roman:'Grado'
   },
   ru:{
+    nameA:'Луис Фадер', nameB:'Великий Композитор', appName:'Луис Фадер Великий Композитор',
     subtitle:'Генератор музыки: мелодия, аккорды, бас и ударные',
     helpTitle:'Простая инструкция',
     help:[

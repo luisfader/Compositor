@@ -639,11 +639,11 @@ function midiTrack(evs,name){
   bytes.push(0,0xFF,0x2F,0);
   return[0x4D,0x54,0x72,0x6B,(bytes.length>>>24)&255,(bytes.length>>>16)&255,(bytes.length>>>8)&255,bytes.length&255,...bytes];
 }
-function buildMidi(song,gen,extra,names){
+function buildMidi(song,gen,extra,names,title){
   const TPQ=480,TPS=120;
   const tempo=Math.round(60000000/song.bpm);
   const meta=[{tick:0,ord:0,data:[0xFF,0x51,3,(tempo>>16)&255,(tempo>>8)&255,tempo&255]},{tick:0,ord:0,data:[0xFF,0x58,4,4,2,24,8]}];
-  const tracks=[midiTrack(meta,'Luis Fader Gran Compositor')];
+  const tracks=[midiTrack(meta,title||'Luis Fader Gran Compositor')];
   const chans={melody:0,comp:1,bass:2,drums:9};
   for(const tr of ['melody','comp','bass','drums']){
     const ch=chans[tr];const list=[...gen[tr],...(extra?extra[tr]:[])];const evs=[];

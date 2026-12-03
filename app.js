@@ -35,7 +35,7 @@ const styleName=st=>S.lang==='ru'?st.ru:st.es;
 
 /* ------------------------- textos ------------------------- */
 function applyLang(){
-  document.documentElement.lang=S.lang;
+  document.documentElement.lang=S.lang;document.title=T('appName');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
@@ -233,7 +233,7 @@ window.addEventListener('resize',()=>drawRoll());
 /* ------------------------ exportación ------------------------ */
 function fileBase(){
   const st=styleById(S.style);
-  return`LuisFader_${st.es.replace(/[^A-Za-z0-9]+/g,'')}_${NOTE_NAMES[S.key].replace('#','s')}${S.mode==='minor'?'m':''}_${S.bpm}bpm`;
+  return`${S.lang==='ru'?'LuisFader_VelikiyKompozitor':'LuisFader_GranCompositor'}_${st.es.replace(/[^A-Za-z0-9]+/g,'')}_${NOTE_NAMES[S.key].replace('#','s')}${S.mode==='minor'?'m':''}_${S.bpm}bpm`;
 }
 function download(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
@@ -271,7 +271,7 @@ $('expMidi').addEventListener('click',()=>{
   S.ending=$('ending').checked;
   const extra=S.ending?genEnding(S,styleById(S.style),GEN):null;
   const names={melody:T('melody'),comp:T('comp'),bass:T('bass'),drums:T('drums')};
-  download(buildMidi(S,GEN,extra,names),`${fileBase()}.mid`);
+  download(buildMidi(S,GEN,extra,names,T('appName')),`${fileBase()}.mid`);
   progress(true,1,`${T('ready')}: ${fileBase()}.mid`);
 });
 $('ending').addEventListener('change',e=>{S.ending=e.target.checked;saveState();});
