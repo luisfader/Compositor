@@ -66,6 +66,12 @@
 
   <section class="card">
     <h2><b>4</b><span data-i="sTracks"></span></h2>
+    <div class="bankRow">
+      <label><span data-i="bank"></span>
+        <select id="bank"><option value="real" data-i="bankReal"></option><option value="synth" data-i="bankSynth"></option></select>
+      </label>
+      <span class="soundStatus" id="soundStatus"></span>
+    </div>
     <div id="tracks" class="tracks"></div>
   </section>
 
@@ -111,6 +117,7 @@
 </dialog>
 
 <script src="data.js"></script>
+<script src="samples/bank.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
 </body>

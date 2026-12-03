@@ -16,12 +16,18 @@ Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia
 ## Cómo usar
 1. Elegí un estilo. 2. Elegí tonalidad y tempo. 3. Cambiá los acordes. 4. ▶ Escuchá y usá 🎲 para cambiar una pista. 5. Tocá «Crear MP3» y después «Descargar» o «Enviar a otra app».
 
+## Banco de sonidos
+La app usa **instrumentos grabados** (piano, guitarras, violín, trompeta, tuba, gaita, acordeón, coro…) y **kits de batería grabados**.
+Se cargan solos según el estilo; si no se pueden cargar, suena el sintetizador. En «Pistas» se puede elegir *Grabado* o *Sintetizado* y el kit de batería.
+Abriendo `index.html` directo desde la computadora (sin servidor) los navegadores bloquean la carga de sonidos: usá la página publicada en GitHub Pages.
+
 ## Archivos
 - `index.html` — página
 - `styles.css` — diseño
 - `data.js` — estilos, acordes, instrumentos y textos ES/RU
 - `engine.js` — generador, sintetizador (Web Audio), exportación MP3/MIDI/WAV
 - `app.js` — interfaz
+- `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 
 El MP3 se codifica con [lamejs](https://github.com/zhuker/lamejs) (copia incluida en `vendor/`, licencia LGPL-3.0; funciona sin internet).
 El botón «Enviar» usa la función de compartir del sistema (celulares y la mayoría de navegadores modernos); si el navegador no la tiene, el archivo se descarga para adjuntarlo a mano.

@@ -14,24 +14,31 @@ const player=new Player();
 function defaultState(styleId,keep){
   const st=styleById(styleId);
   const s={lang:keep?keep.lang:'es',style:st.id,key:keep?keep.key:0,mode:st.mode,bpm:st.bpm,bars:keep?keep.bars:(st.progs[0].length>4?st.progs[0].length:8),
-    progIdx:0,prog:null,ending:keep?keep.ending:true,loop:keep?keep.loop:true,tracks:{}};
+    progIdx:0,prog:null,ending:keep?keep.ending:true,loop:keep?keep.loop:true,bank:keep&&keep.bank?keep.bank:'real',tracks:{}};
   s.prog=expandProg(st.progs[0],s.bars);
   for(const t of TRACKS){
     const old=keep&&keep.tracks[t];
     s.tracks[t]={inst:t==='melody'?st.mel.inst:t==='comp'?st.comp.inst:t==='bass'?st.bass.inst:'drums',
       vol:old?old.vol:(t==='drums'?.85:t==='bass'?.85:t==='melody'?.8:.7),mute:old?old.mute:false,solo:false,seed:newSeed()};
   }
+  s.tracks.drums.kit=KIT_DEFAULT[st.kit]||'synth';
   return s;
 }
 function expandProg(p,bars){const out=[];for(let i=0;i<bars;i++)out.push(p[i%p.length]);return out;}
 function saveState(){try{localStorage.setItem('lfgc_state',JSON.stringify(S));}catch(e){}}
 function loadState(){
-  try{const s=JSON.parse(localStorage.getItem('lfgc_state'));if(s&&s.tracks&&s.prog&&STYLES.find(x=>x.id===s.style))return s;}catch(e){}
+  try{const s=JSON.parse(localStorage.getItem('lfgc_state'));if(s&&s.tracks&&s.prog&&STYLES.find(x=>x.id===s.style)){
+    if(!s.bank)s.bank='real';
+    if(!s.tracks.drums.kit)s.tracks.drums.kit=KIT_DEFAULT[styleById(s.style).kit]||'synth';
+    for(const t of ['melody','comp'])if(!MELODIC.includes(s.tracks[t].inst))s.tracks[t].inst='piano';
+    if(!BASSES.includes(s.tracks.bass.inst))s.tracks.bass.inst='fingerBass';
+    return s;}}catch(e){}
   return null;
 }
 const T=k=>(I18N[S.lang]||I18N.es)[k]||k;
 const instName=k=>(INST_NAMES[k]||[k,k])[S.lang==='ru'?1:0];
 const styleName=st=>S.lang==='ru'?st.ru:st.es;
+const kitName=k=>(DRUM_KITS[k]||[k,k])[S.lang==='ru'?1:0];
 
 /* ------------------------- textos ------------------------- */
 function applyLang(){
@@ -39,7 +46,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
-  renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();
+  renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();renderSoundStatus();
 }
 
 /* ------------------------- estilos ------------------------- */
@@ -50,7 +57,7 @@ $('styles').addEventListener('click',e=>{
   const b=e.target.closest('.style');if(!b)return;
   const keep=S;S=defaultState(b.dataset.id,keep);
   if(styleById(S.style).progs[0].length===12&&keep.bars%12!==0){S.bars=12;S.prog=expandProg(styleById(S.style).progs[0],12);}
-  syncControls();regenerate();renderStyles();renderTracks();
+  syncControls();regenerate();renderStyles();renderTracks();preloadSounds();
 });
 
 /* -------------------- tonalidad y tempo -------------------- */
@@ -60,7 +67,7 @@ function renderKey(){
 }
 function syncControls(){
   $('key').value=S.key;$('mode').value=S.mode;$('bars').value=S.bars;$('bpm').value=S.bpm;$('bpmVal').textContent=S.bpm;
-  $('ending').checked=S.ending;$('loop').classList.toggle('on',S.loop);$('loop').setAttribute('aria-pressed',S.loop);player.loop=S.loop;
+  $('ending').checked=S.ending;$('bank').value=S.bank;$('loop').classList.toggle('on',S.loop);$('loop').setAttribute('aria-pressed',S.loop);player.loop=S.loop;
 }
 $('key').addEventListener('change',e=>{S.key=+e.target.value;regenerate();});
 $('mode').addEventListener('change',e=>{
@@ -115,8 +122,8 @@ function previewChord(id){
   try{
     player.ensure();const ctx=player.ctx;if(player.playing)return;
     const st=styleById(S.style);const v=voicing(chordInfo(S,id,st),null,false);
-    const def=INST[S.tracks.comp.inst]||INST.piano;const t=ctx.currentTime+.02;
-    v.forEach((p,i)=>playVoice(ctx,player.graph.tracks.comp,def,p,t+i*.02,.8,.7));
+    const t=ctx.currentTime+.02;
+    v.forEach((p,i)=>playNote(ctx,player.graph.tracks.comp,S.tracks.comp.inst,p,t+i*.02,.8,.7));
     player.graph.tracks.comp.gain.value=S.tracks.comp.vol;
   }catch(e){}
 }
@@ -141,7 +148,7 @@ function renderTracks(){
     const tr=S.tracks[t];
     const list=t==='drums'?null:(t==='bass'?BASSES:MELODIC);
     const sel=list?`<select data-t="${t}" class="inst">${list.map(k=>`<option value="${k}"${k===tr.inst?' selected':''}>${instName(k)}</option>`).join('')}</select>`
-                  :`<div class="badge">${instName('drums')} · ${styleName(styleById(S.style))}</div>`;
+                  :`<select data-t="drums" class="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===tr.kit?' selected':''}>${kitName(k)}</option>`).join('')}</select>`;
     return`<div class="track" style="--c:${COLORS[t]}">
       <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong></div>
       <label class="lbl"><span>${T('instrument')}</span>${sel}</label>
@@ -158,13 +165,34 @@ $('tracks').addEventListener('input',e=>{
 });
 $('tracks').addEventListener('change',e=>{
   const t=e.target.dataset.t;if(!t)return;
-  if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();}
+  if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();preloadSounds();}
+  if(e.target.classList.contains('kit')){S.tracks.drums.kit=e.target.value;hideResult();saveState();preloadSounds();}
 });
 $('tracks').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
   if(b.classList.contains('mute')){S.tracks[t].mute=!S.tracks[t].mute;hideResult();renderTracks();if(player.graph)applyMix(player.graph,S);drawRoll();saveState();}
   if(b.classList.contains('regen')){S.tracks[t].seed=newSeed();GEN[t]=generateTrack(t,S);afterGen();}
 });
+
+/* --------------------- banco de sonidos --------------------- */
+let soundState='';
+function renderSoundStatus(){
+  const el=$('soundStatus');if(!el)return;
+  el.className='soundStatus'+(soundState==='busy'?' busy':soundState==='ok'?' ok':'');
+  el.textContent=SOUND.bank!=='real'?'':soundState==='busy'?'⏳ '+T('loadingSounds'):soundState==='ok'?'✓ '+T('soundsReady'):soundState==='fail'?'⚠ '+T('soundsFail'):'';
+}
+function preloadSounds(){
+  SOUND.bank=S.bank;
+  if(soundsReady(S)){soundState=S.bank==='real'?'ok':'';renderSoundStatus();return Promise.resolve(true);}
+  soundState='busy';renderSoundStatus();
+  const want=JSON.stringify([S.tracks.melody.inst,S.tracks.comp.inst,S.tracks.bass.inst,S.tracks.drums.kit,S.bank]);
+  return loadSounds(S).then(ok=>{
+    const now=JSON.stringify([S.tracks.melody.inst,S.tracks.comp.inst,S.tracks.bass.inst,S.tracks.drums.kit,S.bank]);
+    if(now===want){soundState=ok?'ok':'fail';renderSoundStatus();}
+    return ok;
+  });
+}
+$('bank').addEventListener('change',e=>{S.bank=e.target.value;SOUND.bank=S.bank;hideResult();saveState();preloadSounds();});
 
 /* ------------------------ generación ------------------------ */
 function loopLen(){return S.bars*16*60/S.bpm/4;}
@@ -183,9 +211,12 @@ function updatePlayBtn(){
 }
 player.onStop=updatePlayBtn;
 $('play').addEventListener('click',()=>{
-  if(player.playing){player.stop();}
-  else{player.loop=S.loop;player.start(S,flatten(S,GEN),loopLen(),0);requestAnimationFrame(anim);}
-  updatePlayBtn();
+  if(player.playing){player.stop();updatePlayBtn();return;}
+  player.ensure();   // el audio se habilita con este toque
+  const go=()=>{if(player.playing)return;player.loop=S.loop;player.start(S,flatten(S,GEN),loopLen(),0);requestAnimationFrame(anim);updatePlayBtn();};
+  if(soundsReady(S)){go();return;}
+  $('play').disabled=true;
+  Promise.race([preloadSounds(),new Promise(r=>setTimeout(r,8000))]).then(()=>{$('play').disabled=false;go();});
 });
 $('loop').addEventListener('click',()=>{S.loop=!S.loop;player.loop=S.loop;syncControls();saveState();});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','SELECT','TEXTAREA','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();$('play').click();}});
@@ -281,6 +312,7 @@ async function exportAudio(kind){
     const extra=S.ending?genEnding(S,styleById(S.style),GEN):null;
     const ev=flatten(S,GEN,extra);
     const total=loopLen()+(S.ending?16*60/S.bpm/4+2.5:2.5);
+    if(!soundsReady(S)){progress(true,.02,T('loadingSounds'));await preloadSounds();}
     progress(true,.05,T('rendering'));
     const buf=await renderOffline(S,ev,total);
     let blob=null,ext='wav';
@@ -310,5 +342,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 
 /* --------------------------- inicio --------------------------- */
 if(!loadState()){const nav=(navigator.language||'').toLowerCase();if(nav.startsWith('ru'))S.lang='ru';}
+SOUND.bank=S.bank;
 GEN=generateAll(S);
 applyLang();
+preloadSounds();

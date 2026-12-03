@@ -154,12 +154,12 @@ const STYLES = [
     drums:{K:'x...x...x...x...',T:'........x.......',M:'....x.......x...'}, fill:false, drumVol:.6,
     comp:{type:'strum',inst:'steel',hits:[[0,4/3,1],[4/3,4/3,.55],[8/3,4/3,.7],[4,4/3,.9],[16/3,4/3,.55],[20/3,4/3,.7],[8,4/3,1],[28/3,4/3,.55],[32/3,4/3,.7],[12,4/3,.9],[40/3,4/3,.55],[44/3,4/3,.7]],legato:.85},
     bass:{inst:'upright',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
-    mel:{inst:'flute',density:.8,oct:74,min:1,scale:'diatonic',legato:.9}},
+    mel:{inst:'whistle',density:.8,oct:74,min:1,scale:'diatonic',legato:.9}},
 
   { id:'rusa', es:'Música tradicional rusa', ru:'Русская народная музыка', icon:'🪆', bpm:120, mode:'minor', flavor:'triad', kit:'soft',
     progs:[['i','iv','V7','i'],['i','III','VII','III'],['iv','i','V7','i'],['i','VII','III','V7']],
     drums:{K:'x.......x.......',R:'....x.......x...',P:'x.x.x.x.x.x.x.x.'}, fill:false, drumVol:.5,
-    comp:{type:'block',inst:'bandoneon',hits:[[2,2,.8],[6,2,.75],[10,2,.8],[14,2,.75]],legato:.6},
+    comp:{type:'block',inst:'accordion',hits:[[2,2,.8],[6,2,.75],[10,2,.8],[14,2,.75]],legato:.6},
     bass:{inst:'upright',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
     mel:{inst:'balalaika',density:.65,oct:72,min:1,scale:'diatonic',legato:.9}},
 
@@ -167,8 +167,8 @@ const STYLES = [
     progs:[['i','iv','V7','i'],['i','VII','VI','V7'],['iv','i','V7','i'],['i','i','iv','V7']],
     drums:{K:'x...x...x...x...',S:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
     comp:{type:'block',inst:'bandoneon',hits:[[2,2,.85],[6,2,.8],[10,2,.85],[14,2,.8]],legato:.6},
-    bass:{inst:'fingerBass',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
-    mel:{inst:'brass',density:.65,oct:72,min:1,scale:'diatonic',legato:.9}},
+    bass:{inst:'tuba',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
+    mel:{inst:'trumpet',density:.65,oct:72,min:1,scale:'diatonic',legato:.9}},
 ];
 
 /* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
@@ -192,20 +192,35 @@ const MARKOV = {
 };
 
 /* ---------- Instrumentos (síntesis Web Audio) ---------- */
-const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','synthLead','squareLead','pluck','nylon','steel','cleanGuitar','distGuitar','clav','brass','bandoneon','flute','sax','violin','balalaika','bell','musicBox','marimba'];
-const BASSES = ['fingerBass','pickBass','synthBass','bass808','upright'];
+const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','choir','synthLead','squareLead','pluck',
+  'nylon','steel','cleanGuitar','distGuitar','harp','balalaika','clav','brass','trumpet','trombone','sax','clarinet','oboe',
+  'flute','panFlute','whistle','bagpipe','bandoneon','accordion','harmonica','violin','fiddle','cello',
+  'bell','musicBox','marimba','vibraphone'];
+const BASSES = ['fingerBass','pickBass','slapBass','fretless','upright','tuba','synthBass','bass808'];
 
 const INST_NAMES = {
   piano:['Piano','Фортепиано'], epiano:['Piano eléctrico','Электропиано'], organ:['Órgano','Орган'], strings:['Cuerdas','Струнные'],
   pad:['Colchón (pad)','Пэд'], darkPad:['Pad oscuro','Тёмный пэд'], synthLead:['Sinte lead','Синт-лид'], squareLead:['Lead cuadrado','Квадратный лид'],
   pluck:['Pluck','Плак'], nylon:['Guitarra criolla','Нейлоновая гитара'], steel:['Guitarra acústica','Акустическая гитара'],
   cleanGuitar:['Guitarra limpia','Чистая гитара'], distGuitar:['Guitarra distorsionada','Гитара с перегрузом'], clav:['Clavinet','Клавинет'],
-  brass:['Metales','Духовые'], bandoneon:['Bandoneón / acordeón','Бандонеон / аккордеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
+  brass:['Metales','Духовые'], bandoneon:['Bandoneón','Бандонеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
   violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
   fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
   bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
+  trumpet:['Trompeta','Труба'], trombone:['Trombón','Тромбон'], accordion:['Acordeón / bayán','Аккордеон / баян'], cello:['Violonchelo','Виолончель'],
+  harp:['Arpa','Арфа'], choir:['Coro','Хор'], panFlute:['Flauta de pan / zampoña','Флейта Пана'], whistle:['Silbato irlandés','Вистл'],
+  bagpipe:['Gaita','Волынка'], fiddle:['Violín folk','Народная скрипка'], harmonica:['Armónica','Губная гармошка'], vibraphone:['Vibráfono','Вибрафон'],
+  clarinet:['Clarinete','Кларнет'], oboe:['Oboe','Гобой'], tuba:['Tuba','Туба'], slapBass:['Bajo slap','Слэп-бас'], fretless:['Bajo fretless','Безладовый бас'],
   drums:['Batería','Ударные']
 };
+
+/* kits de batería: 'synth' = sintetizada según el estilo; el resto son grabaciones */
+const DRUM_KITS = { synth:['Sintetizada','Синтезированные'], 'acoustic-kit':['Acústica','Акустическая'], Kit3:['Acústica suave','Мягкая акустика'],
+  Kit8:['Boom bap','Бум-бэп'], LINN:['LinnDrum (años 80)','LinnDrum (80-е)'], CR78:['CR-78 (vintage)','CR-78 (винтаж)'],
+  Techno:['Electrónica','Электронная'], Stark:['Electrónica dura','Жёсткая электронная'], R8:['Roland R-8','Roland R-8'],
+  KPR77:['KPR-77 (analógica)','KPR-77 (аналоговая)'], '4OP-FM':['FM (sintética)','FM (синтетическая)'] };
+/* kit grabado por defecto según el tipo de batería del estilo */
+const KIT_DEFAULT = { acoustic:'acoustic-kit', soft:'Kit3', brush:'synth', electro:'Techno', e808:'KPR77', boombap:'Kit8', lofi:'Kit3' };
 
 const KEY_NAMES = {
   es:['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
@@ -243,7 +258,9 @@ const I18N = {
     a_m16:'melodía con semicorcheas', a_m8:'melodía en corcheas', a_m4:'melodía con notas largas',
     a_arp8:'arpegio en corcheas', a_bass:'bajo simplificado', a_none:'ritmo original del estilo',
     footer:'Hecho para Luis Fader · todo se genera en tu navegador',
-    roman:'Grado'
+    roman:'Grado',
+    bank:'Banco de sonidos', bankReal:'Grabado (instrumentos reales)', bankSynth:'Sintetizado (clásico)', kit:'Kit',
+    loadingSounds:'Cargando sonidos…', soundsReady:'Sonidos grabados listos', soundsFail:'No se pudieron cargar algunos sonidos grabados; se usa el sintetizador.'
   },
   ru:{
     nameA:'Луис Фадер', nameB:'Великий Композитор', appName:'Луис Фадер Великий Композитор',
@@ -274,6 +291,8 @@ const I18N = {
     a_m16:'мелодия с шестнадцатыми', a_m8:'мелодия восьмыми', a_m4:'мелодия длинными нотами',
     a_arp8:'арпеджио восьмыми', a_bass:'упрощённый бас', a_none:'исходный ритм стиля',
     footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере',
-    roman:'Ступень'
+    roman:'Ступень',
+    bank:'Банк звуков', bankReal:'Записанные (настоящие инструменты)', bankSynth:'Синтезированные (классика)', kit:'Набор',
+    loadingSounds:'Загружаю звуки…', soundsReady:'Записанные звуки готовы', soundsFail:'Не удалось загрузить часть записанных звуков; используется синтезатор.'
   }
 };

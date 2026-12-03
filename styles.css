@@ -62,6 +62,11 @@ button:disabled{opacity:.5;cursor:wait}
 .bar em{font-style:normal;font-size:11.5px;color:var(--mut)}
 .bar:hover{border-color:var(--sky);transform:translateY(-1px)}
 .hint{color:var(--mut);font-size:12.5px;margin:10px 0 0}
+.bankRow{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.bankRow label{min-width:240px;flex:0 1 320px}
+.soundStatus{font-size:13px;color:var(--mut);padding-bottom:10px}
+.soundStatus.ok{color:var(--ok)}
+.soundStatus.busy{color:var(--gold)}
 .tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(max-width:720px){.tracks{grid-template-columns:1fr}}
 .track{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px}
