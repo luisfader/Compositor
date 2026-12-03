@@ -129,3 +129,29 @@ dialog form>button{margin-top:12px;width:100%}
 .undo:disabled{opacity:.3;cursor:default}
 .tc .regen{padding:0 10px}
 .tc{flex-wrap:wrap}.tc input{flex:1 1 90px;min-width:0}.track{min-width:0}
+
+/* ---- armador de canción ---- */
+.songCard .hint.top{margin:-4px 0 12px}
+.sRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:8px 0}
+.sLbl{width:100%;font-size:13px;color:var(--mut)}
+.kindBtn{border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg2));padding:8px 12px;border-radius:11px;font-weight:650}
+.kindBtn.auto{border-style:dashed}
+.kindBtn:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg2))}
+.sub{margin:18px 0 8px;font-size:15px}.sub small{color:var(--mut);font-weight:500}
+.partList{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.part{background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.part.editing{box-shadow:0 0 0 2px var(--c)}
+.pi{font-size:12px;color:var(--mut)}
+.pb{display:flex;gap:6px;margin-top:4px}
+.ic{width:38px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.ic.add{border-color:var(--c)}
+.songLine{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;padding:8px;border-radius:12px;background:#120e19;border:1px dashed var(--line)}
+.blk{flex-basis:120px;min-width:120px;background:color-mix(in srgb,var(--c) 22%,var(--bg2));border:1px solid var(--c);border-radius:10px;padding:7px 8px;display:flex;flex-direction:column;gap:5px;transition:.15s}
+.blk.now{background:color-mix(in srgb,var(--c) 55%,var(--bg2));box-shadow:0 0 0 2px #fff}
+.bn{font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bb{display:flex;gap:4px}.bb button{flex:1;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--card);font-size:12px;padding:0}
+.bb button:disabled{opacity:.3}
+.songBtns{margin-top:12px}
+.editBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg2));margin-bottom:10px}
+.sm{padding:7px 11px;font-size:13.5px}
+.songMsg{color:var(--ok);font-weight:650;margin:8px 0 0}

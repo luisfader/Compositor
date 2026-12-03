@@ -297,7 +297,8 @@ const I18N = {
       'Elegí un <b>estilo</b>. El tempo, los acordes y los instrumentos se cargan solos.',
       'Elegí la <b>tonalidad</b> y el <b>tempo</b>. Los ritmos se adaptan solos a la velocidad.',
       'Cambiá los <b>acordes</b> tocando cada compás, o probá «Progresión del estilo» y «Acordes al azar».',
-      '¿Sin ideas? Tocá <b>🪄 Magia</b>: mezcla al azar todos los estilos (por ejemplo, batería de reggaetón con bajo de tango y melodía de fado). Cada pista tiene su propio <b>🪄</b> para cambiar solo esa pista, y <b>↩</b> para volver a la anterior si te gustaba más. Tocá <b>▶</b> para escuchar. En la melodía elegí uno de los <b>12 tipos</b> (cantable, en olas, gancho, sincopada…). Con <b>🎲</b> creás otra versión de una sola pista.',
+      '¿Sin ideas? Tocá <b>🪄 Magia</b>: mezcla al azar todos los estilos (por ejemplo, batería de reggaetón con bajo de tango y melodía de fado). Cada pista tiene su propio <b>🪄</b> para cambiar solo esa pista, y <b>↩</b> para volver a la anterior si te gustaba más.',
+      'En <b>Armar la canción</b> guardá partes (intro, estrofa, estribillo, puente, outro), pegalas en orden y bajá la canción entera en MP3. Con <b>💾</b> guardás el proyecto para seguir otro día. Tocá <b>▶</b> para escuchar. En la melodía elegí uno de los <b>12 tipos</b> (cantable, en olas, gancho, sincopada…). Con <b>🎲</b> creás otra versión de una sola pista.',
       'Cuando te guste, tocá <b>Crear MP3</b>. Después podés <b>descargarla</b> o <b>enviarla</b> a otra app (o creá un <b>MIDI</b> para seguir editándola).'
     ],
     sStyle:'Estilo', sKeyTempo:'Tonalidad y tempo', sChords:'Acordes', sTracks:'Pistas', sExport:'Exportar',
@@ -332,7 +333,8 @@ const I18N = {
       'Выберите <b>стиль</b>. Темп, аккорды и инструменты подставятся сами.',
       'Выберите <b>тональность</b> и <b>темп</b>. Ритмы сами подстраиваются под скорость.',
       'Меняйте <b>аккорды</b>, нажимая на такт, или попробуйте «Прогрессия стиля» и «Случайные аккорды».',
-      'Нет идей? Нажмите <b>🪄 Магия</b> — она случайно смешивает все стили (например, ударные реггетона, бас танго и мелодию фаду). У каждой дорожки есть своя <b>🪄</b>, чтобы менять только её, и <b>↩</b>, чтобы вернуть предыдущий вариант. Нажмите <b>▶</b>, чтобы послушать. Для мелодии выберите один из <b>12 типов</b> (напевная, волнами, цепляющий мотив, синкопы…). Кнопка <b>🎲</b> создаёт новый вариант одной дорожки.',
+      'Нет идей? Нажмите <b>🪄 Магия</b> — она случайно смешивает все стили (например, ударные реггетона, бас танго и мелодию фаду). У каждой дорожки есть своя <b>🪄</b>, чтобы менять только её, и <b>↩</b>, чтобы вернуть предыдущий вариант.',
+      'В разделе <b>Собрать песню</b> сохраняйте части (интро, куплет, припев, бридж, аутро), ставьте их по порядку и скачивайте всю песню в MP3. Кнопка <b>💾</b> сохраняет проект, чтобы продолжить в другой день. Нажмите <b>▶</b>, чтобы послушать. Для мелодии выберите один из <b>12 типов</b> (напевная, волнами, цепляющий мотив, синкопы…). Кнопка <b>🎲</b> создаёт новый вариант одной дорожки.',
       'Когда понравится — нажмите <b>Создать MP3</b>. Потом можно <b>скачать</b> файл или <b>отправить</b> его в другое приложение (или создайте <b>MIDI</b>, чтобы редактировать дальше).'
     ],
     sStyle:'Стиль', sKeyTempo:'Тональность и темп', sChords:'Аккорды', sTracks:'Дорожки', sExport:'Экспорт',

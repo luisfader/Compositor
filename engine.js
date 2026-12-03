@@ -707,7 +707,8 @@ function flatten(song,gen,extra){
   return ev;
 }
 function fireEvent(ctx,graph,e,when,song,kit){
-  const tr=song.tracks[e.tr];if(tr.mute)return;
+  // en modo canción cada evento trae su propia parte (instrumentos, kit)
+  const sg=e.song||song;const tr=sg.tracks[e.tr];if(!e.song&&tr.mute)return;kit=e.kit||kit;
   const out=graph.tracks[e.tr];
   if(e.tr==='drums'){if(!playDrumSample(ctx,out,e.k,when,e.v,tr.kit))playDrum(ctx,out,e.k,when,e.v,kit);}
   else playNote(ctx,out,tr.inst,e.p,when,e.d,e.v);

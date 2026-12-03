@@ -205,7 +205,7 @@ function loopLen(){return S.bars*16*60/S.bpm/4;}
 function regenerate(){GEN=generateAll(S);renderProg();renderAdapt();afterGen();}
 function afterGen(){
   hideResult();drawRoll();saveState();
-  if(player.playing)player.update(S,flatten(S,GEN),loopLen());
+  if(player.playing&&!player.songMode)player.update(S,flatten(S,GEN),loopLen());
 }
 $('genAll').addEventListener('click',()=>{for(const t of TRACKS)S.tracks[t].seed=newSeed();regenerate();flash($('genAll'));});
 /* ---------- Magia de una sola pista (con historial para volver atrás) ---------- */
@@ -287,7 +287,7 @@ player.onStop=updatePlayBtn;
 $('play').addEventListener('click',()=>{
   if(player.playing){player.stop();updatePlayBtn();return;}
   player.ensure();   // el audio se habilita con este toque
-  const go=()=>{if(player.playing)return;player.loop=S.loop;player.start(S,flatten(S,GEN),loopLen(),0);requestAnimationFrame(anim);updatePlayBtn();};
+  const go=()=>{if(player.playing)return;player.songMode=false;player.loop=S.loop;player.start(S,flatten(S,GEN),loopLen(),0);requestAnimationFrame(anim);updatePlayBtn();};
   if(soundsReady(S)){go();return;}
   $('play').disabled=true;
   Promise.race([preloadSounds(),new Promise(r=>setTimeout(r,8000))]).then(()=>{$('play').disabled=false;go();});
@@ -350,8 +350,8 @@ function progress(show,frac,text){
 /* archivo creado: se puede escuchar, descargar o enviar a otra app */
 let lastFile=null,lastUrl=null;
 const MIME={mp3:'audio/mpeg',wav:'audio/wav',mid:'audio/midi'};
-function showResult(blob,ext){
-  const name=`${fileBase()}.${ext}`;
+function showResult(blob,ext,base){
+  const name=`${base||fileBase()}.${ext}`;
   lastFile=new File([blob],name,{type:MIME[ext]||blob.type});
   if(lastUrl)URL.revokeObjectURL(lastUrl);
   lastUrl=URL.createObjectURL(lastFile);
