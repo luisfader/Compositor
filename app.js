@@ -56,7 +56,7 @@ function renderStyles(){
 }
 $('styles').addEventListener('click',e=>{
   const b=e.target.closest('.style');if(!b)return;
-  const keep=S;S=defaultState(b.dataset.id,keep);
+  const keep=S;S=defaultState(b.dataset.id,keep);for(const t of TRACKS)HIST[t]=[];
   if(styleById(S.style).progs[0].length===12&&keep.bars%12!==0){S.bars=12;S.prog=expandProg(styleById(S.style).progs[0],12);}
   syncControls();regenerate();renderStyles();renderTracks();preloadSounds();
 });
@@ -156,7 +156,9 @@ function renderTracks(){
       <div class="tc">
         <input type="range" min="0" max="1.2" step="0.01" value="${tr.vol}" data-t="${t}" class="vol" aria-label="${T('volume')}">
         <button type="button" class="mute${tr.mute?' on':''}" data-t="${t}" title="${T('mute')}">${tr.mute?'🔇':'🔊'}</button>
-        <button type="button" class="regen" data-t="${t}">🎲 ${T('regen')}</button>
+        <button type="button" class="regen" data-t="${t}" title="${T('regen')}">🎲</button>
+        <button type="button" class="tmagic" data-t="${t}" title="${T('trackMagicHint')}">🪄 ${T('magic')}</button>
+        <button type="button" class="undo" data-t="${t}" title="${T('undo')}"${HIST[t]&&HIST[t].length?'':' disabled'}>↩</button>
       </div></div>`;
   }).join('');
 }
@@ -173,7 +175,9 @@ $('tracks').addEventListener('change',e=>{
 $('tracks').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
   if(b.classList.contains('mute')){S.tracks[t].mute=!S.tracks[t].mute;hideResult();renderTracks();if(player.graph)applyMix(player.graph,S);drawRoll();saveState();}
-  if(b.classList.contains('regen')){S.tracks[t].seed=newSeed();GEN[t]=generateTrack(t,S);afterGen();}
+  if(b.classList.contains('regen')){pushHist(t);S.tracks[t].seed=newSeed();GEN[t]=generateTrack(t,S);afterGen();renderTracks();}
+  if(b.classList.contains('tmagic')){trackMagic(t);flash(b);}
+  if(b.classList.contains('undo')){undoTrack(t);}
 });
 
 /* --------------------- banco de sonidos --------------------- */
@@ -204,6 +208,32 @@ function afterGen(){
   if(player.playing)player.update(S,flatten(S,GEN),loopLen());
 }
 $('genAll').addEventListener('click',()=>{for(const t of TRACKS)S.tracks[t].seed=newSeed();regenerate();flash($('genAll'));});
+/* ---------- Magia de una sola pista (con historial para volver atrás) ---------- */
+const HIST={melody:[],comp:[],bass:[],drums:[]};
+function snapTrack(t){return{tr:JSON.parse(JSON.stringify(S.tracks[t])),mix:S.mix?S.mix[t]||null:null};}
+function pushHist(t){HIST[t].push(snapTrack(t));if(HIST[t].length>30)HIST[t].shift();}
+function undoTrack(t){
+  const h=HIST[t].pop();if(!h)return;
+  S.tracks[t]=h.tr;S.mix=S.mix||{};if(h.mix)S.mix[t]=h.mix;else delete S.mix[t];
+  GEN[t]=generateTrack(t,S);afterGen();renderTracks();if(typeof preloadSounds==='function')preloadSounds();
+}
+function trackMagic(t){
+  pushHist(t);
+  const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
+  const src=pk(STYLES);S.mix=S.mix||{};
+  if(src.id===S.style)delete S.mix[t];else S.mix[t]=src.id;
+  const tr=S.tracks[t];
+  if(t==='melody'){
+    tr.inst=R()<.6?src.mel.inst:pk(MELODIC.filter(i=>!['pad','darkPad','strings','organ'].includes(i)));
+    tr.type=src.melType!=null&&R()<.5?src.melType:Math.floor(R()*MEL_TYPES.length);
+  }else if(t==='comp')tr.inst=R()<.6?src.comp.inst:pk(MELODIC);
+  else if(t==='bass')tr.inst=R()<.6?src.bass.inst:pk(BASSES);
+  else tr.kit=src.sampleKit||KIT_DEFAULT[src.kit]||tr.kit;
+  if(t!=='drums'){const list=t==='bass'?BASSES:MELODIC;if(list.indexOf(tr.inst)<0)tr.inst=list[0];}
+  tr.seed=newSeed();
+  GEN[t]=generateTrack(t,S);afterGen();renderTracks();if(typeof preloadSounds==='function')preloadSounds();
+}
+
 /* ---------- Magia: combinación aleatoria ---------- */
 function randomProgLoop(mode){
   const mk=MARKOV[mode];const tonic=mode==='major'?'I':'i';const loop=[tonic];
@@ -212,6 +242,7 @@ function randomProgLoop(mode){
   return loop;
 }
 function magic(){
+  for(const t of TRACKS)HIST[t]=[];
   const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
   const st=pk(STYLES);
   const keep=S;S=defaultState(st.id,keep);
