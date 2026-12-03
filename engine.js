@@ -14,12 +14,13 @@ const styleById=id=>STYLES.find(s=>s.id===id)||STYLES[0];
 
 /* --------------------------- teoría --------------------------- */
 const NOTE_NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
-const QUAL={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],sus4:[0,5,7],sus2:[0,2,7]};
-const QSYM={maj:'',min:'m',dim:'°',aug:'+','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5',sus4:'sus4',sus2:'sus2'};
-const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10]};
+const QUAL={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],sus4:[0,5,7],sus2:[0,2,7],five:[0,7]};
+const QSYM={maj:'',min:'m',dim:'°',aug:'+','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5',sus4:'sus4',sus2:'sus2',five:'5'};
+const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10],dorian:[0,2,3,5,7,9,10],mixolydian:[0,2,4,5,7,9,10]};
 
 function chordDef(mode,id){const t=CHORDS[mode];const d=t[id]||t[mode==='major'?'I':'i'];return{off:d[0],q:d[1]};}
 function colorize(c,flavor){
+  if(flavor==='fifths')return{off:c.off,q:'five'};   // quintas vacías (música medieval)
   if(flavor!=='seventh')return c;
   let q=c.q;
   if(q==='maj')q=(c.off===7)?'7':'maj7'; else if(q==='min')q='m7'; else if(q==='dim')q='m7b5';
@@ -38,6 +39,7 @@ function barScale(song,chord,st){
   let base;
   if(kind==='penta')base=song.mode==='major'?SCALES.pentaMajor:SCALES.pentaMinor;
   else if(kind==='blues')base=SCALES.blues;
+  else if(kind==='dorian')base=song.mode==='major'?SCALES.mixolydian:SCALES.dorian;
   else base=SCALES[song.mode];
   const pcs=new Set(base.map(i=>(song.key+i)%12));
   for(const cp of chord.pcs){
@@ -600,17 +602,17 @@ const SAMPLE_ALIAS={portGuitar:'steel'};
 /* instrumentos que solo existen grabados: con qué sintetizador suenan hasta que cargan */
 const SYNTH_FALLBACK={trumpet:'brass',trombone:'brass',accordion:'bandoneon',cello:'violin',harp:'nylon',choir:'pad',panFlute:'flute',
   whistle:'flute',bagpipe:'bandoneon',fiddle:'violin',harmonica:'bandoneon',vibraphone:'marimba',clarinet:'flute',oboe:'flute',
-  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',portGuitar:'steel'};
+  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',portGuitar:'steel',recorder:'flute',dulcimer:'nylon',harpsichord:'clav'};
 /* programa General MIDI de cada instrumento (para exportar MIDI) */
 const GM_PROG={trumpet:56,trombone:57,accordion:21,cello:42,harp:46,choir:52,panFlute:75,whistle:78,bagpipe:109,fiddle:110,
-  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,portGuitar:25};
+  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,portGuitar:25,recorder:74,dulcimer:15,harpsichord:6};
 const gmProgram=k=>GM_PROG[k]!=null?GM_PROG[k]:(INST[k]||INST.piano).gm;
 const synthDef=k=>INST[k]||INST[SYNTH_FALLBACK[k]]||INST.piano;
 /* cola de cada nota grabada (segundos) */
-const SAMPLE_REL={piano:.5,epiano:.5,nylon:.4,steel:.4,harp:.6,bell:.8,musicBox:.8,marimba:.4,vibraphone:.8,cleanGuitar:.3,
+const SAMPLE_REL={dulcimer:.7,harpsichord:.3,piano:.5,epiano:.5,nylon:.4,steel:.4,harp:.6,bell:.8,musicBox:.8,marimba:.4,vibraphone:.8,cleanGuitar:.3,
   pad:.6,darkPad:.8,strings:.4,choir:.4};
 /* ajuste fino de volumen por instrumento (dB) */
-const SAMPLE_TRIM={distGuitar:5,flute:3,whistle:-2,bagpipe:-2};
+const SAMPLE_TRIM={dulcimer:-5,cello:-6,recorder:3,flute:3,whistle:-2,bagpipe:-2};
 let _decCtx=null;
 function decodeCtx(){if(!_decCtx){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;_decCtx=new O(2,1,44100);}return _decCtx;}
 function decodeBuf(ab){const c=decodeCtx();return new Promise((res,rej)=>{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);});}

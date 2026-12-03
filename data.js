@@ -209,6 +209,19 @@ const STYLES = [
     comp:{type:'block',inst:'nylon',hits:[[4,2,.8],[7,1,.45],[12,2,.8],[15,1,.45]],legato:.8},
     bass:{inst:'upright',pat:[[0,4,'R'],[8,3,'5'],[11,1,'R'],[12,4,'5']]},
     mel:{inst:'portGuitar',density:.5,oct:72,min:1,scale:'diatonic',legato:.95}},
+  { id:'medieval', es:'Música medieval florentina', ru:'Флорентийская средневековая музыка', icon:'🏰', bpm:84, mode:'minor', flavor:'fifths', kit:'soft', tri:true, sampleKit:'synth',
+    progs:[['i','VII','i','i'],['i','i','VII','VII'],['i','v','VII','i'],['III','VII','i','i'],['i','VII','v','i']],
+    drums:{K:'x.......x.......',M:'....x.......x...'}, fill:false, drumVol:.5,
+    comp:{type:'strum',inst:'dulcimer',hits:[[0,4/3,1],[8/3,4/3,.6],[4,4/3,.8],[20/3,4/3,.6],[8,4/3,1],[32/3,4/3,.6],[12,4/3,.8],[44/3,4/3,.6]],legato:.9},
+    bass:{inst:'cello',pat:[[0,16,'R']]},
+    mel:{inst:'recorder',density:.6,oct:74,min:2,scale:'dorian',legato:.92}},
+
+  { id:'mistero', es:'Mistero veneziano', ru:'Венецианская тайна', icon:'🎭', bpm:66, mode:'minor', flavor:'triad', kit:'soft', tri:true,
+    progs:[['i','iv','V7','i'],['i','VI','ii°','V7'],['i','bII','V7','i'],['i','VII','VI','V7'],['iv','i','bII','V7']],
+    drums:{}, fill:false, crash:false,
+    comp:{type:'block',inst:'harpsichord',hits:[[4/3,4/3,.7],[8/3,4/3,.6],[16/3,4/3,.7],[20/3,4/3,.6],[28/3,4/3,.7],[32/3,4/3,.6],[40/3,4/3,.7],[44/3,4/3,.6]],legato:.8},
+    bass:{inst:'cello',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
+    mel:{inst:'oboe',density:.5,oct:72,min:2,scale:'diatonic',legato:1}},
 ];
 
 /* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
@@ -233,10 +246,10 @@ const MARKOV = {
 
 /* ---------- Instrumentos (síntesis Web Audio) ---------- */
 const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','choir','synthLead','squareLead','pluck',
-  'nylon','steel','portGuitar','cleanGuitar','distGuitar','harp','balalaika','clav','brass','trumpet','trombone','sax','clarinet','oboe',
+  'nylon','steel','portGuitar','cleanGuitar','distGuitar','harp','balalaika','harpsichord','dulcimer','clav','brass','trumpet','trombone','sax','clarinet','oboe','recorder',
   'flute','panFlute','whistle','bagpipe','bandoneon','accordion','harmonica','violin','fiddle','cello',
   'bell','musicBox','marimba','vibraphone'];
-const BASSES = ['fingerBass','pickBass','slapBass','fretless','upright','tuba','synthBass','bass808'];
+const BASSES = ['fingerBass','pickBass','slapBass','fretless','upright','cello','tuba','synthBass','bass808'];
 
 const INST_NAMES = {
   piano:['Piano','Фортепиано'], epiano:['Piano eléctrico','Электропиано'], organ:['Órgano','Орган'], strings:['Cuerdas','Струнные'],
@@ -244,7 +257,7 @@ const INST_NAMES = {
   pluck:['Pluck','Плак'], nylon:['Guitarra criolla','Нейлоновая гитара'], steel:['Guitarra acústica','Акустическая гитара'],
   cleanGuitar:['Guitarra limpia','Чистая гитара'], distGuitar:['Guitarra distorsionada','Гитара с перегрузом'], clav:['Clavinet','Клавинет'],
   brass:['Metales','Духовые'], bandoneon:['Bandoneón','Бандонеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
-  violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], portGuitar:['Guitarra portuguesa','Португальская гитара'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
+  violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], recorder:['Flauta dulce','Блокфлейта'], dulcimer:['Salterio','Псалтерий'], harpsichord:['Clavecín','Клавесин'], portGuitar:['Guitarra portuguesa','Португальская гитара'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
   fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
   bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
   trumpet:['Trompeta','Труба'], trombone:['Trombón','Тромбон'], accordion:['Acordeón / bayán','Аккордеон / баян'], cello:['Violonchelo','Виолончель'],
