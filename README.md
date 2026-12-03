@@ -10,7 +10,7 @@ Español y ruso.
 
 ## Estilos / Стили
 Pop · Rock · Balada · Jazz (swing) · Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
-Cumbia · Cumbia 2 · Hip-Hop · Trap · Reggae · Lo-fi · Nu metal · Rap misterioso · Rap misterioso 2 ·
+Cumbia tropical argentina · Cumbia villera · Hip-Hop · Trap · Reggae · Lo-fi · Nu metal · Rap misterioso · Rap misterioso 2 ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia
 
 ## Cómo usar
