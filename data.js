@@ -1,0 +1,252 @@
+'use strict';
+/* =========================================================
+   Luis Fader Gran Compositor — datos: estilos, acordes, textos
+   ========================================================= */
+
+/* ---------- 20 estilos (todos en 4/4, 16 semicorcheas por compás) ----------
+   drums: K bombo · S caja · C palmas · R aro/rim · H hi-hat cerrado · O hi-hat abierto
+          Y ride · P shaker · G güiro · T/M toms   ('X' acento, 'x' normal, 'g' suave)
+   bass.pat: [paso, duración, grado]  R raíz · 5 quinta · 8 octava · 3 tercera · b7 · 6 · A aproximación · W walking
+   comp.hits: [paso, duración, intensidad]                                         */
+const STYLES = [
+  { id:'pop', es:'Pop', ru:'Поп', icon:'🎤', bpm:110, mode:'major', flavor:'triad', kit:'acoustic',
+    progs:[['I','V','vi','IV'],['vi','IV','I','V'],['I','vi','IV','V'],['I','IV','vi','V']],
+    drums:{K:'x.......x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'block',inst:'piano',hits:[[0,4,.9],[4,2,.7],[6,2,.75],[8,4,.9],[12,2,.7],[14,2,.75]]},
+    bass:{inst:'fingerBass',pat:[[0,3,'R'],[3,1,'R'],[6,2,'R'],[8,3,'R'],[11,1,'5'],[14,2,'R']]},
+    mel:{inst:'synthLead',density:.55,oct:72,min:2,scale:'diatonic',legato:.9}},
+
+  { id:'rock', es:'Rock', ru:'Рок', icon:'🎸', bpm:128, mode:'major', flavor:'triad', kit:'acoustic',
+    progs:[['I','bVII','IV','I'],['I','IV','V','IV'],['vi','IV','I','V'],['I','V','IV','IV']],
+    drums:{K:'x.....x.x.......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,2,.9],[2,2,.7],[4,2,.8],[6,2,.7],[8,2,.9],[10,2,.7],[12,2,.8],[14,2,.7]]},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
+    mel:{inst:'distGuitar',density:.5,oct:69,min:2,scale:'penta',legato:.95}},
+
+  { id:'balada', es:'Balada', ru:'Баллада', icon:'🌙', bpm:70, mode:'major', flavor:'triad', kit:'soft',
+    progs:[['I','iii','vi','IV'],['I','V','vi','iii','IV','I','IV','V'],['vi','IV','I','V'],['I','vi','ii','V']],
+    drums:{K:'x.........x.....',R:'....x.......x...',H:'x...x...x...x...'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},
+    bass:{inst:'fingerBass',pat:[[0,6,'R'],[6,2,'5'],[8,8,'R']]},
+    mel:{inst:'violin',density:.4,oct:72,min:1,scale:'diatonic',legato:1}},
+
+  { id:'jazz', es:'Jazz (swing)', ru:'Джаз (свинг)', icon:'🎷', bpm:140, mode:'major', flavor:'seventh', kit:'brush',
+    progs:[['ii','V7','I','I'],['I','vi','ii','V7'],['iii','vi','ii','V7'],['I','VI7','ii','V7']],
+    drums:{Y:'x...x.x.x...x.x.',H:'....x.......x...',K:'g...g...g...g...'}, swing:{a:.9,g:8}, jazzComp:true, fill:false,
+    comp:{type:'block',inst:'epiano',hits:[[0,3,.8],[6,4,.7]],alt:[[[0,3,.8],[6,4,.7]],[[2,2,.7],[8,4,.8]],[[6,2,.7],[10,4,.8]],[[0,2,.75],[10,2,.7],[14,2,.6]]]},
+    bass:{inst:'upright',walk:true,pat:[[0,4,'W'],[4,4,'W'],[8,4,'W'],[12,4,'W']]},
+    mel:{inst:'sax',density:.6,oct:70,min:2,scale:'diatonic',legato:.95}},
+
+  { id:'bossa', es:'Bossa Nova', ru:'Босса-нова', icon:'🌴', bpm:76, mode:'major', flavor:'seventh', kit:'brush',
+    progs:[['I','II7','ii','V7'],['ii','V7','I','vi'],['I','iv','iii','VI7']],
+    drums:{K:'x..xx..xx..xx..x',R:'x..x..x...x..x..',P:'x.x.x.x.x.x.x.x.'}, fill:false,
+    comp:{type:'block',inst:'nylon',hits:[[0,2,.8],[3,2,.65],[6,2,.7],[8,2,.8],[10,2,.65],[13,2,.7]]},
+    bass:{inst:'upright',pat:[[0,3,'R'],[3,1,'5'],[4,4,'5'],[8,3,'R'],[11,1,'5'],[12,4,'5']]},
+    mel:{inst:'flute',density:.5,oct:74,min:1,scale:'diatonic',legato:.95}},
+
+  { id:'reggaeton', es:'Reggaetón', ru:'Реггетон', icon:'🔥', bpm:95, mode:'minor', flavor:'triad', kit:'e808',
+    progs:[['i','VI','III','VII'],['i','iv','VI','V'],['VI','VII','i','i']],
+    drums:{K:'x...x...x...x...',S:'...x..x....x..x.',H:'x.x.x.x.x.x.x.x.'}, fill:false, crash:true,
+    comp:{type:'block',inst:'pluck',hits:[[0,2,.8],[3,2,.7],[6,2,.75],[8,2,.8],[11,2,.7],[14,2,.75]]},
+    bass:{inst:'synthBass',pat:[[0,3,'R'],[3,3,'R'],[6,2,'5'],[8,3,'R'],[11,3,'R'],[14,2,'5']]},
+    mel:{inst:'marimba',density:.6,oct:72,min:1,scale:'diatonic',legato:.85}},
+
+  { id:'tango', es:'Tango', ru:'Танго', icon:'🌹', bpm:116, mode:'minor', flavor:'triad', kit:'soft',
+    progs:[['i','iv','V7','i'],['i','VII','VI','V7'],['iv','i','V7','i'],['i','bII','V7','i']],
+    drums:{K:'x...x...x...x...',R:'..........x..x..'}, fill:false, drumVol:.55,
+    comp:{type:'block',inst:'bandoneon',hits:[[0,2,1],[4,2,.85],[8,2,1],[12,2,.85]],legato:.7},
+    bass:{inst:'upright',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
+    mel:{inst:'violin',density:.55,oct:72,min:1,scale:'diatonic',legato:.95}},
+
+  { id:'cumbia', es:'Cumbia', ru:'Кумбия', icon:'💃', bpm:100, mode:'minor', flavor:'triad', kit:'acoustic',
+    progs:[['i','iv','VII','III'],['i','VII','VI','V'],['i','iv','V','i']],
+    drums:{K:'x.......x.......',G:'x.xxx.xxx.xxx.xx',H:'..x...x...x...x.',S:'....x.......x...'}, fill:false,
+    comp:{type:'block',inst:'organ',hits:[[2,2,.8],[6,2,.8],[10,2,.8],[14,2,.8]]},
+    bass:{inst:'fingerBass',pat:[[0,3,'R'],[4,2,'5'],[8,3,'R'],[12,2,'5'],[14,2,'8']]},
+    mel:{inst:'bandoneon',density:.6,oct:72,min:1,scale:'diatonic',legato:.9}},
+
+  { id:'funk', es:'Funk', ru:'Фанк', icon:'🕺', bpm:100, mode:'minor', flavor:'seventh', kit:'acoustic',
+    progs:[['i7','IV','i7','IV'],['i7','iv7','i7','iv7'],['i7','i7','IV','VII']],
+    drums:{K:'x..x..x...x..x..',S:'....X..g.g..X..g',H:'xxxxxxxxxxxxxxxx'}, swing:{a:.15,g:16}, fill:true, crash:false,
+    comp:{type:'block',inst:'clav',hits:[[0,1,.9],[3,1,.7],[6,1,.8],[7,1,.6],[10,1,.8],[12,1,.7],[14,1,.75]],legato:.6},
+    bass:{inst:'fingerBass',pat:[[0,1,'R'],[2,1,'8'],[3,1,'R'],[6,1,'b7'],[7,1,'8'],[10,1,'R'],[12,1,'5'],[14,1,'b7'],[15,1,'8']]},
+    mel:{inst:'brass',density:.55,oct:70,min:1,scale:'penta',legato:.75}},
+
+  { id:'disco', es:'Disco', ru:'Диско', icon:'🪩', bpm:120, mode:'minor', flavor:'seventh', kit:'electro',
+    progs:[['i','iv','VII','III'],['i7','iv7','i7','iv7'],['VI','VII','i','i']],
+    drums:{K:'x...x...x...x...',S:'....x.......x...',H:'x...x...x...x...',O:'..x...x...x...x.'}, fill:true, crash:true,
+    comp:{type:'block',inst:'strings',hits:[[0,6,.8],[6,2,.7],[8,6,.8],[14,2,.7]]},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'8'],[4,2,'R'],[6,2,'8'],[8,2,'R'],[10,2,'8'],[12,2,'R'],[14,2,'8']]},
+    mel:{inst:'synthLead',density:.55,oct:72,min:1,scale:'diatonic',legato:.85}},
+
+  { id:'house', es:'House', ru:'Хаус', icon:'🎧', bpm:124, mode:'minor', flavor:'seventh', kit:'electro',
+    progs:[['i','VI','III','VII'],['i7','iv7','VI','V'],['i7','i7','iv7','iv7']],
+    drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'.x.x.x.x.x.x.x.x'}, fill:false, crash:true,
+    comp:{type:'block',inst:'piano',hits:[[2,2,.85],[6,1,.7],[10,2,.85],[13,2,.7]]},
+    bass:{inst:'synthBass',pat:[[2,2,'R'],[6,2,'R'],[10,2,'R'],[14,2,'8']]},
+    mel:{inst:'pluck',density:.5,oct:74,min:1,scale:'diatonic',legato:.8}},
+
+  { id:'hiphop', es:'Hip-Hop', ru:'Хип-хоп', icon:'🧢', bpm:90, mode:'minor', flavor:'seventh', kit:'boombap',
+    progs:[['i','VI','iv','V'],['i7','iv7','i7','V7'],['i','VII','VI','VII']],
+    drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.45,g:16}, fill:false, adapt16:true,
+    comp:{type:'block',inst:'epiano',hits:[[0,8,.8],[8,8,.75]]},
+    bass:{inst:'fingerBass',pat:[[0,4,'R'],[7,2,'R'],[10,3,'5'],[14,2,'R']]},
+    mel:{inst:'bell',density:.4,oct:74,min:2,scale:'penta',legato:.9}},
+
+  { id:'trap', es:'Trap', ru:'Трэп', icon:'💎', bpm:140, mode:'minor', flavor:'triad', kit:'e808',
+    progs:[['i','VI','i','V'],['i','iv','VI','V'],['i','bII','i','V']],
+    drums:{K:'x.....x...x.....',C:'........X.......',H:'x.x.x.x.x.x.x.x.'}, rolls:true, fill:false,
+    comp:{type:'block',inst:'darkPad',hits:[[0,16,.7]]},
+    bass:{inst:'bass808',pat:[[0,6,'R'],[6,4,'R'],[10,6,'5']]},
+    mel:{inst:'bell',density:.45,oct:74,min:2,scale:'diatonic',legato:.9}},
+
+  { id:'blues', es:'Blues', ru:'Блюз', icon:'🎺', bpm:88, mode:'major', flavor:'triad', kit:'acoustic',
+    progs:[['I7','IV7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','V7'],['I7','I7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','I7']],
+    drums:{K:'x.......x.......',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:1,g:8}, fill:true, crash:true,
+    comp:{type:'block',inst:'organ',hits:[[0,2,.8],[2,2,.6],[4,2,.8],[6,2,.6],[8,2,.8],[10,2,.6],[12,2,.8],[14,2,.6]],legato:.8},
+    bass:{inst:'fingerBass',pat:[[0,2,'R'],[2,2,'3'],[4,2,'5'],[6,2,'6'],[8,2,'b7'],[10,2,'6'],[12,2,'5'],[14,2,'3']]},
+    mel:{inst:'sax',density:.5,oct:70,min:2,scale:'blues',legato:.9}},
+
+  { id:'country', es:'Country', ru:'Кантри', icon:'🤠', bpm:110, mode:'major', flavor:'triad', kit:'brush',
+    progs:[['I','IV','I','V'],['I','IV','V','I'],['I','V','IV','I']],
+    drums:{K:'x.......x.......',S:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:false,
+    comp:{type:'strum',inst:'steel',hits:[[4,3,.8],[6,1,.55],[12,3,.8],[14,1,.55]]},
+    bass:{inst:'fingerBass',pat:[[0,4,'R'],[8,4,'5']]},
+    mel:{inst:'violin',density:.55,oct:72,min:1,scale:'penta',legato:.9}},
+
+  { id:'reggae', es:'Reggae', ru:'Регги', icon:'🦁', bpm:76, mode:'major', flavor:'triad', kit:'soft',
+    progs:[['I','IV','V','IV'],['vi','IV','I','V'],['I','I','IV','IV']],
+    drums:{K:'........x.......',R:'........x.......',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.25,g:16}, fill:true, crash:false,
+    comp:{type:'block',inst:'cleanGuitar',hits:[[2,1,.8],[6,1,.8],[10,1,.8],[14,1,.8]],legato:.6},
+    bass:{inst:'fingerBass',pat:[[2,2,'R'],[4,3,'R'],[8,2,'5'],[10,2,'8'],[12,4,'5']]},
+    mel:{inst:'brass',density:.45,oct:70,min:1,scale:'diatonic',legato:.9}},
+
+  { id:'synthwave', es:'Synthwave', ru:'Синтвейв', icon:'🌆', bpm:100, mode:'minor', flavor:'triad', kit:'electro',
+    progs:[['i','VI','III','VII'],['VI','VII','i','i'],['i','iv','VI','VII']],
+    drums:{K:'x...x...x...x...',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'arp',inst:'pluck',grid:1,seq:[0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3]},
+    bass:{inst:'synthBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'8']]},
+    mel:{inst:'synthLead',density:.45,oct:72,min:2,scale:'diatonic',legato:.95}},
+
+  { id:'lofi', es:'Lo-fi', ru:'Лоу-фай', icon:'☕', bpm:80, mode:'major', flavor:'seventh', kit:'lofi',
+    progs:[['IV','iii','ii','I'],['ii','V7','I','vi'],['I','vi','ii','V7']],
+    drums:{K:'x.....x...x.....',S:'....x.......x...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.6,g:16}, fill:false,
+    comp:{type:'strum',inst:'epiano',hits:[[0,6,.75],[6,4,.6],[10,6,.7]]},
+    bass:{inst:'upright',pat:[[0,5,'R'],[6,2,'5'],[8,6,'R'],[14,2,'A']]},
+    mel:{inst:'flute',density:.4,oct:72,min:2,scale:'penta',legato:.9}},
+
+  { id:'metal', es:'Metal', ru:'Метал', icon:'🤘', bpm:150, mode:'minor', flavor:'triad', kit:'acoustic',
+    progs:[['i','VI','VII','i'],['i','bII','i','VII'],['i','i','VI','VII']],
+    drums:{K:'xxxxxxxxxxxxxxxx',S:'....X.......X...',Y:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,1,.9],[1,1,.6],[2,1,.7],[3,1,.6],[4,1,.9],[5,1,.6],[6,1,.7],[7,1,.6],[8,1,.9],[9,1,.6],[10,1,.7],[11,1,.6],[12,1,.9],[13,1,.6],[14,1,.7],[15,1,.6]],legato:.8},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
+    mel:{inst:'distGuitar',density:.6,oct:67,min:2,scale:'diatonic',legato:.95}},
+
+  { id:'rapmist', es:'Rap misterioso', ru:'Таинственный рэп', icon:'🕯️', bpm:86, mode:'minor', flavor:'triad', kit:'boombap',
+    progs:[['i','i','bII','V'],['i','VI','iv','V7'],['i','VII','VI','V']],
+    drums:{K:'x......x.x......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.3,g:16}, fill:false, adapt16:true,
+    comp:{type:'block',inst:'darkPad',hits:[[0,16,.7]]},
+    bass:{inst:'bass808',pat:[[0,6,'R'],[7,1,'R'],[8,6,'5'],[14,2,'A']]},
+    mel:{inst:'musicBox',density:.45,oct:76,min:2,scale:'diatonic',legato:.9}},
+];
+
+/* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
+const CHORDS = {
+  major: { 'I':[0,'maj'],'ii':[2,'min'],'iii':[4,'min'],'IV':[5,'maj'],'V':[7,'maj'],'vi':[9,'min'],'vii°':[11,'dim'],
+           'V7':[7,'7'],'I7':[0,'7'],'IV7':[5,'7'],'II7':[2,'7'],'III7':[4,'7'],'VI7':[9,'7'],
+           'iv':[5,'min'],'bIII':[3,'maj'],'bVI':[8,'maj'],'bVII':[10,'maj'],'Isus4':[0,'sus4'],'Vsus4':[7,'sus4'] },
+  minor: { 'i':[0,'min'],'ii°':[2,'dim'],'III':[3,'maj'],'iv':[5,'min'],'v':[7,'min'],'V':[7,'maj'],'V7':[7,'7'],
+           'VI':[8,'maj'],'VII':[10,'maj'],'IV':[5,'maj'],'bII':[1,'maj'],'i7':[0,'m7'],'iv7':[5,'m7'],'v7':[7,'m7'],
+           'vii°':[11,'dim'],'I':[0,'maj'] }
+};
+/* conversión mayor <-> menor al cambiar el modo */
+const MODE_MAP = {
+  toMinor:{'I':'i','ii':'ii°','iii':'III','IV':'iv','V':'V','vi':'VI','vii°':'VII','V7':'V7','I7':'i7','IV7':'iv7','II7':'ii°','III7':'III','VI7':'VI','iv':'iv','bIII':'III','bVI':'VI','bVII':'VII','Isus4':'i','Vsus4':'V'},
+  toMajor:{'i':'I','ii°':'ii','III':'bIII','iv':'IV','v':'V','V':'V','V7':'V7','VI':'bVI','VII':'bVII','IV':'IV','bII':'ii','i7':'I','iv7':'IV','v7':'V7','vii°':'vii°','I':'I'}
+};
+/* transiciones para acordes al azar */
+const MARKOV = {
+  major:{'I':['IV','V','vi','ii','iii'],'ii':['V','V7','IV'],'iii':['vi','IV'],'IV':['I','V','ii','vi'],'V':['I','vi','IV'],'V7':['I','vi'],'vi':['IV','ii','V','iii']},
+  minor:{'i':['iv','VI','VII','III','v'],'iv':['i','V7','VII','VI'],'VI':['VII','iv','III','V'],'VII':['III','i','VI'],'III':['VI','iv','VII'],'V7':['i','VI'],'V':['i','VI'],'v':['i','VI']}
+};
+
+/* ---------- Instrumentos (síntesis Web Audio) ---------- */
+const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','synthLead','squareLead','pluck','nylon','steel','cleanGuitar','distGuitar','clav','brass','bandoneon','flute','sax','violin','bell','musicBox','marimba'];
+const BASSES = ['fingerBass','pickBass','synthBass','bass808','upright'];
+
+const INST_NAMES = {
+  piano:['Piano','Фортепиано'], epiano:['Piano eléctrico','Электропиано'], organ:['Órgano','Орган'], strings:['Cuerdas','Струнные'],
+  pad:['Colchón (pad)','Пэд'], darkPad:['Pad oscuro','Тёмный пэд'], synthLead:['Sinte lead','Синт-лид'], squareLead:['Lead cuadrado','Квадратный лид'],
+  pluck:['Pluck','Плак'], nylon:['Guitarra criolla','Нейлоновая гитара'], steel:['Guitarra acústica','Акустическая гитара'],
+  cleanGuitar:['Guitarra limpia','Чистая гитара'], distGuitar:['Guitarra distorsionada','Гитара с перегрузом'], clav:['Clavinet','Клавинет'],
+  brass:['Metales','Духовые'], bandoneon:['Bandoneón / acordeón','Бандонеон / аккордеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
+  violin:['Violín','Скрипка'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
+  fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
+  bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
+  drums:['Batería','Ударные']
+};
+
+const KEY_NAMES = {
+  es:['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
+  ru:['До','До♯','Ре','Ми♭','Ми','Фа','Фа♯','Соль','Ля♭','Ля','Си♭','Си']
+};
+
+/* ---------- Textos ES / RU ---------- */
+const I18N = {
+  es:{
+    subtitle:'Generador de música: melodía, acordes, bajo y batería',
+    helpTitle:'Instrucciones fáciles',
+    help:[
+      'Elegí un <b>estilo</b>. El tempo, los acordes y los instrumentos se cargan solos.',
+      'Elegí la <b>tonalidad</b> y el <b>tempo</b>. Los ritmos se adaptan solos a la velocidad.',
+      'Cambiá los <b>acordes</b> tocando cada compás, o probá «Progresión del estilo» y «Acordes al azar».',
+      'Tocá <b>▶</b> para escuchar. Con <b>🎲</b> cambiás una sola pista: melodía, acompañamiento, bajo o batería.',
+      'Cuando te guste, bajala en <b>MP3</b> (o en <b>MIDI</b> para seguir editándola).'
+    ],
+    sStyle:'Estilo', sKeyTempo:'Tonalidad y tempo', sChords:'Acordes', sTracks:'Pistas', sExport:'Exportar',
+    key:'Tonalidad', mode:'Modo', major:'Mayor', minor:'Menor', bars:'Compases', meter:'Compás',
+    tempo:'Tempo', styleTempo:'Tempo del estilo',
+    styleProg:'Progresión del estilo', randomProg:'Acordes al azar',
+    chordHint:'Tocá un compás para elegir otro acorde. Podés combinar los acordes como quieras.',
+    melody:'Melodía', comp:'Acompañamiento (acordes)', bass:'Bajo', drums:'Batería',
+    instrument:'Instrumento', volume:'Volumen', mute:'Silenciar', regen:'Nueva',
+    generateAll:'Generar todo', play:'Reproducir', stop:'Parar', loop:'Repetir',
+    ending:'Agregar final (acorde de cierre)', mp3:'Descargar MP3', midi:'Descargar MIDI', wav:'Descargar WAV',
+    rendering:'Grabando el audio…', encoding:'Creando el MP3…', ready:'¡Listo! Se descargó',
+    mp3fail:'No se pudo cargar el codificador MP3 (hace falta internet). Te bajo el archivo en WAV.',
+    adaptTitle:'Adaptación al tempo',
+    a_h16:'hi-hat en semicorcheas', a_h8:'hi-hat en corcheas', a_h4:'hi-hat en negras', a_k8:'doble bombo en corcheas',
+    a_m16:'melodía con semicorcheas', a_m8:'melodía en corcheas', a_m4:'melodía con notas largas',
+    a_arp8:'arpegio en corcheas', a_bass:'bajo simplificado', a_none:'ritmo original del estilo',
+    footer:'Hecho para Luis Fader · todo se genera en tu navegador',
+    roman:'Grado'
+  },
+  ru:{
+    subtitle:'Генератор музыки: мелодия, аккорды, бас и ударные',
+    helpTitle:'Простая инструкция',
+    help:[
+      'Выберите <b>стиль</b>. Темп, аккорды и инструменты подставятся сами.',
+      'Выберите <b>тональность</b> и <b>темп</b>. Ритмы сами подстраиваются под скорость.',
+      'Меняйте <b>аккорды</b>, нажимая на такт, или попробуйте «Прогрессия стиля» и «Случайные аккорды».',
+      'Нажмите <b>▶</b>, чтобы послушать. Кнопка <b>🎲</b> меняет только одну дорожку: мелодию, аккомпанемент, бас или ударные.',
+      'Когда понравится — скачайте в <b>MP3</b> (или в <b>MIDI</b>, чтобы редактировать дальше).'
+    ],
+    sStyle:'Стиль', sKeyTempo:'Тональность и темп', sChords:'Аккорды', sTracks:'Дорожки', sExport:'Экспорт',
+    key:'Тональность', mode:'Лад', major:'Мажор', minor:'Минор', bars:'Такты', meter:'Размер',
+    tempo:'Темп', styleTempo:'Темп стиля',
+    styleProg:'Прогрессия стиля', randomProg:'Случайные аккорды',
+    chordHint:'Нажмите на такт, чтобы выбрать другой аккорд. Аккорды можно сочетать как угодно.',
+    melody:'Мелодия', comp:'Аккомпанемент (аккорды)', bass:'Бас', drums:'Ударные',
+    instrument:'Инструмент', volume:'Громкость', mute:'Без звука', regen:'Заново',
+    generateAll:'Создать всё', play:'Играть', stop:'Стоп', loop:'Повтор',
+    ending:'Добавить концовку (финальный аккорд)', mp3:'Скачать MP3', midi:'Скачать MIDI', wav:'Скачать WAV',
+    rendering:'Записываю звук…', encoding:'Создаю MP3…', ready:'Готово! Файл скачан',
+    mp3fail:'Не удалось загрузить MP3-кодировщик (нужен интернет). Скачиваю файл в WAV.',
+    adaptTitle:'Подстройка под темп',
+    a_h16:'хай-хэт шестнадцатыми', a_h8:'хай-хэт восьмыми', a_h4:'хай-хэт четвертями', a_k8:'двойная бочка восьмыми',
+    a_m16:'мелодия с шестнадцатыми', a_m8:'мелодия восьмыми', a_m4:'мелодия длинными нотами',
+    a_arp8:'арпеджио восьмыми', a_bass:'упрощённый бас', a_none:'исходный ритм стиля',
+    footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере',
+    roman:'Ступень'
+  }
+};
