@@ -148,6 +148,13 @@ const STYLES = [
     bass:{inst:'synthBass',pat:[[0,6,'R'],[6,2,'R'],[8,4,'R'],[12,2,'8'],[14,2,'5']]},
     mel:{inst:'squareLead',density:.5,oct:76,min:2,scale:'diatonic',legato:.95}},
 
+  { id:'ondedamore', es:'Волны любви (Onde d\'amore)', ru:'Волны любви', icon:'💞', bpm:76, mode:'minor', flavor:'triad', kit:'soft', sampleKit:'Kit3', melType:3,
+    progs:[['i','VI','III','VII'],['VI','III','VII','i'],['i','iv','VI','V'],['i','VI','iv','V7'],['VI','VII','III','i'],['i','VII','VI','VII']],
+    drums:{K:'x.......x.......',R:'............x...',P:'..x...x...x...x.'}, fill:false, crash:false, drumVol:.5,
+    comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},
+    bass:{inst:'cello',pat:[[0,8,'R'],[8,8,'5']]},
+    mel:{inst:'violin',density:.45,oct:74,min:2,scale:'diatonic',legato:1}},
+
   { id:'rapmist', es:'Rap misterioso', ru:'Таинственный рэп', icon:'🕯️', bpm:86, mode:'minor', flavor:'triad', kit:'boombap',
     progs:[['i','i','bII','V'],['i','VI','iv','V7'],['i','VII','VI','V']],
     drums:{K:'x......x.x......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.3,g:16}, fill:false, adapt16:true,

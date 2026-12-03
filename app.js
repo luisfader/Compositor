@@ -20,7 +20,7 @@ function defaultState(styleId,keep){
     const old=keep&&keep.tracks[t];
     s.tracks[t]={inst:t==='melody'?st.mel.inst:t==='comp'?st.comp.inst:t==='bass'?st.bass.inst:'drums',
       vol:old?old.vol:(t==='drums'?.85:t==='bass'?.85:t==='melody'?.8:.7),mute:old?old.mute:false,solo:false,seed:newSeed()};
-    if(t==='melody')s.tracks[t].type=old&&old.type!=null?old.type:0;
+    if(t==='melody')s.tracks[t].type=st.melType!=null?st.melType:(old&&old.type!=null?old.type:0);
   }
   s.tracks.drums.kit=st.sampleKit||KIT_DEFAULT[st.kit]||'synth';
   return s;
