@@ -158,11 +158,11 @@ $('tracks').addEventListener('input',e=>{
 });
 $('tracks').addEventListener('change',e=>{
   const t=e.target.dataset.t;if(!t)return;
-  if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;saveState();}
+  if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();}
 });
 $('tracks').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
-  if(b.classList.contains('mute')){S.tracks[t].mute=!S.tracks[t].mute;renderTracks();if(player.graph)applyMix(player.graph,S);drawRoll();saveState();}
+  if(b.classList.contains('mute')){S.tracks[t].mute=!S.tracks[t].mute;hideResult();renderTracks();if(player.graph)applyMix(player.graph,S);drawRoll();saveState();}
   if(b.classList.contains('regen')){S.tracks[t].seed=newSeed();GEN[t]=generateTrack(t,S);afterGen();}
 });
 
@@ -170,7 +170,7 @@ $('tracks').addEventListener('click',e=>{
 function loopLen(){return S.bars*16*60/S.bpm/4;}
 function regenerate(){GEN=generateAll(S);renderProg();renderAdapt();afterGen();}
 function afterGen(){
-  drawRoll();saveState();
+  hideResult();drawRoll();saveState();
   if(player.playing)player.update(S,flatten(S,GEN),loopLen());
 }
 $('genAll').addEventListener('click',()=>{for(const t of TRACKS)S.tracks[t].seed=newSeed();regenerate();flash($('genAll'));});
@@ -242,10 +242,40 @@ function download(blob,name){
 function progress(show,frac,text){
   $('progress').hidden=!show;if(!show)return;$('progBar').style.width=Math.round(frac*100)+'%';$('progText').textContent=text||'';
 }
+/* archivo creado: se puede escuchar, descargar o enviar a otra app */
+let lastFile=null,lastUrl=null;
+const MIME={mp3:'audio/mpeg',wav:'audio/wav',mid:'audio/midi'};
+function showResult(blob,ext){
+  const name=`${fileBase()}.${ext}`;
+  lastFile=new File([blob],name,{type:MIME[ext]||blob.type});
+  if(lastUrl)URL.revokeObjectURL(lastUrl);
+  lastUrl=URL.createObjectURL(lastFile);
+  $('resName').textContent=name;
+  const au=$('resAudio');au.hidden=ext==='mid';if(ext!=='mid')au.src=lastUrl;else au.removeAttribute('src');
+  $('resHint').hidden=true;$('result').hidden=false;progress(false);
+  $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function hideResult(){
+  if($('result').hidden)return;
+  $('result').hidden=true;const au=$('resAudio');au.pause();au.removeAttribute('src');
+}
+function canShareFile(f){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}));}catch(e){return false;}}
+function shareHint(key){const h=$('resHint');h.textContent=T(key);h.hidden=false;}
+$('resDownload').addEventListener('click',()=>{if(lastFile)download(lastFile,lastFile.name);});
+$('resShare').addEventListener('click',async()=>{
+  if(!lastFile)return;
+  if(canShareFile(lastFile)){
+    try{await navigator.share({files:[lastFile],title:lastFile.name});return;}
+    catch(e){if(e.name==='AbortError')return;console.warn(e);}
+  }
+  // el navegador no puede enviar archivos: se descarga y se explica cómo adjuntarlo
+  download(lastFile,lastFile.name);shareHint('shareNo');
+});
+
 let busy=false;
+function lockExport(on){busy=on;document.querySelectorAll('#expMp3,#expWav,#expMidi').forEach(b=>b.disabled=on);}
 async function exportAudio(kind){
-  if(busy)return;busy=true;
-  document.querySelectorAll('#expMp3,#expWav,#expMidi').forEach(b=>b.disabled=true);
+  if(busy)return;lockExport(true);hideResult();
   try{
     S.ending=$('ending').checked;
     const extra=S.ending?genEnding(S,styleById(S.style),GEN):null;
@@ -260,21 +290,20 @@ async function exportAudio(kind){
       if(blob)ext='mp3';else{alert(T('mp3fail'));}
     }
     if(!blob)blob=encodeWav(buf);
-    download(blob,`${fileBase()}.${ext}`);
-    progress(true,1,`${T('ready')}: ${fileBase()}.${ext}`);
+    showResult(blob,ext);
   }catch(err){console.error(err);progress(true,0,'⚠ '+err.message);}
-  finally{busy=false;document.querySelectorAll('#expMp3,#expWav,#expMidi').forEach(b=>b.disabled=false);}
+  finally{lockExport(false);}
 }
 $('expMp3').addEventListener('click',()=>exportAudio('mp3'));
 $('expWav').addEventListener('click',()=>exportAudio('wav'));
 $('expMidi').addEventListener('click',()=>{
+  if(busy)return;
   S.ending=$('ending').checked;
   const extra=S.ending?genEnding(S,styleById(S.style),GEN):null;
   const names={melody:T('melody'),comp:T('comp'),bass:T('bass'),drums:T('drums')};
-  download(buildMidi(S,GEN,extra,names,T('appName')),`${fileBase()}.mid`);
-  progress(true,1,`${T('ready')}: ${fileBase()}.mid`);
+  showResult(buildMidi(S,GEN,extra,names,T('appName')),'mid');
 });
-$('ending').addEventListener('change',e=>{S.ending=e.target.checked;saveState();});
+$('ending').addEventListener('change',e=>{S.ending=e.target.checked;hideResult();saveState();});
 
 /* --------------------------- idioma --------------------------- */
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;saveState();applyLang();}));

@@ -77,11 +77,20 @@
     <h2><b>5</b><span data-i="sExport"></span></h2>
     <label class="check"><input type="checkbox" id="ending" checked> <span data-i="ending"></span></label>
     <div class="btnRow">
-      <button type="button" class="primary" id="expMp3">⬇ <span data-i="mp3"></span></button>
+      <button type="button" class="primary" id="expMp3">🎧 <span data-i="mp3"></span></button>
+      <button type="button" class="ghost" id="expWav">🎙 <span data-i="wav"></span></button>
       <button type="button" class="ghost" id="expMidi">🎹 <span data-i="midi"></span></button>
-      <button type="button" class="ghost" id="expWav">⬇ <span data-i="wav"></span></button>
     </div>
     <div class="progress" id="progress" hidden><div class="pbar"><i id="progBar"></i></div><span id="progText"></span></div>
+    <div class="result" id="result" hidden>
+      <div class="resName">✅ <span id="resName"></span></div>
+      <audio id="resAudio" controls preload="auto"></audio>
+      <div class="btnRow">
+        <button type="button" class="primary" id="resDownload">⬇ <span data-i="download"></span></button>
+        <button type="button" class="share" id="resShare">📤 <span data-i="share"></span></button>
+      </div>
+      <p class="hint" id="resHint" hidden></p>
+    </div>
   </section>
 
   <footer data-i="footer"></footer>

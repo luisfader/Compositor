@@ -3,7 +3,7 @@
    Luis Fader Gran Compositor — datos: estilos, acordes, textos
    ========================================================= */
 
-/* ---------- 20 estilos (todos en 4/4, 16 semicorcheas por compás) ----------
+/* ---------- 23 estilos (todos en 4/4, 16 semicorcheas por compás) ----------
    drums: K bombo · S caja · C palmas · R aro/rim · H hi-hat cerrado · O hi-hat abierto
           Y ride · P shaker · G güiro · T/M toms   ('X' acento, 'x' normal, 'g' suave)
    bass.pat: [paso, duración, grado]  R raíz · 5 quinta · 8 octava · 3 tercera · b7 · 6 · A aproximación · W walking
@@ -58,6 +58,13 @@ const STYLES = [
     bass:{inst:'upright',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
     mel:{inst:'violin',density:.55,oct:72,min:1,scale:'diatonic',legato:.95}},
 
+  { id:'electrotango', es:'Electro tango', ru:'Электротанго', icon:'🖤', bpm:112, mode:'minor', flavor:'triad', kit:'electro',
+    progs:[['i','iv','V7','i'],['i','VII','VI','V7'],['i','iv','VII','III'],['i','bII','V7','i']],
+    drums:{K:'x.....x.x.......',C:'....X.......X...',H:'x.xxx.xxx.xxx.xx',R:'...x.....x....x.'}, fill:false, crash:true, adapt16:true,
+    comp:{type:'block',inst:'bandoneon',hits:[[0,1,1],[4,1,.85],[8,1,1],[12,1,.85],[14,1,.7]],legato:.55},
+    bass:{inst:'synthBass',pat:[[0,3,'R'],[3,3,'5'],[6,2,'8'],[8,3,'R'],[11,3,'5'],[14,2,'A']]},
+    mel:{inst:'violin',density:.5,oct:72,min:1,scale:'diatonic',legato:.95}},
+
   { id:'cumbia', es:'Cumbia', ru:'Кумбия', icon:'💃', bpm:100, mode:'minor', flavor:'triad', kit:'acoustic',
     progs:[['i','iv','VII','III'],['i','VII','VI','V'],['i','iv','V','i']],
     drums:{K:'x.......x.......',G:'x.xxx.xxx.xxx.xx',H:'..x...x...x...x.',S:'....x.......x...'}, fill:false,
@@ -65,12 +72,12 @@ const STYLES = [
     bass:{inst:'fingerBass',pat:[[0,3,'R'],[4,2,'5'],[8,3,'R'],[12,2,'5'],[14,2,'8']]},
     mel:{inst:'bandoneon',density:.6,oct:72,min:1,scale:'diatonic',legato:.9}},
 
-  { id:'funk', es:'Funk', ru:'Фанк', icon:'🕺', bpm:100, mode:'minor', flavor:'seventh', kit:'acoustic',
-    progs:[['i7','IV','i7','IV'],['i7','iv7','i7','iv7'],['i7','i7','IV','VII']],
-    drums:{K:'x..x..x...x..x..',S:'....X..g.g..X..g',H:'xxxxxxxxxxxxxxxx'}, swing:{a:.15,g:16}, fill:true, crash:false,
-    comp:{type:'block',inst:'clav',hits:[[0,1,.9],[3,1,.7],[6,1,.8],[7,1,.6],[10,1,.8],[12,1,.7],[14,1,.75]],legato:.6},
-    bass:{inst:'fingerBass',pat:[[0,1,'R'],[2,1,'8'],[3,1,'R'],[6,1,'b7'],[7,1,'8'],[10,1,'R'],[12,1,'5'],[14,1,'b7'],[15,1,'8']]},
-    mel:{inst:'brass',density:.55,oct:70,min:1,scale:'penta',legato:.75}},
+  { id:'cumbia2', es:'Cumbia 2', ru:'Кумбия 2', icon:'🎹', bpm:96, mode:'minor', flavor:'triad', kit:'electro',
+    progs:[['i','VII','VI','V'],['i','iv','i','V'],['i','III','VII','i'],['iv','i','V','i']],
+    drums:{K:'x.......x.......',G:'x.xxx.xxx.xxx.xx',R:'....x.......x...',O:'..x...x...x...x.',T:'..............xx'}, fill:false, crash:true,
+    comp:{type:'block',inst:'pluck',hits:[[2,1,.85],[6,1,.85],[10,1,.85],[14,1,.85]],legato:.7},
+    bass:{inst:'synthBass',pat:[[0,2,'R'],[3,1,'R'],[4,2,'5'],[8,2,'R'],[11,1,'R'],[12,2,'5'],[14,2,'8']]},
+    mel:{inst:'squareLead',density:.65,oct:74,min:1,scale:'diatonic',legato:.85}},
 
   { id:'disco', es:'Disco', ru:'Диско', icon:'🪩', bpm:120, mode:'minor', flavor:'seventh', kit:'electro',
     progs:[['i','iv','VII','III'],['i7','iv7','i7','iv7'],['VI','VII','i','i']],
@@ -142,12 +149,26 @@ const STYLES = [
     bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
     mel:{inst:'distGuitar',density:.6,oct:67,min:2,scale:'diatonic',legato:.95}},
 
+  { id:'numetal', es:'Nu metal', ru:'Ню-метал', icon:'⛓️', bpm:100, mode:'minor', flavor:'triad', kit:'acoustic',
+    progs:[['i','i','bII','i'],['i','VI','bII','VII'],['i','i','VI','V'],['i','iv','bII','i']],
+    drums:{K:'x..x..x...x.x...',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,1,1],[1,1,.7],[3,2,.9],[6,1,.85],[8,1,1],[10,1,.75],[11,2,.9],[14,1,.8]],legato:.7},
+    bass:{inst:'pickBass',pat:[[0,1,'R'],[1,1,'R'],[3,2,'R'],[6,1,'R'],[8,1,'R'],[10,1,'R'],[11,2,'R'],[14,2,'A']]},
+    mel:{inst:'bell',density:.35,oct:72,min:2,scale:'diatonic',legato:.95}},
+
   { id:'rapmist', es:'Rap misterioso', ru:'Таинственный рэп', icon:'🕯️', bpm:86, mode:'minor', flavor:'triad', kit:'boombap',
     progs:[['i','i','bII','V'],['i','VI','iv','V7'],['i','VII','VI','V']],
     drums:{K:'x......x.x......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.3,g:16}, fill:false, adapt16:true,
     comp:{type:'block',inst:'darkPad',hits:[[0,16,.7]]},
     bass:{inst:'bass808',pat:[[0,6,'R'],[7,1,'R'],[8,6,'5'],[14,2,'A']]},
     mel:{inst:'musicBox',density:.45,oct:76,min:2,scale:'diatonic',legato:.9}},
+
+  { id:'rapmist2', es:'Rap misterioso 2', ru:'Таинственный рэп 2', icon:'🌊', bpm:76, mode:'minor', flavor:'triad', kit:'boombap',
+    progs:[['i','VI','bII','V7'],['i','iv','V7','i'],['i','VI','iv','V7'],['i','i','bII','V']],
+    drums:{K:'x......x..x.....',S:'........X.......',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.25,g:16}, rolls:true, fill:false, adapt16:true,
+    comp:{type:'arp',inst:'piano',grid:4/3,seq:[0,1,2,0,1,2,1,2,3,1,2,3]},
+    bass:{inst:'bass808',pat:[[0,7,'R'],[7,1,'R'],[10,6,'5']]},
+    mel:{inst:'violin',density:.35,oct:72,min:2,scale:'diatonic',legato:1}},
 ];
 
 /* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
@@ -202,7 +223,7 @@ const I18N = {
       'Elegí la <b>tonalidad</b> y el <b>tempo</b>. Los ritmos se adaptan solos a la velocidad.',
       'Cambiá los <b>acordes</b> tocando cada compás, o probá «Progresión del estilo» y «Acordes al azar».',
       'Tocá <b>▶</b> para escuchar. Con <b>🎲</b> cambiás una sola pista: melodía, acompañamiento, bajo o batería.',
-      'Cuando te guste, bajala en <b>MP3</b> (o en <b>MIDI</b> para seguir editándola).'
+      'Cuando te guste, tocá <b>Crear MP3</b>. Después podés <b>descargarla</b> o <b>enviarla</b> a Telegram, WhatsApp u otra app (o creá un <b>MIDI</b> para seguir editándola).'
     ],
     sStyle:'Estilo', sKeyTempo:'Tonalidad y tempo', sChords:'Acordes', sTracks:'Pistas', sExport:'Exportar',
     key:'Tonalidad', mode:'Modo', major:'Mayor', minor:'Menor', bars:'Compases', meter:'Compás',
@@ -212,7 +233,9 @@ const I18N = {
     melody:'Melodía', comp:'Acompañamiento (acordes)', bass:'Bajo', drums:'Batería',
     instrument:'Instrumento', volume:'Volumen', mute:'Silenciar', regen:'Nueva',
     generateAll:'Generar todo', play:'Reproducir', stop:'Parar', loop:'Repetir',
-    ending:'Agregar final (acorde de cierre)', mp3:'Descargar MP3', midi:'Descargar MIDI', wav:'Descargar WAV',
+    ending:'Agregar final (acorde de cierre)', mp3:'Crear MP3', midi:'Crear MIDI', wav:'Crear WAV',
+    download:'Descargar', share:'Enviar a… (Telegram, WhatsApp)',
+    shareNo:'Este navegador no puede enviar archivos directo a otras apps, así que se descargó. Abrí Telegram, tocá 📎 y elegí el archivo descargado. (En el celular el botón «Enviar» abre Telegram directamente.)',
     rendering:'Grabando el audio…', encoding:'Creando el MP3…', ready:'¡Listo! Se descargó',
     mp3fail:'No se pudo cargar el codificador MP3 (hace falta internet). Te bajo el archivo en WAV.',
     adaptTitle:'Adaptación al tempo',
@@ -231,7 +254,7 @@ const I18N = {
       'Выберите <b>тональность</b> и <b>темп</b>. Ритмы сами подстраиваются под скорость.',
       'Меняйте <b>аккорды</b>, нажимая на такт, или попробуйте «Прогрессия стиля» и «Случайные аккорды».',
       'Нажмите <b>▶</b>, чтобы послушать. Кнопка <b>🎲</b> меняет только одну дорожку: мелодию, аккомпанемент, бас или ударные.',
-      'Когда понравится — скачайте в <b>MP3</b> (или в <b>MIDI</b>, чтобы редактировать дальше).'
+      'Когда понравится — нажмите <b>Создать MP3</b>. Потом можно <b>скачать</b> файл или <b>отправить</b> его в Telegram, WhatsApp и другие приложения (или создайте <b>MIDI</b>, чтобы редактировать дальше).'
     ],
     sStyle:'Стиль', sKeyTempo:'Тональность и темп', sChords:'Аккорды', sTracks:'Дорожки', sExport:'Экспорт',
     key:'Тональность', mode:'Лад', major:'Мажор', minor:'Минор', bars:'Такты', meter:'Размер',
@@ -241,7 +264,9 @@ const I18N = {
     melody:'Мелодия', comp:'Аккомпанемент (аккорды)', bass:'Бас', drums:'Ударные',
     instrument:'Инструмент', volume:'Громкость', mute:'Без звука', regen:'Заново',
     generateAll:'Создать всё', play:'Играть', stop:'Стоп', loop:'Повтор',
-    ending:'Добавить концовку (финальный аккорд)', mp3:'Скачать MP3', midi:'Скачать MIDI', wav:'Скачать WAV',
+    ending:'Добавить концовку (финальный аккорд)', mp3:'Создать MP3', midi:'Создать MIDI', wav:'Создать WAV',
+    download:'Скачать', share:'Отправить… (Telegram, WhatsApp)',
+    shareNo:'Этот браузер не умеет отправлять файлы напрямую в приложения, поэтому файл скачан. Откройте Telegram, нажмите 📎 и выберите скачанный файл. (На телефоне кнопка «Отправить» сразу открывает Telegram.)',
     rendering:'Записываю звук…', encoding:'Создаю MP3…', ready:'Готово! Файл скачан',
     mp3fail:'Не удалось загрузить MP3-кодировщик (нужен интернет). Скачиваю файл в WAV.',
     adaptTitle:'Подстройка под темп',

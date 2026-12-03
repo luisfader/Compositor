@@ -310,7 +310,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','funk'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','rapmist2','numetal','electrotango'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
@@ -597,7 +597,8 @@ async function renderOffline(song,events,totalSec){
 }
 function toInt16(f){const o=new Int16Array(f.length);for(let i=0;i<f.length;i++){const s=Math.max(-1,Math.min(1,f[i]));o[i]=s<0?s*0x8000:s*0x7FFF;}return o;}
 
-const LAME_URLS=['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://unpkg.com/lamejs@1.2.1/lame.min.js','https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.0/lame.min.js'];
+/* primero la copia local (funciona sin internet), después los CDN */
+const LAME_URLS=['vendor/lame.min.js','https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js','https://unpkg.com/lamejs@1.2.1/lame.min.js','https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.0/lame.min.js'];
 function loadLame(){
   if(window.lamejs)return Promise.resolve(true);
   return LAME_URLS.reduce((p,url)=>p.then(ok=>ok||new Promise(res=>{
