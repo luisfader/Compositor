@@ -21,6 +21,10 @@ h1 em{font-style:normal;color:var(--gold)}
 .lang button.on{background:var(--gold);color:#1b1222}
 main{max-width:1100px;margin:0 auto;padding:8px clamp(10px,3vw,30px)}
 .card{background:linear-gradient(180deg,var(--card),#1a1524);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2.4vw,24px);margin:14px 0}
+.intro-art{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:0 12px 28px rgba(0,0,0,.26)}
+.intro .help{margin:0}
+@media(max-width:720px){.intro{grid-template-columns:minmax(0,1fr)}.intro-art{max-width:560px;justify-self:center}}
 h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:17px}
 h2 b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1b1222;font-size:14px}
 .help summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px}
