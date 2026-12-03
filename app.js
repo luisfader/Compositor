@@ -20,8 +20,9 @@ function defaultState(styleId,keep){
     const old=keep&&keep.tracks[t];
     s.tracks[t]={inst:t==='melody'?st.mel.inst:t==='comp'?st.comp.inst:t==='bass'?st.bass.inst:'drums',
       vol:old?old.vol:(t==='drums'?.85:t==='bass'?.85:t==='melody'?.8:.7),mute:old?old.mute:false,solo:false,seed:newSeed()};
+    if(t==='melody')s.tracks[t].type=old&&old.type!=null?old.type:0;
   }
-  s.tracks.drums.kit=KIT_DEFAULT[st.kit]||'synth';
+  s.tracks.drums.kit=st.sampleKit||KIT_DEFAULT[st.kit]||'synth';
   return s;
 }
 function expandProg(p,bars){const out=[];for(let i=0;i<bars;i++)out.push(p[i%p.length]);return out;}
@@ -151,7 +152,7 @@ function renderTracks(){
                   :`<select data-t="drums" class="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===tr.kit?' selected':''}>${kitName(k)}</option>`).join('')}</select>`;
     return`<div class="track" style="--c:${COLORS[t]}">
       <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong></div>
-      <label class="lbl"><span>${T('instrument')}</span>${sel}</label>
+      <label class="lbl"><span>${T('instrument')}</span>${sel}</label>${t==='melody'?`<label class="lbl"><span>${T('melType')}</span><select data-t="melody" class="mtype">${MEL_TYPES.map((m,i)=>`<option value="${i}"${i===(tr.type|0)?' selected':''}>${i+1}. ${S.lang==='ru'?m.ru:m.es}</option>`).join('')}</select></label>`:''}
       <div class="tc">
         <input type="range" min="0" max="1.2" step="0.01" value="${tr.vol}" data-t="${t}" class="vol" aria-label="${T('volume')}">
         <button type="button" class="mute${tr.mute?' on':''}" data-t="${t}" title="${T('mute')}">${tr.mute?'🔇':'🔊'}</button>
@@ -166,6 +167,7 @@ $('tracks').addEventListener('input',e=>{
 $('tracks').addEventListener('change',e=>{
   const t=e.target.dataset.t;if(!t)return;
   if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();preloadSounds();}
+  if(e.target.classList.contains('mtype')){S.tracks.melody.type=+e.target.value;S.tracks.melody.seed=newSeed();GEN.melody=generateTrack('melody',S);afterGen();}
   if(e.target.classList.contains('kit')){S.tracks.drums.kit=e.target.value;hideResult();saveState();preloadSounds();}
 });
 $('tracks').addEventListener('click',e=>{

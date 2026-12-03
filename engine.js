@@ -149,19 +149,67 @@ function toTriplets(notes){
   return out;
 }
 
+/* ---------- 12 tipos de melodía (sirven para todos los estilos) ----------
+   contour: forma de la línea · dens: más o menos notas · leap: saltos (arpegio) · hook: motivo repetido
+   sync: ritmo sincopado · call: pregunta y respuesta · long: notas largas · fast: corridas rápidas · oct: registro */
+const MEL_TYPES=[
+  {id:'canto',   es:'Cantable',               ru:'Напевная',               contour:'arch'},
+  {id:'sube',    es:'Ascendente',             ru:'Восходящая',             contour:'rise', dens:1.2},
+  {id:'baja',    es:'Descendente',            ru:'Нисходящая',             contour:'fall', dens:.8},
+  {id:'ola',     es:'En olas',                ru:'Волнами',                contour:'wave', dens:1.35},
+  {id:'arpegio', es:'Arpegiada (saltos)',     ru:'Арпеджио (скачки)',      contour:'wave', leap:true, dens:1.15},
+  {id:'gancho',  es:'Gancho pegadizo',        ru:'Цепляющий мотив',        contour:'flat', hook:true},
+  {id:'pregunta',es:'Pregunta y respuesta',   ru:'Вопрос и ответ',         contour:'arch', call:true},
+  {id:'sincopa', es:'Sincopada',              ru:'Синкопированная',        contour:'arch', sync:true},
+  {id:'lirica',  es:'Lírica (notas largas)',  ru:'Лирическая (долгие ноты)',contour:'arch', long:true, dens:.5},
+  {id:'rapida',  es:'Rápida (corridas)',      ru:'Быстрая (пассажи)',      contour:'wave', fast:true, dens:1.7},
+  {id:'grave',   es:'Grave y oscura',         ru:'Низкая и тёмная',        contour:'valley', oct:-7, dens:.85},
+  {id:'aguda',   es:'Aguda y brillante',      ru:'Высокая и яркая',        contour:'rise', oct:5}
+];
+function contourAt(kind,pos){
+  switch(kind){
+    case 'rise':return -6+pos*12;
+    case 'fall':return 6-pos*12;
+    case 'wave':return Math.sin(Math.PI*4*pos)*5;
+    case 'valley':return 2-Math.sin(Math.PI*pos)*6;
+    case 'flat':return 0;
+    default:return Math.round(Math.sin(Math.PI*pos)*6)-2;
+  }
+}
+/* células rítmicas sincopadas (en semicorcheas) */
+const SYNC_CELLS=[[[0,3],[3,3],[6,2],[8,3],[11,3],[14,2]],[[2,2],[4,3],[7,3],[10,2],[12,4]],[[0,2],[3,3],[6,4],[11,2],[14,2]],
+  [[1,2],[3,2],[6,3],[9,3],[12,2],[14,2]],[[0,3],[3,5],[10,2],[12,4]],[[2,4],[6,2],[8,3],[11,5]]];
+function rhythmFor(r,mt,dens,minLen){
+  if(mt.sync){
+    let c=pick(r,SYNC_CELLS).map(x=>x.slice());
+    if(minLen>=2)c=c.filter(([s])=>s%2===0).map(([s],i,a)=>[s,(i+1<a.length?a[i+1][0]:16)-s]);
+    return c.length?c:[[0,8],[8,8]];
+  }
+  if(mt.long){const opts=[[[0,8],[8,8]],[[0,12],[12,4]],[[0,4],[4,12]],[[0,6],[6,10]],[[0,16]],[[0,4],[4,4],[8,8]]];return pick(r,opts).map(x=>x.slice());}
+  if(mt.fast&&minLen===1&&r()<.6){
+    const out=[];for(let s=0;s<16;s++){if(s>=12&&r()<.5){out.push([s,16-s]);break;}out.push([s,1]);}return out;
+  }
+  return genRhythm(r,dens,minLen);
+}
+
 function genMelody(song,st,seed){
-  const r=mulberry32(seed);
-  const minLen=melMinLen(st,song.bpm);
-  let dens=st.mel.density;if(song.bpm>=150)dens*=.8;if(song.bpm<=75)dens*=.9;
-  const center=st.mel.oct,lo=center-8,hi=center+9;
-  const motif=[genRhythm(r,dens,minLen),genRhythm(r,dens,minLen),genRhythm(r,dens,minLen)];
-  const motifB=[genRhythm(r,dens*1.1,minLen),genRhythm(r,dens,minLen)];
-  const cad=cadenceRhythm(r,minLen);
+  const ti=song.tracks.melody.type|0;
+  const mt=MEL_TYPES[ti]||MEL_TYPES[0];
+  const r=mulberry32((seed+ti*1013904223)|0);   // cada tipo tiene su propio azar
+  let minLen=melMinLen(st,song.bpm);
+  if(mt.fast&&song.bpm<150)minLen=Math.max(1,minLen/2|0);
+  if(mt.long)minLen=Math.max(minLen,2);
+  let dens=st.mel.density*(mt.dens||1);if(song.bpm>=150)dens*=.8;if(song.bpm<=75)dens*=.9;dens=Math.min(.95,dens);
+  const center=st.mel.oct+(mt.oct||0),lo=center-8,hi=center+9;
+  const motif=[rhythmFor(r,mt,dens,minLen),rhythmFor(r,mt,dens,minLen),rhythmFor(r,mt,dens,minLen)];
+  const motifB=[rhythmFor(r,mt,dens*1.1,minLen),rhythmFor(r,mt,dens,minLen)];
+  const cad=mt.long?[[0,16]]:cadenceRhythm(r,minLen);
   const phrases=Math.ceil(song.bars/4);
   const store=[];const out=[];
   let prev=center;
+  let hookShape=null;   // gancho: intervalos del primer compás, se repiten en todos
   for(let ph=0;ph<phrases;ph++){
-    const type=['A','A2','B','A2'][ph%4];
+    const type=mt.hook?['A','A2','A2','B'][ph%4]:['A','A2','B','A2'][ph%4];
     const nb=Math.min(4,song.bars-ph*4);
     store[ph]=[];
     for(let k=0;k<nb;k++){
@@ -170,6 +218,7 @@ function genMelody(song,st,seed){
       const scale=barScale(song,chord,st);
       const lastOfPhrase=k===nb-1;
       const lastOfSong=bar===song.bars-1;
+      const answer=mt.call&&k%2===1;
       let src=null;
       if(ph>=4&&store[ph-4]&&store[ph-4][k]&&!lastOfSong)src=store[ph-4][k];
       else if(type==='A2'&&store[0]&&store[0][k]&&!lastOfPhrase)src=store[0][k];
@@ -177,17 +226,24 @@ function genMelody(song,st,seed){
       if(src){
         notes=src.map(n=>{const strong=n.s%8===0||n.d>=4;return{s:n.s,d:n.d,p:snapPitch(n.p,strong?chord.pcs:scale)};});
         if(notes.length)prev=notes[notes.length-1].p;
+      }else if(mt.hook&&hookShape&&!(lastOfPhrase&&(lastOfSong||type==='B'))){
+        // mismo dibujo rítmico y melódico, adaptado al acorde de este compás
+        const start=nearestWithPc(prev,chord.pcs[0],lo,hi);let base=start;
+        if(Math.abs(start-center)>7)base=start+(start>center?-12:12);
+        notes=hookShape.map(h=>({s:h.s,d:h.d,p:snapPitch(base+h.iv,h.strong?chord.pcs:scale)}));
+        if(notes.length)prev=notes[notes.length-1].p;
       }else{
         let rh;
-        if(lastOfPhrase&&(type!=='A'||lastOfSong||nb<4))rh=cad;
+        if(answer)rh=r()<.5?cad:[[0,4],[4,12]];
+        else if(lastOfPhrase&&(type!=='A'||lastOfSong||nb<4))rh=cad;
         else if(type==='B')rh=motifB[k%2];
-        else rh=[motif[0],motif[1],motif[0],motif[2]][k];
-        const shift=type==='B'?3:0;
+        else rh=mt.hook?motif[0]:[motif[0],motif[1],motif[0],motif[2]][k];
+        const shift=(type==='B'?3:0)+(answer?-3:0);
         rh.forEach(([s,d],i)=>{
-          const strong=s%8===0||d>=4||(s%4===0&&r()<.7);
+          const strong=mt.leap||s%8===0||d>=4||(s%4===0&&r()<.7);
           const allowed=strong?chord.pcs:scale;
           const pos=(k*16+s)/64;
-          const target=center+shift+Math.round(Math.sin(Math.PI*pos)*6)-2;
+          const target=center+shift+contourAt(mt.contour,pos);
           let p;
           const isFinal=lastOfPhrase&&i===rh.length-1;
           if(isFinal&&(type==='A2'||lastOfSong)){
@@ -198,19 +254,25 @@ function genMelody(song,st,seed){
             for(let q=lo;q<=hi;q++){
               if(!allowed.includes(q%12))continue;
               const dd=Math.abs(q-prev);
-              let ww=dd===0?.5:dd<=2?3:dd<=4?2:dd<=7?.8:.15;
-              if(Math.abs(q-target)<Math.abs(prev-target))ww*=1.6;
+              let ww;
+              if(mt.leap)ww=dd===0?.2:dd<=2?.6:dd<=7?3:dd<=12?1.2:.1;
+              else if(mt.fast)ww=dd===0?.1:dd<=2?5:dd<=4?1:.1;
+              else ww=dd===0?.5:dd<=2?3:dd<=4?2:dd<=7?.8:.15;
+              if(Math.abs(q-target)<Math.abs(prev-target))ww*=mt.contour==='flat'?1.2:mt.contour==='arch'?1.8:2.6;
               c.push(q);w.push(ww);
             }
             p=c.length?wpick(r,c,w):prev;
           }
           notes.push({s,d,p});prev=p;
         });
+        if(mt.hook&&!hookShape&&notes.length){
+          const b0=notes[0].p;hookShape=notes.map(n=>({s:n.s,d:n.d,iv:n.p-b0,strong:n.s%8===0||n.d>=4}));
+        }
       }
       store[ph][k]=notes;
       for(const n of (st.tri?toTriplets(notes):notes)){
         const strong=n.s%4===0;
-        out.push({t:bar*16+n.s+swingOff(n.s,st.swing),d:n.d*st.mel.legato,p:n.p,v:(strong?.9:.75)+(r()-.5)*.1});
+        out.push({t:bar*16+n.s+swingOff(n.s,st.swing),d:n.d*(mt.long?1:st.mel.legato),p:n.p,v:(strong?.9:.75)+(r()-.5)*.1});
       }
     }
   }
@@ -322,7 +384,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','rapmist2','numetal','electrotango','reggaetonit'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['pop','rock','hiphop','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
@@ -388,7 +450,7 @@ const INST={
   fingerBass:{osc:[{t:'triangle'},{t:'sawtooth',g:.35}],a:.005,d:.9,s:.45,r:.08,f:{f:300,track:.8,env:900,dec:.12,q:1},g:.6,gm:33},
   pickBass:{osc:[{t:'sawtooth'},{t:'square',g:.3}],a:.002,d:.7,s:.5,r:.06,f:{f:500,track:.8,env:2000,dec:.1,q:2},g:.4,gm:34},
   synthBass:{osc:[{t:'sawtooth'},{t:'square',o:-1,g:.5}],a:.003,d:.3,s:.6,r:.05,f:{f:250,track:.5,env:1600,dec:.1,q:6},g:.38,gm:38},
-  bass808:{osc:[{t:'sine'},{t:'triangle',g:.15}],pdrop:{st:12,t:.045},a:.002,d:2.5,s:.55,r:.2,drive:3,g:.75,gm:38},
+  bass808:{osc:[{t:'sine'},{t:'triangle',g:.15}],pdrop:{st:12,t:.045},a:.002,d:2.5,s:.55,r:.2,drive:3,g:.22,gm:38},
   upright:{osc:[{t:'triangle'},{t:'sine',g:.6}],a:.005,d:.8,s:.15,r:.12,f:{f:500,track:.5,env:600,dec:.08,q:1},g:.7,gm:32}
 };
 
@@ -533,13 +595,15 @@ function buildGraph(ctx){
 const SOUND={bank:'real'};               // 'real' | 'synth'
 const SAMPLES={},DRUMSAMP={};            // buffers ya decodificados
 const _loading={};
+/* instrumentos que usan las grabaciones de otro */
+const SAMPLE_ALIAS={portGuitar:'steel'};
 /* instrumentos que solo existen grabados: con qué sintetizador suenan hasta que cargan */
 const SYNTH_FALLBACK={trumpet:'brass',trombone:'brass',accordion:'bandoneon',cello:'violin',harp:'nylon',choir:'pad',panFlute:'flute',
   whistle:'flute',bagpipe:'bandoneon',fiddle:'violin',harmonica:'bandoneon',vibraphone:'marimba',clarinet:'flute',oboe:'flute',
-  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass'};
+  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',portGuitar:'steel'};
 /* programa General MIDI de cada instrumento (para exportar MIDI) */
 const GM_PROG={trumpet:56,trombone:57,accordion:21,cello:42,harp:46,choir:52,panFlute:75,whistle:78,bagpipe:109,fiddle:110,
-  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105};
+  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,portGuitar:25};
 const gmProgram=k=>GM_PROG[k]!=null?GM_PROG[k]:(INST[k]||INST.piano).gm;
 const synthDef=k=>INST[k]||INST[SYNTH_FALLBACK[k]]||INST.piano;
 /* cola de cada nota grabada (segundos) */
@@ -554,10 +618,11 @@ async function fetchBuf(url){const r=await fetch(url);if(!r.ok)throw new Error(u
 const dbGain=(db,target)=>Math.pow(10,(target-db)/20);
 function loadInstrument(key){
   if(SAMPLES[key])return Promise.resolve(true);
-  if(typeof SAMPLE_BANK==='undefined'||!SAMPLE_BANK.inst[key])return Promise.resolve(false);
+  const dir=SAMPLE_ALIAS[key]||key;
+  if(typeof SAMPLE_BANK==='undefined'||!SAMPLE_BANK.inst[dir])return Promise.resolve(false);
   if(_loading[key])return _loading[key];
-  const info=SAMPLE_BANK.inst[key];
-  return _loading[key]=Promise.all(info.notes.map(n=>fetchBuf(`samples/inst/${key}/${n}.mp3`).then(b=>[n,b])))
+  const info=SAMPLE_BANK.inst[dir];
+  return _loading[key]=Promise.all(info.notes.map(n=>fetchBuf(`samples/inst/${dir}/${n}.mp3`).then(b=>[n,b])))
     .then(list=>{SAMPLES[key]={notes:info.notes,bufs:new Map(list),gain:dbGain(info.db,(BASSES.includes(key)?-24:-30)+(SAMPLE_TRIM[key]||0))};return true;})
     .catch(e=>{console.warn('sonido',key,e);delete _loading[key];return false;});
 }
@@ -579,7 +644,7 @@ function loadSounds(song){
 }
 function soundsReady(song){
   if(SOUND.bank!=='real')return true;
-  for(const t of ['melody','comp','bass']){const k=song.tracks[t].inst;if(SAMPLE_BANK.inst[k]&&!SAMPLES[k])return false;}
+  for(const t of ['melody','comp','bass']){const k=song.tracks[t].inst;if(SAMPLE_BANK.inst[SAMPLE_ALIAS[k]||k]&&!SAMPLES[k])return false;}
   const kit=song.tracks.drums.kit;return !kit||kit==='synth'||!!DRUMSAMP[kit];
 }
 const SAMPLE_LEVEL=4.5;   // volumen de las grabaciones frente al sintetizador
@@ -595,7 +660,17 @@ function playSample(ctx,out,key,midi,t,dur,vel){
   const len=buf.duration/src.playbackRate.value;src.stop(Math.min(t+len,end+rel*2.5)+.02);
 }
 /* toca una nota con el mejor sonido disponible */
+const TREMOLO={portGuitar:.075};          // segundos entre púas en las notas largas
 function playNote(ctx,out,key,midi,t,dur,vel){
+  const tr=TREMOLO[key];
+  if(tr&&dur>=.35){
+    const n=Math.floor(dur/tr);
+    for(let i=0;i<n;i++)playNote1(ctx,out,key,midi,t+i*tr,i===n-1?dur-i*tr:tr*1.3,vel*(i===0?1:.62+.08*Math.sin(i)));
+    return;
+  }
+  playNote1(ctx,out,key,midi,t,dur,vel);
+}
+function playNote1(ctx,out,key,midi,t,dur,vel){
   if(SOUND.bank==='real'&&SAMPLES[key])playSample(ctx,out,key,midi,t,dur,vel);
   else playVoice(ctx,out,synthDef(key),midi,t,dur,vel);
 }
