@@ -1,0 +1,77 @@
+/* Luis Fader Gran Compositor — Modo Jam */
+.jamLink{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--txt);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.jamLink:hover{border-color:var(--gold)}
+body.jam .grid4{grid-template-columns:2fr 1fr 1fr}
+@media(max-width:640px){body.jam .grid4{grid-template-columns:1fr 1fr}body.jam .grid4 .wide{grid-column:1/-1}}
+body.jam .bankRow{margin:12px 0 0}
+body.jam .help{margin-top:6px}
+
+/* partes */
+.parts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.part{width:58px;height:58px;border-radius:15px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:21px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:.12s}
+.part small{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:4px}
+.part.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg2))}
+.part.playing{box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 70%,transparent)}
+.part.add{border-style:dashed;color:var(--mut);font-size:18px}
+.partEdit{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.peHead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.peHead b{font-size:15px;margin-right:4px}
+label.inline{flex-direction:row;align-items:center;gap:6px}
+label.inline select{width:auto;padding:6px 8px}
+.ghost.sm{padding:6px 10px;font-size:13px;border-radius:9px}
+.peLbl{font-size:12.5px;color:var(--mut)}
+.harm{display:flex;gap:6px;flex-wrap:wrap}
+.harm button{border:1px solid var(--line);background:var(--card);padding:7px 10px;border-radius:10px;font-weight:650;font-size:13px}
+.harm button.on{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 16%,var(--card));color:var(--txt)}
+.harm button:disabled{opacity:1;cursor:default}
+
+/* compases */
+.beats{display:flex;gap:4px;margin:14px 0 8px}
+.beats i{flex:1;height:7px;border-radius:4px;background:var(--line);transition:background .1s}
+.beats i.past{background:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.beats i.on{background:var(--ok)}
+
+/* pistas */
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;background:var(--bg2);padding:8px}
+.rh{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.rh .ico{font-size:18px}
+.rh b{flex:1;font-size:14.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rh b small{color:var(--mut);font-weight:600}
+.rh button{height:32px;min-width:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:750;font-size:13px;padding:0 7px}
+.rh .m.on{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 25%,var(--card))}
+.rh .s.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 28%,var(--card))}
+.rh .g.on{border-color:var(--c)}
+.pads{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px;-webkit-overflow-scrolling:touch}
+@media(min-width:900px){.pads{flex-wrap:wrap;overflow:visible}}
+.pad{flex:0 0 auto;width:100px;min-height:56px;border-radius:11px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));
+  background:color-mix(in srgb,var(--c) 8%,var(--card));font-size:12.5px;font-weight:650;line-height:1.15;padding:6px 7px;text-align:left;
+  display:flex;flex-direction:column;gap:3px;transition:background .12s,transform .08s}
+.pad:active{transform:scale(.96)}
+.pad .n{font-size:10.5px;color:var(--mut);font-weight:700}
+.pad.on{background:color-mix(in srgb,var(--c) 32%,var(--card));border-color:var(--c)}
+.pad.live{background:var(--c);border-color:var(--c);color:#1b1222;box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent)}
+.pad.live .n{color:#1b1222aa}
+.pad.wait{animation:jamBlink .5s infinite alternate}
+@keyframes jamBlink{from{opacity:1}to{opacity:.45}}
+.rset{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+
+/* canción */
+.hint.first{margin:0 0 10px}
+.songAdd{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.songList{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:44px;padding:8px;border-radius:12px;background:var(--well);border:1px dashed var(--line);margin-bottom:12px}
+.songList .hint{margin:0}
+.sp{min-width:40px;height:36px;border-radius:9px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));font-weight:800}
+.sp.playing{background:var(--ok);border-color:var(--ok);color:#1b1222}
+.recBox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-radius:12px;border:1px solid #d62f4b;
+  background:color-mix(in srgb,#d62f4b 10%,var(--bg2));margin-bottom:12px}
+.recBox>span{flex:1;min-width:160px}
+.expBox{padding-top:12px;border-top:1px dashed var(--line)}
+.expBox>label:not(.check){max-width:360px;margin-bottom:12px}
+
+.transport .rec.on{background:#d62f4b;border-color:#d62f4b;color:#fff;animation:jamBlink .8s infinite alternate}
+@media(max-width:520px){.transport{gap:5px;padding-left:6px;padding-right:6px}
+  .transport button{flex:1 1 0;min-width:0;padding:9px 3px;font-size:12.5px;line-height:1.15;white-space:normal}
+  .transport .play{min-width:0;flex:1.2 1 0;font-size:14px}}

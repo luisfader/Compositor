@@ -339,7 +339,7 @@ function genBass(song,st,seed){
     pat.forEach(([s,len,deg],i)=>{
       let p=R;
       switch(deg){
-        case '5':p=R+ch.ints[2];if(p>47)p-=12;break;
+        case '5':p=R+ch.ints[Math.min(2,ch.ints.length-1)];if(p>47)p-=12;break;
         case '8':p=R+12;break;
         case '3':p=R+ch.ints[1];break;
         case 'b7':p=R+10;break;
