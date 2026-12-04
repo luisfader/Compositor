@@ -9,13 +9,6 @@
    bass.pat: [paso, duración, grado]  R raíz · 5 quinta · 8 octava · 3 tercera · b7 · 6 · A aproximación · W walking
    comp.hits: [paso, duración, intensidad]                                         */
 const STYLES = [
-  { id:'rock', es:'Rock', ru:'Рок', icon:'🎸', bpm:128, mode:'major', flavor:'triad', kit:'acoustic',
-    progs:[['I','bVII','IV','I'],['I','IV','V','IV'],['vi','IV','I','V'],['I','V','IV','IV']],
-    drums:{K:'x.....x.x.......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
-    comp:{type:'power',inst:'distGuitar',hits:[[0,2,.9],[2,2,.7],[4,2,.8],[6,2,.7],[8,2,.9],[10,2,.7],[12,2,.8],[14,2,.7]]},
-    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
-    mel:{inst:'distGuitar',density:.5,oct:69,min:2,scale:'penta',legato:.95}},
-
   { id:'bossa', es:'Bossa Nova', ru:'Босса-нова', icon:'🌴', bpm:76, mode:'major', flavor:'seventh', kit:'brush',
     progs:[['I','II7','ii','V7'],['ii','V7','I','vi'],['I','iv','iii','VI7']],
     drums:{K:'x..xx..xx..xx..x',R:'x..x..x...x..x..',P:'x.x.x.x.x.x.x.x.'}, fill:false,
@@ -63,13 +56,6 @@ const STYLES = [
     comp:{type:'block',inst:'piano',hits:[[2,1,.9],[6,1,.85],[10,1,.9],[14,1,.85]],legato:.7},
     bass:{inst:'fingerBass',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
     mel:{inst:'accordion',density:.6,oct:72,min:1,scale:'diatonic',legato:.9}},
-
-  { id:'reggae', es:'Reggae', ru:'Регги', icon:'🦁', bpm:76, mode:'major', flavor:'triad', kit:'soft',
-    progs:[['I','IV','V','IV'],['vi','IV','I','V'],['I','I','IV','IV']],
-    drums:{K:'........x.......',R:'........x.......',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.25,g:16}, fill:true, crash:false,
-    comp:{type:'block',inst:'cleanGuitar',hits:[[2,1,.8],[6,1,.8],[10,1,.8],[14,1,.8]],legato:.6},
-    bass:{inst:'fingerBass',pat:[[2,2,'R'],[4,3,'R'],[8,2,'5'],[10,2,'8'],[12,4,'5']]},
-    mel:{inst:'brass',density:.45,oct:70,min:1,scale:'diatonic',legato:.9}},
 
   { id:'lofi', es:'Lo-fi', ru:'Лоу-фай', icon:'☕', bpm:80, mode:'major', flavor:'seventh', kit:'lofi',
     progs:[['IV','iii','ii','I'],['ii','V7','I','vi'],['I','vi','ii','V7']],
@@ -119,6 +105,34 @@ const STYLES = [
     comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},
     bass:{inst:'cello',pat:[[0,8,'R'],[8,8,'5']]},
     mel:{inst:'violin',density:.45,oct:74,min:2,scale:'diatonic',legato:1}},
+
+  { id:'volny2', es:'Волны любви 2 · Крепость в полумраке', ru:'Волны любви 2 · Крепость в полумраке', icon:'🌘', bpm:76, mode:'minor', flavor:'triad', kit:'soft', sampleKit:'acoustic-kit', melType:8,
+    progs:[['i','bII','i','i'],['i','iv','i','bII'],['VI','iv','V','i'],['VI','VII','i','i'],['i','VII','VI','v'],['i','III','iv','bII']],
+    drums:{K:'x.......x.......',S:'........X.......',T:'............x.x.',M:'..............x.'}, fill:false, crash:true, drumVol:.6,
+    comp:{type:'block',inst:'strings',hits:[[0,8,.85],[8,8,.8]],legato:1},
+    bass:{inst:'cello',pat:[[0,8,'R'],[8,6,'R'],[14,2,'5']]},
+    mel:{inst:'choir',density:.4,oct:69,min:2,scale:'harmonic',legato:1}},
+
+  { id:'volny3', es:'Волны любви 3 · Город без улыбок', ru:'Волны любви 3 · Город без улыбок', icon:'😶', bpm:104, mode:'minor', flavor:'triad', kit:'electro', sampleKit:'Techno', melType:5, trackVol:{bass:.55,melody:.95},
+    progs:[['i','VI','III','V'],['i','VI','iv','v'],['i','VII','iv','i'],['i','V','iv','i'],['VI','VII','i','i'],['i','VI','iv','V']],
+    drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:false, crash:true, drumVol:1.1,
+    comp:{type:'block',inst:'pluck',hits:[[2,1,.9],[3,1,.6],[6,1,.85],[7,1,.6],[10,1,.9],[11,1,.6],[14,1,.85],[15,1,.6]],legato:.6},
+    bass:{inst:'synthBass',pat:[[0,2,'R'],[2,2,'8'],[4,2,'R'],[6,2,'8'],[8,2,'R'],[10,2,'8'],[12,2,'R'],[14,2,'5']]},
+    mel:{inst:'piano',density:.55,oct:74,min:2,scale:'diatonic',legato:.9}},
+
+  { id:'volny4', es:'Волны любви 4 · Нарисованный мир', ru:'Волны любви 4 · Нарисованный мир', icon:'🖍️', bpm:128, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', melType:3,
+    progs:[['VI','iv','i','i'],['i','VI','ii°','V'],['iv','V','i','VI'],['i','VII','VI','V'],['VI','VII','i','i'],['VI','iv','VI','VII']],
+    drums:{K:'x.......x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'strum',inst:'cleanGuitar',hits:[[0,2,.95],[2,2,.7],[4,2,.85],[6,2,.7],[8,2,.95],[10,2,.7],[12,2,.85],[14,2,.7]],legato:.85},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'5'],[14,2,'8']]},
+    mel:{inst:'synthLead',density:.55,oct:74,min:2,scale:'diatonic',legato:.9}},
+
+  { id:'predch', es:'Предчувствие (tango, nu metal y rap)', ru:'Предчувствие', icon:'⚔️', bpm:98, mode:'minor', flavor:'triad', kit:'boombap', sampleKit:'Kit8', trackVol:{comp:1.1},
+    progs:[['i','iv','bII','V'],['iv','VII','III','III'],['iv','bII','VII','I'],['i','VI','iv','V'],['i','iv','V7','i'],['i','VII','VI','V7']],
+    drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,1,1],[4,1,.85],[8,1,1],[12,1,.85],[14,1,.7],[15,1,.6]],legato:.5},
+    bass:{inst:'pickBass',pat:[[0,3,'R'],[4,2,'5'],[7,1,'R'],[8,2,'R'],[10,2,'R'],[12,2,'5'],[15,1,'A']]},
+    mel:{inst:'bandoneon',density:.5,oct:72,min:1,scale:'harmonic',legato:.9}},
 
   { id:'rapmist', es:'Rap misterioso', ru:'Таинственный рэп', icon:'🕯️', bpm:86, mode:'minor', flavor:'triad', kit:'boombap',
     progs:[['i','i','bII','V'],['i','VI','iv','V7'],['i','VII','VI','V']],

@@ -1,16 +1,16 @@
 # 🎼 Luis Fader Gran Compositor · Луис Фадер Великий Композитор
 
 **ES** — Generador de música en el navegador: **melodía, acompañamiento (acordes), bajo y batería**.
-34 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
+36 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
 Español y ruso.
 
 **RU** — Генератор музыки в браузере: **мелодия, аккомпанемент (аккорды), бас и ударные**.
-34 стиля, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
+36 стилей, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
 Испанский и русский языки.
 
 ## Estilos / Стили
-Rock · Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
-Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Reggae · Lo-fi · Rock nacional argentino · Rock ruso · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Rap misterioso · Rap misterioso 2 (Волны любви) ·
+Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
+Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso)
 
 ## Melodías

@@ -7,7 +7,7 @@ const TRACKS=['melody','comp','bass','drums'];
 const COLORS={melody:'#f2c14e',comp:'#7cc6fe',bass:'#ff7a90',drums:'#9be59b'};
 const TRACK_ICONS={melody:'🎵',comp:'🎹',bass:'🎸',drums:'🥁'};
 
-let S=loadState()||defaultState(STYLES[0].id);
+let S=loadState()||defaultState('ondedamore');
 let GEN=null;
 const player=new Player();
 
