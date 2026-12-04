@@ -162,12 +162,12 @@ const STYLES = [
     bass:{inst:'bass808',pat:[[0,6,'R'],[7,1,'R'],[8,6,'5'],[14,2,'A']]},
     mel:{inst:'musicBox',density:.45,oct:76,min:2,scale:'diatonic',legato:.9}},
 
-  { id:'rapmist2', es:'Rap misterioso 2', ru:'Таинственный рэп 2', icon:'🌊', bpm:76, mode:'minor', flavor:'triad', kit:'boombap',
-    progs:[['i','VI','bII','V7'],['i','iv','V7','i'],['i','VI','iv','V7'],['i','i','bII','V']],
-    drums:{K:'x......x..x.....',S:'........X.......',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.25,g:16}, rolls:true, fill:false, adapt16:true,
-    comp:{type:'arp',inst:'piano',grid:4/3,seq:[0,1,2,0,1,2,1,2,3,1,2,3]},
+  { id:'rapmist2', es:'Rap misterioso 2 (Волны любви)', ru:'Таинственный рэп 2 (Волны любви)', icon:'🌊', bpm:80, mode:'minor', flavor:'triad', kit:'boombap', melType:3,
+    progs:[['i','VI','III','VII'],['VI','III','VII','i'],['i','iv','VI','V'],['i','VI','iv','V7'],['VI','VII','III','i'],['i','VII','VI','VII']],
+    drums:{K:'x......x..x.....',S:'........X.......',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, swing:{a:.2,g:16}, rolls:true, fill:false, adapt16:true,
+    comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},
     bass:{inst:'bass808',pat:[[0,7,'R'],[7,1,'R'],[10,6,'5']]},
-    mel:{inst:'violin',density:.35,oct:72,min:2,scale:'diatonic',legato:1}},
+    mel:{inst:'violin',density:.4,oct:74,min:2,scale:'diatonic',legato:1}},
 
   { id:'reggaetonit', es:'Reggaetón italiano romántico', ru:'Итальянский романтический реггетон', icon:'💘', bpm:90, mode:'minor', flavor:'triad', kit:'e808',
     progs:[['i','VI','III','VII'],['VI','VII','i','i'],['i','iv','VI','V'],['iv','VI','III','VII']],
