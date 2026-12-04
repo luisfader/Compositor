@@ -30,13 +30,6 @@ const STYLES = [
     bass:{inst:'fingerBass',pat:[[0,6,'R'],[6,2,'5'],[8,8,'R']]},
     mel:{inst:'violin',density:.4,oct:72,min:1,scale:'diatonic',legato:1}},
 
-  { id:'jazz', es:'Jazz (swing)', ru:'Джаз (свинг)', icon:'🎷', bpm:140, mode:'major', flavor:'seventh', kit:'brush',
-    progs:[['ii','V7','I','I'],['I','vi','ii','V7'],['iii','vi','ii','V7'],['I','VI7','ii','V7']],
-    drums:{Y:'x...x.x.x...x.x.',H:'....x.......x...',K:'g...g...g...g...'}, swing:{a:.9,g:8}, jazzComp:true, fill:false,
-    comp:{type:'block',inst:'epiano',hits:[[0,3,.8],[6,4,.7]],alt:[[[0,3,.8],[6,4,.7]],[[2,2,.7],[8,4,.8]],[[6,2,.7],[10,4,.8]],[[0,2,.75],[10,2,.7],[14,2,.6]]]},
-    bass:{inst:'upright',walk:true,pat:[[0,4,'W'],[4,4,'W'],[8,4,'W'],[12,4,'W']]},
-    mel:{inst:'sax',density:.6,oct:70,min:2,scale:'diatonic',legato:.95}},
-
   { id:'bossa', es:'Bossa Nova', ru:'Босса-нова', icon:'🌴', bpm:76, mode:'major', flavor:'seventh', kit:'brush',
     progs:[['I','II7','ii','V7'],['ii','V7','I','vi'],['I','iv','iii','VI7']],
     drums:{K:'x..xx..xx..xx..x',R:'x..x..x...x..x..',P:'x.x.x.x.x.x.x.x.'}, fill:false,
@@ -84,20 +77,6 @@ const STYLES = [
     comp:{type:'block',inst:'piano',hits:[[2,1,.9],[6,1,.85],[10,1,.9],[14,1,.85]],legato:.7},
     bass:{inst:'fingerBass',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
     mel:{inst:'accordion',density:.6,oct:72,min:1,scale:'diatonic',legato:.9}},
-
-  { id:'hiphop', es:'Hip-Hop', ru:'Хип-хоп', icon:'🧢', bpm:90, mode:'minor', flavor:'seventh', kit:'boombap',
-    progs:[['i','VI','iv','V'],['i7','iv7','i7','V7'],['i','VII','VI','VII']],
-    drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, swing:{a:.45,g:16}, fill:false, adapt16:true,
-    comp:{type:'block',inst:'epiano',hits:[[0,8,.8],[8,8,.75]]},
-    bass:{inst:'fingerBass',pat:[[0,4,'R'],[7,2,'R'],[10,3,'5'],[14,2,'R']]},
-    mel:{inst:'bell',density:.4,oct:74,min:2,scale:'penta',legato:.9}},
-
-  { id:'trap', es:'Trap', ru:'Трэп', icon:'💎', bpm:140, mode:'minor', flavor:'triad', kit:'e808',
-    progs:[['i','VI','i','V'],['i','iv','VI','V'],['i','bII','i','V']],
-    drums:{K:'x.....x...x.....',C:'........X.......',H:'x.x.x.x.x.x.x.x.'}, rolls:true, fill:false,
-    comp:{type:'block',inst:'darkPad',hits:[[0,16,.7]]},
-    bass:{inst:'bass808',pat:[[0,6,'R'],[6,4,'R'],[10,6,'5']]},
-    mel:{inst:'bell',density:.45,oct:74,min:2,scale:'diatonic',legato:.9}},
 
   { id:'reggae', es:'Reggae', ru:'Регги', icon:'🦁', bpm:76, mode:'major', flavor:'triad', kit:'soft',
     progs:[['I','IV','V','IV'],['vi','IV','I','V'],['I','I','IV','IV']],
