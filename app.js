@@ -47,8 +47,20 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
+  renderThemes();
   renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();renderSoundStatus();if(typeof renderDraw==='function')renderDraw();
 }
+
+/* ------------------------- diseños ------------------------- */
+function curTheme(){try{return localStorage.getItem('lfgc_theme')||'night';}catch(e){return 'night';}}
+function renderThemes(){
+  const cur=curTheme();
+  $('theme').innerHTML=Object.keys(THEMES).map(k=>`<option value="${k}"${k===cur?' selected':''}>${THEMES[k][S.lang==='ru'?1:0]}</option>`).join('');
+}
+$('theme').addEventListener('change',e=>{
+  const th=e.target.value;try{localStorage.setItem('lfgc_theme',th);}catch(_){}
+  if(th==='night')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=th;
+});
 
 /* ------------------------- estilos ------------------------- */
 function renderStyles(){

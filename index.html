@@ -7,6 +7,7 @@
 <meta name="description" content="Luis Fader Gran Compositor / Луис Фадер Великий Композитор — generador de música: melodía, acordes, bajo y batería. Exporta en MP3 y MIDI.">
 <link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
 <link rel="stylesheet" href="styles.css">
+<script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
 <body>
 <header class="top">
@@ -17,9 +18,12 @@
       <p data-i="subtitle"></p>
     </div>
   </div>
-  <div class="lang" role="group" aria-label="Idioma / Язык">
-    <button type="button" data-lang="es">ES</button>
-    <button type="button" data-lang="ru">RU</button>
+  <div class="topRight">
+    <label class="themePick">🎨 <select id="theme" aria-label="Diseño / Дизайн"></select></label>
+    <div class="lang" role="group" aria-label="Idioma / Язык">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
   </div>
 </header>
 

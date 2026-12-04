@@ -20,6 +20,10 @@ sincopada, lírica, rápida, grave y aguda. Con 🎲 se crea otra versión del m
 ## Cómo usar
 1. Elegí un estilo. 2. Elegí tonalidad y tempo. 3. Cambiá los acordes. 4. ▶ Escuchá y usá 🎲 para cambiar una pista. 5. Tocá «Crear MP3» y después «Descargar» o «Enviar a otra app».
 
+## Diseños
+Con el menú 🎨 de arriba se elige el diseño: Noche (original), Profesional, Romántico, Ondas de amor (Волны любви) y Tchaikovsky.
+La elección queda guardada en el navegador.
+
 ## Creá tu propia melodía
 Al final de la página: elegí cuántos compases dura, dibujá las notas con el lápiz (la goma o un toque sobre la nota las borra),
 escuchala y guardala como **MP3** o **MIDI**. Con **«Adaptar»** el programa detecta la tonalidad, elige un acorde para cada compás

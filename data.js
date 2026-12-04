@@ -282,6 +282,10 @@ const DRUM_KITS = { synth:['Sintetizada','Синтезированные'], 'aco
 /* kit grabado por defecto según el tipo de batería del estilo */
 const KIT_DEFAULT = { acoustic:'acoustic-kit', soft:'Kit3', brush:'synth', electro:'Techno', e808:'KPR77', boombap:'Kit8', lofi:'Kit3' };
 
+/* diseños de la interfaz */
+const THEMES = { night:['Noche (original)','Ночь (оригинал)'], pro:['Profesional','Профессиональный'], romantic:['Romántico','Романтический'],
+  waves:['Ondas de amor','Волны любви'], tchaikovsky:['Tchaikovsky','Чайковский'] };
+
 const KEY_NAMES = {
   es:['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
   ru:['До','До♯','Ре','Ми♭','Ми','Фа','Фа♯','Соль','Ля♭','Ля','Си♭','Си']
