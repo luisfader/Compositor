@@ -16,10 +16,11 @@ function defaultState(styleId,keep){
   const s={lang:keep?keep.lang:'es',style:st.id,key:keep?keep.key:0,mode:st.mode,bpm:st.bpm,bars:keep?keep.bars:(st.progs[0].length>4?st.progs[0].length:8),
     progIdx:0,prog:null,ending:keep?keep.ending:true,loop:keep?keep.loop:true,bank:keep&&keep.bank?keep.bank:'real',tracks:{}};
   s.prog=expandProg(st.progs[0],s.bars);
+  const prevTV=keep&&styleById(keep.style).trackVol||{};
   for(const t of TRACKS){
-    const old=keep&&keep.tracks[t];
+    const old=keep&&prevTV[t]==null&&keep.tracks[t];
     s.tracks[t]={inst:t==='melody'?st.mel.inst:t==='comp'?st.comp.inst:t==='bass'?st.bass.inst:'drums',
-      vol:old?old.vol:(t==='drums'?.85:t==='bass'?.85:t==='melody'?.8:.7),mute:old?old.mute:false,solo:false,seed:newSeed()};
+      vol:st.trackVol&&st.trackVol[t]!=null?st.trackVol[t]:old?old.vol:(t==='drums'?.85:t==='bass'?.85:t==='melody'?.8:.7),mute:old?old.mute:false,solo:false,seed:newSeed()};
     if(t==='melody')s.tracks[t].type=st.melType!=null?st.melType:(old&&old.type!=null?old.type:0);
   }
   s.tracks.drums.kit=st.sampleKit||KIT_DEFAULT[st.kit]||'synth';

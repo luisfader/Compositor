@@ -229,6 +229,47 @@ const STYLES = [
     comp:{type:'block',inst:'harpsichord',hits:[[4/3,4/3,.7],[8/3,4/3,.6],[16/3,4/3,.7],[20/3,4/3,.6],[28/3,4/3,.7],[32/3,4/3,.6],[40/3,4/3,.7],[44/3,4/3,.6]],legato:.8},
     bass:{inst:'cello',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
     mel:{inst:'oboe',density:.5,oct:72,min:2,scale:'diatonic',legato:1}},
+  { id:'rockfin', es:'Rock finlandés', ru:'Финский рок', icon:'🦢', bpm:168, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', melType:4, trackVol:{drums:.7},
+    progs:[['i','VI','VII','i'],['i','iv','V','i'],['VI','VII','i','i'],['i','VII','VI','V'],['i','VI','III','VII']],
+    drums:{K:'x.x.x.x.x.x.x.x.',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true, drumVol:1.1,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,1,1],[1,1,.6],[2,2,.8],[4,1,.95],[5,1,.6],[6,2,.8],[8,1,1],[9,1,.6],[10,2,.8],[12,1,.95],[13,1,.6],[14,2,.8]],legato:.85},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
+    mel:{inst:'synthLead',density:.7,oct:74,min:1,scale:'harmonic',legato:.9}},
+
+  { id:'rocknor', es:'Rock noruego', ru:'Норвежский рок', icon:'🏔️', bpm:118, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit',
+    progs:[['i','VI','VII','i'],['i','VII','VI','VII'],['VI','III','VII','i'],['i','v','VI','VII'],['i','III','VII','VI']],
+    drums:{K:'x..x..x.x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'power',inst:'distGuitar',hits:[[0,4,1],[4,3,.85],[7,1,.6],[8,4,.95],[12,2,.8],[14,2,.7]],legato:.95},
+    bass:{inst:'pickBass',pat:[[0,3,'R'],[3,1,'R'],[4,4,'R'],[8,3,'R'],[11,1,'R'],[12,4,'5']]},
+    mel:{inst:'fiddle',density:.5,oct:72,min:2,scale:'dorian',legato:.95}},
+
+  { id:'andina', es:'Música andina', ru:'Андская музыка', icon:'🦙', bpm:104, mode:'minor', flavor:'triad', kit:'soft', sampleKit:'synth',
+    progs:[['i','III','VII','i'],['III','VII','i','i'],['i','iv','III','i'],['i','VII','III','V'],['III','VII','iv','i']],
+    drums:{K:'x...x...x...x...',T:'..xx..xx..xx..xx'}, fill:false, drumVol:.6,
+    comp:{type:'strum',inst:'charango',hits:[[0,2,1],[2,1,.6],[3,1,.6],[4,2,.9],[6,1,.6],[7,1,.6],[8,2,1],[10,1,.6],[11,1,.6],[12,2,.9],[14,1,.6],[15,1,.6]],legato:.7},
+    bass:{inst:'upright',pat:[[0,3,'R'],[3,1,'5'],[4,4,'5'],[8,3,'R'],[11,1,'5'],[12,4,'5']]},
+    mel:{inst:'quena',density:.55,oct:74,min:2,scale:'penta',legato:.95}},
+
+  { id:'ska', es:'Ska español', ru:'Испанский ска', icon:'🎺', bpm:168, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', trackVol:{melody:.5},
+    progs:[['i','VII','VI','VII'],['i','iv','V','i'],['i','VI','VII','i'],['i','VII','VI','V']],
+    drums:{K:'x.......x.......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
+    comp:{type:'block',inst:'cleanGuitar',hits:[[2,1,.95],[6,1,.9],[10,1,.95],[14,1,.9]],legato:.35},
+    bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'8'],[4,2,'5'],[6,2,'8'],[8,2,'R'],[10,2,'8'],[12,2,'5'],[14,2,'A']]},
+    mel:{inst:'trumpet',density:.55,oct:69,min:2,scale:'diatonic',legato:.85}},
+
+  { id:'chacarera', es:'Chacarera argentina', ru:'Аргентинская чакарера', icon:'🪘', bpm:108, mode:'minor', flavor:'triad', kit:'soft', sampleKit:'synth', tri:true, trackVol:{comp:.5},
+    progs:[['i','iv','V7','i'],['i','V7','V7','i'],['iv','i','V7','i'],['i','VII','III','V7'],['i','i','iv','V7']],
+    drums:{K:'x.....x.....',R:'..x.x...x.x.',T:'...........x'}, fill:false, drumVol:.7,
+    comp:{type:'strum',inst:'nylon',hits:[[0,4/3,1],[4/3,4/3,.55],[8/3,4/3,.75],[4,4/3,.9],[16/3,4/3,.55],[20/3,4/3,.75],[8,4/3,1],[28/3,4/3,.55],[32/3,4/3,.75],[12,4/3,.9],[40/3,4/3,.55],[44/3,4/3,.75]],legato:.8},
+    bass:{inst:'upright',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
+    mel:{inst:'violin',density:.6,oct:72,min:2,scale:'diatonic',legato:.95}},
+
+  { id:'popsa', es:'Popsa (pop ruso)', ru:'Попса', icon:'💃', bpm:124, mode:'minor', flavor:'triad', kit:'e808', sampleKit:'Techno',
+    progs:[['i','iv','VII','III'],['i','VI','VII','i'],['i','iv','V','i'],['VI','VII','i','i'],['i','VI','III','VII']],
+    drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:false, crash:true, drumVol:1.2,
+    comp:{type:'block',inst:'strings',hits:[[0,8,.8],[8,8,.8]],legato:1},
+    bass:{inst:'synthBass',pat:[[2,2,'R'],[6,2,'R'],[10,2,'R'],[14,2,'8']]},
+    mel:{inst:'synthLead',density:.55,oct:74,min:2,scale:'diatonic',legato:.9}},
 ];
 
 /* ---------- Acordes por modo: [semitonos desde la tónica, calidad] ---------- */
@@ -253,8 +294,8 @@ const MARKOV = {
 
 /* ---------- Instrumentos (síntesis Web Audio) ---------- */
 const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','choir','synthLead','squareLead','pluck',
-  'nylon','steel','portGuitar','cleanGuitar','distGuitar','harp','balalaika','harpsichord','dulcimer','clav','brass','trumpet','trombone','sax','clarinet','oboe','recorder',
-  'flute','panFlute','whistle','bagpipe','bandoneon','accordion','harmonica','violin','fiddle','cello',
+  'nylon','steel','portGuitar','charango','cleanGuitar','distGuitar','harp','balalaika','harpsichord','dulcimer','clav','brass','trumpet','trombone','sax','clarinet','oboe','recorder',
+  'flute','quena','panFlute','whistle','bagpipe','bandoneon','accordion','harmonica','violin','fiddle','cello',
   'bell','musicBox','marimba','vibraphone'];
 const BASSES = ['fingerBass','pickBass','slapBass','fretless','upright','cello','tuba','synthBass','bass808'];
 
@@ -264,7 +305,7 @@ const INST_NAMES = {
   pluck:['Pluck','Плак'], nylon:['Guitarra criolla','Нейлоновая гитара'], steel:['Guitarra acústica','Акустическая гитара'],
   cleanGuitar:['Guitarra limpia','Чистая гитара'], distGuitar:['Guitarra distorsionada','Гитара с перегрузом'], clav:['Clavinet','Клавинет'],
   brass:['Metales','Духовые'], bandoneon:['Bandoneón','Бандонеон'], flute:['Flauta','Флейта'], sax:['Saxo','Саксофон'],
-  violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], recorder:['Flauta dulce','Блокфлейта'], dulcimer:['Salterio','Псалтерий'], harpsichord:['Clavecín','Клавесин'], portGuitar:['Guitarra portuguesa','Португальская гитара'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
+  violin:['Violín','Скрипка'], balalaika:['Balalaika','Балалайка'], recorder:['Flauta dulce','Блокфлейта'], dulcimer:['Salterio','Псалтерий'], harpsichord:['Clavecín','Клавесин'], portGuitar:['Guitarra portuguesa','Португальская гитара'], quena:['Quena','Кена'], charango:['Charango','Чаранго'], bell:['Campanas','Колокольчики'], musicBox:['Caja de música','Музыкальная шкатулка'], marimba:['Marimba','Маримба'],
   fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
   bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
   trumpet:['Trompeta','Труба'], trombone:['Trombón','Тромбон'], accordion:['Acordeón / bayán','Аккордеон / баян'], cello:['Violonchelo','Виолончель'],
