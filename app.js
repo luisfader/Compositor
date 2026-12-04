@@ -144,6 +144,28 @@ $('randomProg').addEventListener('click',()=>{
 });
 
 /* -------------------------- pistas -------------------------- */
+/* lista de todos los estilos para elegir el ritmo de una pista */
+function styleSelect(t){
+  const cur=S.mix&&S.mix[t]||'';const main=styleById(S.style);
+  const opts=[`<option value=""${cur?'':' selected'}>${main.icon} ${styleName(main)} · ${T('mainStyle')}</option>`]
+    .concat([...STYLES].filter(x=>x.id!==S.style).sort((a,b)=>styleName(a).localeCompare(styleName(b),S.lang))
+      .map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${x.icon} ${styleName(x)}</option>`));
+  return`<select data-t="${t}" class="tstyle${cur?' mixed':''}">${opts.join('')}</select>`;
+}
+/* la pista toma el ritmo, el instrumento (y el tipo de melodía) del estilo elegido */
+function setTrackStyle(t,id){
+  pushHist(t);
+  const src=styleById(id||S.style);S.mix=S.mix||{};
+  if(!id||id===S.style)delete S.mix[t];else S.mix[t]=id;
+  const tr=S.tracks[t];
+  if(t==='melody'){tr.inst=src.mel.inst;if(src.melType!=null)tr.type=src.melType;}
+  else if(t==='comp')tr.inst=src.comp.inst;
+  else if(t==='bass')tr.inst=src.bass.inst;
+  else tr.kit=src.sampleKit||KIT_DEFAULT[src.kit]||tr.kit;
+  if(t!=='drums'){const list=t==='bass'?BASSES:MELODIC;if(list.indexOf(tr.inst)<0)tr.inst=list[0];}
+  tr.seed=newSeed();
+  GEN[t]=generateTrack(t,S);afterGen();renderTracks();preloadSounds();
+}
 function renderTracks(){
   $('tracks').innerHTML=TRACKS.map(t=>{
     const tr=S.tracks[t];
@@ -151,7 +173,8 @@ function renderTracks(){
     const sel=list?`<select data-t="${t}" class="inst">${list.map(k=>`<option value="${k}"${k===tr.inst?' selected':''}>${instName(k)}</option>`).join('')}</select>`
                   :`<select data-t="drums" class="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===tr.kit?' selected':''}>${kitName(k)}</option>`).join('')}</select>`;
     return`<div class="track" style="--c:${COLORS[t]}">
-      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong>${S.mix&&S.mix[t]?`<span class="mixTag">🪄 ${T('rhythmOf')} ${styleById(S.mix[t]).icon} ${styleName(styleById(S.mix[t]))}</span>`:''}</div>
+      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong></div>
+      <label class="lbl"><span>${T('trackStyle')}</span>${styleSelect(t)}</label>
       <label class="lbl"><span>${T('instrument')}</span>${sel}</label>${t==='melody'?`<label class="lbl"><span>${T('melType')}</span><select data-t="melody" class="mtype">${MEL_TYPES.map((m,i)=>`<option value="${i}"${i===(tr.type|0)?' selected':''}>${i+1}. ${S.lang==='ru'?m.ru:m.es}</option>`).join('')}</select></label>`:''}
       <div class="tc">
         <input type="range" min="0" max="1.2" step="0.01" value="${tr.vol}" data-t="${t}" class="vol" aria-label="${T('volume')}">
@@ -171,6 +194,7 @@ $('tracks').addEventListener('change',e=>{
   if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();preloadSounds();}
   if(e.target.classList.contains('mtype')){S.tracks.melody.type=+e.target.value;S.tracks.melody.seed=newSeed();GEN.melody=generateTrack('melody',S);afterGen();}
   if(e.target.classList.contains('kit')){S.tracks.drums.kit=e.target.value;hideResult();saveState();preloadSounds();}
+  if(e.target.classList.contains('tstyle'))setTrackStyle(t,e.target.value);
 });
 $('tracks').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;

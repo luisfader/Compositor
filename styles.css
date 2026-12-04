@@ -155,3 +155,5 @@ dialog form>button{margin-top:12px;width:100%}
 .editBar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg2));margin-bottom:10px}
 .sm{padding:7px 11px;font-size:13.5px}
 .songMsg{color:var(--ok);font-weight:650;margin:8px 0 0}
+
+.tstyle.mixed{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
