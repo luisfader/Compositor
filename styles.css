@@ -231,3 +231,8 @@ html[data-theme="tchaikovsky"] h2{text-transform:uppercase;font-size:15.5px}
 html[data-theme="tchaikovsky"] h1 em{color:#b8913f}
 html[data-theme="tchaikovsky"] h2 b{background:#b8913f;color:#fffaf0}
 html[data-theme="tchaikovsky"] .top{border-bottom:3px double #c9a75f}
+
+/* enlace al Modo Jam */
+.jamLink{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--txt);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.jamLink:hover{border-color:var(--gold)}

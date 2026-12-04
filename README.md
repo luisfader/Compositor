@@ -31,6 +31,17 @@ y le agrega acompañamiento, bajo y batería del estilo elegido; tu melodía se 
 Cada parte (intro, estrofa, estribillo, puente, outro) tiene su propio dibujo; con **«Unir mis partes en una canción»**
 se ponen todas en la misma tonalidad, se les agregan acordes, bajo y batería y se ordenan en «Armar la canción» para bajarla.
 
+## Modo Jam / Режим джема (`jam.html`)
+Como Music Maker Jam, con los mismos estilos y sonidos. Botón **🎛 Jam** arriba a la derecha.
+- 7 pistas (batería, percusión, bajo, acordes, colchón, melodía, arpegios), cada una con 5 a 8 **loops** del estilo.
+- Tocás un loop para prenderlo o apagarlo; entra en el **compás siguiente** sin cortar la música.
+- **Partes** A–H: cada una guarda qué loops suenan, sus acordes y cuántos compases dura. Se cambia de parte en vivo.
+- 🪄 **Completar** llena las pistas vacías · 🎲 **Sorpresa** arma la parte al azar · 🎲 en una pista crea versiones nuevas de sus loops.
+- ⚙ en cada pista: instrumento, volumen y **ritmo de otro estilo** (para combinar estilos).
+- **Canción**: ordenás las partes, o 🔴 **grabás** lo que tocás en vivo, y lo bajás en MP3, WAV o MIDI.
+
+**RU** — как Music Maker Jam: 7 дорожек с лупами, части A–H со своими аккордами, «Дополнить», «Сюрприз», сочетание стилей, живая запись и экспорт в MP3/WAV/MIDI.
+
 ## Editor MIDI
 El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)
 a [Luis Fader Música Compositor](https://luisfader.github.io/midi/) para cambiar notas, agregar pistas o verla en partitura.
@@ -49,6 +60,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `engine.js` — generador, sintetizador (Web Audio), exportación MP3/MIDI/WAV
 - `app.js` — interfaz
 - `draw.js` — «Creá tu propia melodía» (dibujar, adaptar, exportar)
+- `jam.html`, `jam.js`, `jam.css` — Modo Jam (loops en vivo)
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 - `samples/xg/` — banco «Estilo XG» (GeneralUser GS)
 

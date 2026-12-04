@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luis Fader Jam</title>
+<meta name="description" content="Luis Fader Gran Compositor · Modo Jam: prendé y combiná loops en vivo, armá partes y exportá en MP3, WAV y MIDI.">
+<link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="jam.css">
+<script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
+</head>
+<body class="jam">
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="assets/logo-compositor.png" alt="" width="192" height="192">
+    <div>
+      <h1><span>Luis Fader</span> <em>Jam</em></h1>
+      <p data-i="subtitle"></p>
+    </div>
+  </div>
+  <div class="topRight">
+    <a class="jamLink" href="index.html" data-i="back"></a>
+    <div class="lang" role="group" aria-label="Idioma / Язык">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <details class="card help" id="help">
+    <summary><span class="ico">💡</span> <span data-i="helpTitle"></span></summary>
+    <ol id="helpSteps"></ol>
+  </details>
+
+  <section class="card">
+    <h2><b>1</b><span data-i="sSetup"></span></h2>
+    <div class="grid4">
+      <label class="wide"><span data-i="style"></span><select id="style"></select></label>
+      <label><span data-i="key"></span><select id="key"></select></label>
+      <label><span data-i="mode"></span><select id="mode"><option value="major" data-i="major"></option><option value="minor" data-i="minor"></option></select></label>
+    </div>
+    <div class="tempo">
+      <label for="bpm"><span data-i="tempo"></span>: <strong id="bpmVal">110</strong> BPM</label>
+      <div class="tempoRow">
+        <button type="button" class="mini" id="bpmDown" aria-label="-">−</button>
+        <input type="range" id="bpm" min="50" max="200" value="110">
+        <button type="button" class="mini" id="bpmUp" aria-label="+">+</button>
+        <button type="button" class="ghost" id="bpmReset" data-i="styleTempo"></button>
+      </div>
+    </div>
+    <div class="bankRow">
+      <label><span data-i="bank"></span>
+        <select id="bank"><option value="real" data-i="bankReal"></option><option value="xg" data-i="bankXG"></option><option value="synth" data-i="bankSynth"></option></select>
+      </label>
+      <span class="soundStatus" id="soundStatus"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b>2</b><span data-i="sJam"></span></h2>
+    <div class="parts" id="parts"></div>
+    <div class="partEdit" id="partEdit"></div>
+    <div class="beats" id="beats"></div>
+    <div class="rows" id="rows"></div>
+  </section>
+
+  <section class="card">
+    <h2><b>3</b><span data-i="sSong"></span></h2>
+    <p class="hint first" data-i="songHint"></p>
+    <div class="songAdd" id="songAdd"></div>
+    <div class="songList" id="songList"></div>
+    <div class="btnRow">
+      <button type="button" class="ghost" id="playSong">▶ <span data-i="playSong"></span></button>
+      <button type="button" class="ghost" id="clearSong">🗑 <span data-i="clearSong"></span></button>
+    </div>
+    <div class="recBox" id="recBox" hidden>
+      <span>🔴 <b data-i="recTake"></b>: <span id="recLen"></span></span>
+      <button type="button" class="ghost" id="playRec">▶ <span data-i="playRec"></span></button>
+      <button type="button" class="ghost" id="delRec">✕ <span data-i="delRec"></span></button>
+    </div>
+    <div class="expBox">
+      <label id="srcWrap"><span data-i="expFrom"></span>
+        <select id="expSrc"><option value="song" data-i="fromSong"></option><option value="rec" data-i="fromRec"></option></select>
+      </label>
+      <label class="check"><input type="checkbox" id="ending" checked> <span data-i="ending"></span></label>
+      <div class="btnRow">
+        <button type="button" class="primary" id="expMp3">🎧 <span data-i="mp3"></span></button>
+        <button type="button" class="ghost" id="expWav">🎙 <span data-i="wav"></span></button>
+        <button type="button" class="ghost" id="expMidi">🎹 <span data-i="midi"></span></button>
+      </div>
+      <div class="progress" id="progress" hidden><div class="pbar"><i id="progBar"></i></div><span id="progText"></span></div>
+      <div class="result" id="result" hidden>
+        <div class="resName">✅ <span id="resName"></span></div>
+        <audio id="resAudio" controls preload="auto"></audio>
+        <div class="btnRow">
+          <button type="button" class="primary" id="resDownload">⬇ <span data-i="download"></span></button>
+          <button type="button" class="share" id="resShare">📤 <span data-i="share"></span></button>
+        </div>
+        <p class="hint" id="resHint" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <footer data-i="footer"></footer>
+</main>
+
+<nav class="transport">
+  <button type="button" class="play" id="play"><span id="playIco">▶</span> <span id="playTxt"></span></button>
+  <button type="button" class="rec" id="rec">🔴 <span id="recTxt"></span></button>
+  <button type="button" class="magic" id="complete">🪄 <span data-i="complete"></span></button>
+  <button type="button" id="surprise">🎲 <span data-i="surprise"></span></button>
+</nav>
+
+<script src="data.js"></script>
+<script src="samples/bank.js"></script>
+<script src="samples/xg/bank.js"></script>
+<script src="engine.js"></script>
+<script src="jam.js"></script>
+</body>
+</html>
