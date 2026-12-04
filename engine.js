@@ -393,7 +393,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['pop','rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);

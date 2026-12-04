@@ -9,26 +9,12 @@
    bass.pat: [paso, duración, grado]  R raíz · 5 quinta · 8 octava · 3 tercera · b7 · 6 · A aproximación · W walking
    comp.hits: [paso, duración, intensidad]                                         */
 const STYLES = [
-  { id:'pop', es:'Pop', ru:'Поп', icon:'🎤', bpm:110, mode:'major', flavor:'triad', kit:'acoustic',
-    progs:[['I','V','vi','IV'],['vi','IV','I','V'],['I','vi','IV','V'],['I','IV','vi','V']],
-    drums:{K:'x.......x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
-    comp:{type:'block',inst:'piano',hits:[[0,4,.9],[4,2,.7],[6,2,.75],[8,4,.9],[12,2,.7],[14,2,.75]]},
-    bass:{inst:'fingerBass',pat:[[0,3,'R'],[3,1,'R'],[6,2,'R'],[8,3,'R'],[11,1,'5'],[14,2,'R']]},
-    mel:{inst:'synthLead',density:.55,oct:72,min:2,scale:'diatonic',legato:.9}},
-
   { id:'rock', es:'Rock', ru:'Рок', icon:'🎸', bpm:128, mode:'major', flavor:'triad', kit:'acoustic',
     progs:[['I','bVII','IV','I'],['I','IV','V','IV'],['vi','IV','I','V'],['I','V','IV','IV']],
     drums:{K:'x.....x.x.......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true,
     comp:{type:'power',inst:'distGuitar',hits:[[0,2,.9],[2,2,.7],[4,2,.8],[6,2,.7],[8,2,.9],[10,2,.7],[12,2,.8],[14,2,.7]]},
     bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'R'],[14,2,'R']]},
     mel:{inst:'distGuitar',density:.5,oct:69,min:2,scale:'penta',legato:.95}},
-
-  { id:'balada', es:'Balada', ru:'Баллада', icon:'🌙', bpm:70, mode:'major', flavor:'triad', kit:'soft',
-    progs:[['I','iii','vi','IV'],['I','V','vi','iii','IV','I','IV','V'],['vi','IV','I','V'],['I','vi','ii','V']],
-    drums:{K:'x.........x.....',R:'....x.......x...',H:'x...x...x...x...'}, fill:true, crash:true, adapt16:true,
-    comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},
-    bass:{inst:'fingerBass',pat:[[0,6,'R'],[6,2,'5'],[8,8,'R']]},
-    mel:{inst:'violin',density:.4,oct:72,min:1,scale:'diatonic',legato:1}},
 
   { id:'bossa', es:'Bossa Nova', ru:'Босса-нова', icon:'🌴', bpm:76, mode:'major', flavor:'seventh', kit:'brush',
     progs:[['I','II7','ii','V7'],['ii','V7','I','vi'],['I','iv','iii','VI7']],
