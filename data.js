@@ -58,12 +58,12 @@ const STYLES = [
     bass:{inst:'upright',pat:[[0,2,'R'],[4,2,'5'],[8,2,'R'],[12,2,'5']]},
     mel:{inst:'violin',density:.55,oct:72,min:1,scale:'diatonic',legato:.95}},
 
-  { id:'electrotango', es:'Electro tango', ru:'Электротанго', icon:'🖤', bpm:112, mode:'minor', flavor:'triad', kit:'electro',
-    progs:[['i','iv','V7','i'],['i','VII','VI','V7'],['i','iv','VII','III'],['i','bII','V7','i']],
-    drums:{K:'x.....x.x.......',C:'....X.......X...',H:'x.xxx.xxx.xxx.xx',R:'...x.....x....x.'}, fill:false, crash:true, adapt16:true,
-    comp:{type:'block',inst:'bandoneon',hits:[[0,1,1],[4,1,.85],[8,1,1],[12,1,.85],[14,1,.7]],legato:.55},
-    bass:{inst:'synthBass',pat:[[0,3,'R'],[3,3,'5'],[6,2,'8'],[8,3,'R'],[11,3,'5'],[14,2,'A']]},
-    mel:{inst:'violin',density:.5,oct:72,min:1,scale:'diatonic',legato:.95}},
+  { id:'electrotango', es:'Electro tango', ru:'Электротанго', icon:'🖤', bpm:94, mode:'minor', flavor:'triad', kit:'boombap', sampleKit:'Kit8', trackVol:{comp:.55,melody:.9},
+    progs:[['i','iv','V7','i'],['i','V7','V7','i'],['i','ii°','V7','i'],['iv','i','V7','i'],['i','VII','VI','V7'],['i','i7','iv','V7']],
+    drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:false, crash:true,
+    comp:{type:'block',inst:'piano',hits:[[0,1,1],[4,1,.8],[8,1,1],[12,1,.8],[15,1,.55]],legato:.45},
+    bass:{inst:'synthBass',pat:[[0,3,'R'],[4,3,'5'],[8,3,'R'],[12,2,'5'],[15,1,'A']]},
+    mel:{inst:'bandoneon',density:.5,oct:72,min:1,scale:'harmonic',legato:.9}},
 
   { id:'cumbiatropical', es:'Cumbia tropical argentina', ru:'Аргентинская тропическая кумбия', icon:'☀️', bpm:98, mode:'major', flavor:'triad', kit:'acoustic',
     progs:[['I','IV','V7','I'],['I','I','V7','V7'],['vi','IV','I','V'],['I','vi','IV','V7']],
