@@ -16,7 +16,7 @@ const styleById=id=>STYLES.find(s=>s.id===id)||STYLES[0];
 const NOTE_NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const QUAL={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],sus4:[0,5,7],sus2:[0,2,7],five:[0,7]};
 const QSYM={maj:'',min:'m',dim:'°',aug:'+','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5',sus4:'sus4',sus2:'sus2',five:'5'};
-const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10],dorian:[0,2,3,5,7,9,10],mixolydian:[0,2,4,5,7,9,10],harmonic:[0,2,3,5,7,8,11]};
+const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10],dorian:[0,2,3,5,7,9,10],mixolydian:[0,2,4,5,7,9,10],harmonic:[0,2,3,5,7,8,11],hicaz:[0,1,4,5,7,8,10]};
 
 function chordDef(mode,id){const t=CHORDS[mode];const d=t[id]||t[mode==='major'?'I':'i'];return{off:d[0],q:d[1]};}
 function colorize(c,flavor){
@@ -39,6 +39,7 @@ function barScale(song,chord,st){
   let base;
   if(kind==='penta')base=song.mode==='major'?SCALES.pentaMajor:SCALES.pentaMinor;
   else if(kind==='blues')base=SCALES.blues;
+  else if(kind==='hicaz')base=SCALES.hicaz;   // makam Hicaz (turco)
   else if(kind==='harmonic')base=song.mode==='major'?SCALES.major:SCALES.harmonic;
   else if(kind==='dorian')base=song.mode==='major'?SCALES.mixolydian:SCALES.dorian;
   else base=SCALES[song.mode];
@@ -392,7 +393,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['pop','rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['pop','rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
@@ -629,14 +630,14 @@ function kitInfo(kit){
 const SAMPLES={},DRUMSAMP={};            // buffers ya decodificados
 const _loading={};
 /* instrumentos que usan las grabaciones de otro */
-const SAMPLE_ALIAS={portGuitar:'steel',quena:'flute',charango:'steel'};
+const SAMPLE_ALIAS={saz:'steel',saz:'steel',portGuitar:'steel',quena:'flute',charango:'steel'};
 /* instrumentos que solo existen grabados: con qué sintetizador suenan hasta que cargan */
 const SYNTH_FALLBACK={trumpet:'brass',trombone:'brass',accordion:'bandoneon',cello:'violin',harp:'nylon',choir:'pad',panFlute:'flute',
   whistle:'flute',bagpipe:'bandoneon',fiddle:'violin',harmonica:'bandoneon',vibraphone:'marimba',clarinet:'flute',oboe:'flute',
-  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',portGuitar:'steel',quena:'flute',charango:'steel',recorder:'flute',dulcimer:'nylon',harpsichord:'clav'};
+  tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',saz:'steel',portGuitar:'steel',quena:'flute',charango:'steel',recorder:'flute',dulcimer:'nylon',harpsichord:'clav'};
 /* programa General MIDI de cada instrumento (para exportar MIDI) */
 const GM_PROG={trumpet:56,trombone:57,accordion:21,cello:42,harp:46,choir:52,panFlute:75,whistle:78,bagpipe:109,fiddle:110,
-  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,portGuitar:25,quena:73,charango:24,recorder:74,dulcimer:15,harpsichord:6};
+  harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,saz:105,portGuitar:25,quena:73,charango:24,recorder:74,dulcimer:15,harpsichord:6};
 const gmProgram=k=>GM_PROG[k]!=null?GM_PROG[k]:(INST[k]||INST.piano).gm;
 const synthDef=k=>INST[k]||INST[SYNTH_FALLBACK[k]]||INST.piano;
 /* cola de cada nota grabada (segundos) */
@@ -696,7 +697,7 @@ function playSample(ctx,out,key,midi,t,dur,vel){
   const len=buf.duration/src.playbackRate.value;src.stop(Math.min(t+len,end+rel*2.5)+.02);
 }
 /* toca una nota con el mejor sonido disponible */
-const TREMOLO={portGuitar:.075,charango:.07};          // segundos entre púas en las notas largas
+const TREMOLO={saz:.06,portGuitar:.075,charango:.07};          // segundos entre púas en las notas largas
 function playNote(ctx,out,key,midi,t,dur,vel){
   const tr=TREMOLO[key];
   if(tr&&dur>=.35){
