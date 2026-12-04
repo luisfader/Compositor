@@ -298,7 +298,8 @@ const INST_NAMES = {
 const DRUM_KITS = { synth:['Sintetizada','Синтезированные'], 'acoustic-kit':['Acústica','Акустическая'], Kit3:['Acústica suave','Мягкая акустика'],
   Kit8:['Boom bap','Бум-бэп'], LINN:['LinnDrum (años 80)','LinnDrum (80-е)'], CR78:['CR-78 (vintage)','CR-78 (винтаж)'],
   Techno:['Electrónica','Электронная'], Stark:['Electrónica dura','Жёсткая электронная'], R8:['Roland R-8','Roland R-8'],
-  KPR77:['KPR-77 (analógica)','KPR-77 (аналоговая)'], '4OP-FM':['FM (sintética)','FM (синтетическая)'] };
+  KPR77:['KPR-77 (analógica)','KPR-77 (аналоговая)'], '4OP-FM':['FM (sintética)','FM (синтетическая)'],
+  'XG-Standard':['Estilo XG estándar','XG стандартная'], 'XG-Room':['Estilo XG sala','XG комнатная'] };
 /* kit grabado por defecto según el tipo de batería del estilo */
 const KIT_DEFAULT = { acoustic:'acoustic-kit', soft:'Kit3', brush:'synth', electro:'Techno', e808:'KPR77', boombap:'Kit8', lofi:'Kit3' };
 
@@ -354,7 +355,7 @@ const I18N = {
     dUnified:'tus partes ya están en «Armar la canción»: cambiá el orden si querés y bajala en MP3 o MIDI.', trackStyle:'Estilo de esta pista', mainStyle:'principal',
     toEditor:'Abrir en el editor MIDI', toEditorHint:'Pasa la canción (melodía, acordes, bajo y batería) a Luis Fader Música Compositor para cambiar notas, agregar pistas o escribirla en partitura.',
     editorOffline:'Se descargó el archivo .mid. Abrilo en el editor MIDI con «Abrir .mid» (el envío directo funciona en la página publicada).',
-    bank:'Banco de sonidos', bankReal:'Grabado (instrumentos reales)', bankSynth:'Sintetizado (clásico)', kit:'Kit',
+    bank:'Banco de sonidos', bankReal:'Grabado (instrumentos reales)', bankXG:'Estilo XG (GeneralUser GS)', bankSynth:'Sintetizado (clásico)', kit:'Kit',
     loadingSounds:'Cargando sonidos…', soundsReady:'Sonidos grabados listos', soundsFail:'No se pudieron cargar algunos sonidos grabados; se usa el sintetizador.'
   },
   ru:{
@@ -398,7 +399,7 @@ const I18N = {
     dUnified:'ваши части уже в «Собрать песню»: при желании поменяйте порядок и скачайте в MP3 или MIDI.', trackStyle:'Стиль этой дорожки', mainStyle:'основной',
     toEditor:'Открыть в MIDI-редакторе', toEditorHint:'Передаёт песню (мелодию, аккорды, бас и ударные) в Luis Fader Музыка Композитор, чтобы менять ноты, добавлять дорожки или записать её нотами.',
     editorOffline:'Файл .mid скачан. Откройте его в MIDI-редакторе через «Открыть .mid» (прямая передача работает на опубликованной странице).',
-    bank:'Банк звуков', bankReal:'Записанные (настоящие инструменты)', bankSynth:'Синтезированные (классика)', kit:'Набор',
+    bank:'Банк звуков', bankReal:'Записанные (настоящие инструменты)', bankXG:'В стиле XG (GeneralUser GS)', bankSynth:'Синтезированные (классика)', kit:'Набор',
     loadingSounds:'Загружаю звуки…', soundsReady:'Записанные звуки готовы', soundsFail:'Не удалось загрузить часть записанных звуков; используется синтезатор.'
   }
 };

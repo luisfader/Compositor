@@ -228,11 +228,11 @@ let soundState='';
 function renderSoundStatus(){
   const el=$('soundStatus');if(!el)return;
   el.className='soundStatus'+(soundState==='busy'?' busy':soundState==='ok'?' ok':'');
-  el.textContent=SOUND.bank!=='real'?'':soundState==='busy'?'⏳ '+T('loadingSounds'):soundState==='ok'?'✓ '+T('soundsReady'):soundState==='fail'?'⚠ '+T('soundsFail'):'';
+  el.textContent=SOUND.bank==='synth'?'':soundState==='busy'?'⏳ '+T('loadingSounds'):soundState==='ok'?'✓ '+T('soundsReady'):soundState==='fail'?'⚠ '+T('soundsFail'):'';
 }
 function preloadSounds(){
   SOUND.bank=S.bank;
-  if(soundsReady(S)){soundState=S.bank==='real'?'ok':'';renderSoundStatus();return Promise.resolve(true);}
+  if(soundsReady(S)){soundState=S.bank!=='synth'?'ok':'';renderSoundStatus();return Promise.resolve(true);}
   soundState='busy';renderSoundStatus();
   const want=JSON.stringify([S.tracks.melody.inst,S.tracks.comp.inst,S.tracks.bass.inst,S.tracks.drums.kit,S.bank]);
   return loadSounds(S).then(ok=>{
@@ -459,7 +459,7 @@ $('ending').addEventListener('change',e=>{S.ending=e.target.checked;hideResult()
 const EDITOR_URL='../midi/';
 const MIDI_PPQ=96;                       // resolución del editor: 24 tics por semicorchea
 const KEY_FIFTHS=[0,-5,2,-3,4,-1,6,1,-4,3,-2,5];  // armadura de la tonalidad mayor de cada nota
-const KIT_GM={'acoustic-kit':0,Kit3:8,Kit8:0,LINN:24,CR78:25,Techno:24,Stark:24,R8:0,KPR77:25,'4OP-FM':24};
+const KIT_GM={'acoustic-kit':0,Kit3:8,Kit8:0,LINN:24,CR78:25,Techno:24,Stark:24,R8:0,KPR77:25,'4OP-FM':24,'XG-Standard':0,'XG-Room':8};
 const STYLE_KIT_GM={brush:40,e808:25,electro:24};
 function editorSong(){
   const st=styleById(S.style);

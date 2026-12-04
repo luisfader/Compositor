@@ -38,7 +38,8 @@ Funciona en las páginas publicadas (las dos están en `luisfader.github.io`); f
 
 ## Banco de sonidos
 La app usa **instrumentos grabados** (piano, guitarras, violín, trompeta, tuba, gaita, acordeón, coro…) y **kits de batería grabados**.
-Se cargan solos según el estilo; si no se pueden cargar, suena el sintetizador. En «Pistas» se puede elegir *Grabado* o *Sintetizado* y el kit de batería.
+Se cargan solos según el estilo; si no se pueden cargar, suena el sintetizador. En «Pistas» se puede elegir *Grabado*, *Estilo XG* o *Sintetizado* y el kit de batería.
+El banco **Estilo XG** usa sonidos de [GeneralUser GS](https://www.schristiancollins.com) (gratuito, de uso libre) para un sonido parecido a los módulos Yamaha XG/General MIDI de los 90; trae además dos kits de batería «Estilo XG».
 Abriendo `index.html` directo desde la computadora (sin servidor) los navegadores bloquean la carga de sonidos: usá la página publicada en GitHub Pages.
 
 ## Archivos
@@ -49,6 +50,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `app.js` — interfaz
 - `draw.js` — «Creá tu propia melodía» (dibujar, adaptar, exportar)
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
+- `samples/xg/` — banco «Estilo XG» (GeneralUser GS)
 
 El MP3 se codifica con [lamejs](https://github.com/zhuker/lamejs) (copia incluida en `vendor/`, licencia LGPL-3.0; funciona sin internet).
 El botón «Enviar» usa la función de compartir del sistema (celulares y la mayoría de navegadores modernos); si el navegador no la tiene, el archivo se descarga para adjuntarlo a mano.
