@@ -86,7 +86,7 @@ function addPart(kind,snap){
 /* ---------------- notas de una parte (con su carácter) ---------------- */
 function partNotes(p,isLast){
   const sn=p.snap,k=p.kind;const gen=generateAll(sn);const st=styleById(sn.style);
-  if(k==='intro'){gen.melody=[];const half=Math.floor(sn.bars/2)*16;gen.drums=gen.drums.filter(n=>n.t>=half);}
+  if(k==='intro'){if(!(sn.tracks.melody.user&&sn.tracks.melody.user.length))gen.melody=[];const half=Math.floor(sn.bars/2)*16;gen.drums=gen.drums.filter(n=>n.t>=half);}
   if(k==='bridge'){gen.drums=gen.drums.filter(n=>n.k!=='Cr').map(n=>Object.assign({},n,{v:n.v*.75}));}
   const withEnd=k==='outro'||(isLast&&S.ending);
   if(withEnd){const ex=genEnding(sn,st,gen);for(const t of TRACKS)gen[t]=gen[t].concat(ex[t]);}

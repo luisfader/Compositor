@@ -24,6 +24,8 @@ sincopada, lírica, rápida, grave y aguda. Con 🎲 se crea otra versión del m
 Al final de la página: elegí cuántos compases dura, dibujá las notas con el lápiz (la goma o un toque sobre la nota las borra),
 escuchala y guardala como **MP3** o **MIDI**. Con **«Adaptar»** el programa detecta la tonalidad, elige un acorde para cada compás
 y le agrega acompañamiento, bajo y batería del estilo elegido; tu melodía se mantiene aunque cambies de estilo o de tonalidad.
+Cada parte (intro, estrofa, estribillo, puente, outro) tiene su propio dibujo; con **«Unir mis partes en una canción»**
+se ponen todas en la misma tonalidad, se les agregan acordes, bajo y batería y se ordenan en «Armar la canción» para bajarla.
 
 ## Editor MIDI
 El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)

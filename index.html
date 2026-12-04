@@ -111,6 +111,7 @@
   <section class="card drawCard" id="drawCard">
     <h2><b>✏️</b><span data-i="dTitle"></span></h2>
     <p class="hint" data-i="dHint"></p>
+    <div class="dParts" id="dParts"></div>
     <div class="dControls">
       <label><span data-i="dBars"></span><select id="dBars"><option>4</option><option>8</option><option>12</option><option>16</option></select></label>
       <label><span data-i="dLen"></span><select id="dLen"></select></label>
@@ -130,6 +131,10 @@
       <button type="button" class="magicBtn" id="dAdapt">🪄 <span data-i="dAdapt"></span></button>
       <button type="button" class="ghost" id="dMp3">🎧 <span data-i="dMp3"></span></button>
       <button type="button" class="ghost" id="dMidi">🎹 <span data-i="dMidi"></span></button>
+    </div>
+    <div class="dUnify">
+      <button type="button" class="tmagic" id="dUnifyBtn">🧩 <span data-i="dUnify"></span></button>
+      <p class="hint" data-i="dUnifyHint"></p>
     </div>
     <p class="hint dStatus" id="dStatus" hidden></p>
   </section>
@@ -156,7 +161,7 @@
 <script src="samples/bank.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
-<script src="draw.js"></script>
 <script src="arranger.js"></script>
+<script src="draw.js"></script>
 </body>
 </html>

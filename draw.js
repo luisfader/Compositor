@@ -7,16 +7,31 @@ const DRAW={LO:48,HI:84,ROW:12,STEP:18};      // notas Do3–Do6, alto de fila, 
 let D=loadDraw();
 let dTool='pen',dUndo=[],dPlay=null;
 
+/* cada parte (intro, estrofa, estribillo, puente, outro) tiene su propio dibujo;
+   D.bars y D.notes son siempre los de la parte abierta (D.active) */
 function loadDraw(){
-  try{const d=JSON.parse(localStorage.getItem('lfgc_draw'));if(d&&Array.isArray(d.notes))return d;}catch(e){}
-  return{bars:4,len:2,inst:'piano',notes:[]};
+  let d=null;try{d=JSON.parse(localStorage.getItem('lfgc_draw'));}catch(e){}
+  if(!d||!Array.isArray(d.notes))d={bars:4,len:2,inst:'piano',notes:[]};
+  if(!d.parts)d.parts={};if(!d.active)d.active='verse';
+  d.parts[d.active]={bars:d.bars,notes:d.notes};
+  return d;
 }
-function saveDraw(){try{localStorage.setItem('lfgc_draw',JSON.stringify(D));}catch(e){}}
+function saveDraw(){D.parts[D.active]={bars:D.bars,notes:D.notes};try{localStorage.setItem('lfgc_draw',JSON.stringify(D));}catch(e){}}
+function partOf(k){return D.parts[k]||{bars:k==='verse'||k==='chorus'?8:4,notes:[]};}
+function switchPart(k){
+  if(k===D.active)return;
+  stopDraft();saveDraw();D.active=k;const p=partOf(k);D.bars=p.bars;D.notes=p.notes;dUndo=[];saveDraw();renderDraw();
+}
+function renderParts(){
+  $('dParts').innerHTML=KINDS.map(k=>{const n=(k===D.active?D.notes:partOf(k).notes).length;
+    return`<button type="button" class="dPart${k===D.active?' on':''}" style="--c:${KIND_COLOR[k]}" data-k="${k}">${KIND_ICON[k]} ${T('k_'+k)}${n?` <small>${n}♪</small>`:''}</button>`;}).join('');
+}
 const dSteps=()=>D.bars*16;
 const dSp=()=>60/S.bpm/4;
 
 /* ---------------------- interfaz ---------------------- */
 function renderDraw(){
+  renderParts();
   $('dBars').value=D.bars;
   $('dLen').innerHTML=[1,2,4,8,16].map((v,i)=>`<option value="${v}"${v===D.len?' selected':''}>${T('dLens')[i]}</option>`).join('');
   $('dInst').innerHTML=MELODIC.map(k=>`<option value="${k}"${k===D.inst?' selected':''}>${instName(k)}</option>`).join('');
@@ -121,6 +136,8 @@ function initDraw(){
   $('dImport').addEventListener('click',importMelody);
   $('dPlayBtn').addEventListener('click',()=>{if(dPlay)stopDraft();else playDraft();});
   $('dAdapt').addEventListener('click',adaptDraft);
+  $('dUnifyBtn').addEventListener('click',unifyDraft);
+  $('dParts').addEventListener('click',e=>{const b=e.target.closest('.dPart');if(b)switchPart(b.dataset.k);});
   $('dMp3').addEventListener('click',()=>exportDraft('mp3'));
   $('dMidi').addEventListener('click',()=>exportDraft('mid'));
   if(SOUND.bank==='real')loadInstrument(D.inst);
@@ -212,6 +229,39 @@ function chooseChords(notes,key,mode,bars){
     out.push(best);
   }
   return out;
+}
+/* une todas las partes dibujadas en una canción (en el armador de canción) */
+function unifyDraft(){
+  saveDraw();stopDraft();
+  const kinds=KINDS.filter(k=>partOf(k).notes.some(n=>n.t<partOf(k).bars*16));
+  if(!kinds.length){dStatus(T('dEmpty'));return;}
+  const mine=SONG.parts.filter(p=>p.drawn).map(p=>p.id);
+  if(SONG.order.some(id=>!mine.includes(id))&&!confirm(T('confirmFull')))return;
+  if(player.playing)player.stop();
+  // misma tonalidad para toda la canción (se detecta con todas las partes juntas)
+  const all=[];let off=0;for(const k of kinds){const p=partOf(k);for(const n of p.notes)if(n.t<p.bars*16)all.push({...n,t:n.t+off});off+=p.bars*16;}
+  const key=detectKey(all);
+  SONG.parts=SONG.parts.filter(p=>!p.drawn);SONG.order=SONG.order.filter(id=>!mine.includes(id));
+  const ids={};
+  for(const k of kinds){
+    const pd=partOf(k);const notes=pd.notes.filter(n=>n.t<pd.bars*16);
+    const sn=snapOf(S);sn.key=key.key;sn.mode=key.mode;sn.bars=pd.bars;sn.prog=chooseChords(notes,key.key,key.mode,pd.bars);
+    sn.tracks.melody.user=notes.map(n=>({t:n.t,d:n.d,p:n.p,v:n.v}));sn.tracks.melody.inst=D.inst;
+    if(k==='chorus'){sn.tracks.comp.seed=newSeed();}
+    const part=addPart(k,sn);part.drawn=true;ids[k]=part.id;
+  }
+  // orden habitual con las partes que existen
+  const has=k=>!!ids[k];const order=[];
+  if(has('intro'))order.push(ids.intro);
+  if(has('verse')&&has('chorus'))order.push(ids.verse,ids.chorus,ids.verse,ids.chorus);
+  else if(has('verse'))order.push(ids.verse,ids.verse);
+  else if(has('chorus'))order.push(ids.chorus,ids.chorus);
+  if(has('bridge'))order.push(ids.bridge);
+  if(has('chorus')&&(has('bridge')||has('verse')))order.push(ids.chorus);
+  if(has('outro'))order.push(ids.outro);
+  SONG.order=order;saveSong();renderSong();
+  dStatus(`✅ ${T('dDetected')} ${KEY_NAMES[S.lang][key.key]} ${T(key.mode).toLowerCase()} · ${T('dUnified')}`);
+  setTimeout(()=>$('songCard').scrollIntoView({behavior:'smooth',block:'start'}),700);
 }
 function adaptDraft(){
   const notes=D.notes.filter(n=>n.t<dSteps());
