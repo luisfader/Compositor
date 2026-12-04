@@ -11,7 +11,7 @@ Español y ruso.
 ## Estilos / Стили
 Rock · Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Reggae · Lo-fi · Rock nacional argentino · Rock ruso · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Rap misterioso · Rap misterioso 2 (Волны любви) ·
-Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso)
+Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso)
 
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,
