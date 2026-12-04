@@ -607,9 +607,22 @@ function buildGraph(ctx){
 
 
 /* ================= BANCO DE SONIDOS GRABADOS =================
-   Instrumentos reales (FluidR3 GM) y kits de batería grabados.
+   Dos bancos grabados: 'real' (FluidR3 GM) y 'xg' (Estilo XG, GeneralUser GS), más kits de batería.
    Se cargan solo los que usa la canción; mientras tanto suena el sintetizador. */
-const SOUND={bank:'real'};               // 'real' | 'synth'
+const SOUND={bank:'real'};               // 'real' | 'xg' | 'synth'
+const isSampled=()=>SOUND.bank!=='synth';
+/* datos y carpeta del banco elegido */
+function curBank(){
+  if(SOUND.bank==='xg'&&typeof SAMPLE_BANK_XG!=='undefined')return{data:SAMPLE_BANK_XG,dir:'samples/xg/inst',id:'xg'};
+  return{data:typeof SAMPLE_BANK!=='undefined'?SAMPLE_BANK:null,dir:'samples/inst',id:'real'};
+}
+const sk=key=>curBank().id+':'+key;      // clave de caché por banco
+/* kits grabados: los del banco XG están en otra carpeta y se pueden usar con cualquier banco */
+function kitInfo(kit){
+  if(typeof SAMPLE_BANK_XG!=='undefined'&&SAMPLE_BANK_XG.drums[kit])return{lv:SAMPLE_BANK_XG.drums[kit],dir:'samples/xg/drums'};
+  if(typeof SAMPLE_BANK!=='undefined'&&SAMPLE_BANK.drums[kit])return{lv:SAMPLE_BANK.drums[kit],dir:'samples/drums'};
+  return null;
+}
 const SAMPLES={},DRUMSAMP={};            // buffers ya decodificados
 const _loading={};
 /* instrumentos que usan las grabaciones de otro */
@@ -626,47 +639,50 @@ const synthDef=k=>INST[k]||INST[SYNTH_FALLBACK[k]]||INST.piano;
 /* cola de cada nota grabada (segundos) */
 const SAMPLE_REL={dulcimer:.7,harpsichord:.3,piano:.5,epiano:.5,nylon:.4,steel:.4,harp:.6,bell:.8,musicBox:.8,marimba:.4,vibraphone:.8,cleanGuitar:.3,
   pad:.6,darkPad:.8,strings:.4,choir:.4};
-/* ajuste fino de volumen por instrumento (dB) */
+/* ajuste fino de volumen por instrumento (dB), según el banco */
 const SAMPLE_TRIM={quena:4,charango:-4,dulcimer:-5,cello:-6,recorder:3,flute:3,whistle:-2,bagpipe:-2};
+const SAMPLE_TRIM_XG={dulcimer:-3,whistle:-3,musicBox:2};
 let _decCtx=null;
 function decodeCtx(){if(!_decCtx){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;_decCtx=new O(2,1,44100);}return _decCtx;}
 function decodeBuf(ab){const c=decodeCtx();return new Promise((res,rej)=>{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej);});}
 async function fetchBuf(url){const r=await fetch(url);if(!r.ok)throw new Error(url);return decodeBuf(await r.arrayBuffer());}
 const dbGain=(db,target)=>Math.pow(10,(target-db)/20);
 function loadInstrument(key){
-  if(SAMPLES[key])return Promise.resolve(true);
+  const B=curBank(),id=B.id+':'+key;
+  if(SAMPLES[id])return Promise.resolve(true);
   const dir=SAMPLE_ALIAS[key]||key;
-  if(typeof SAMPLE_BANK==='undefined'||!SAMPLE_BANK.inst[dir])return Promise.resolve(false);
-  if(_loading[key])return _loading[key];
-  const info=SAMPLE_BANK.inst[dir];
-  return _loading[key]=Promise.all(info.notes.map(n=>fetchBuf(`samples/inst/${dir}/${n}.mp3`).then(b=>[n,b])))
-    .then(list=>{SAMPLES[key]={notes:info.notes,bufs:new Map(list),gain:dbGain(info.db,(BASSES.includes(key)?-24:-30)+(SAMPLE_TRIM[key]||0))};return true;})
-    .catch(e=>{console.warn('sonido',key,e);delete _loading[key];return false;});
+  if(!B.data||!B.data.inst[dir])return Promise.resolve(false);
+  if(_loading[id])return _loading[id];
+  const info=B.data.inst[dir],trim=(B.id==='xg'?SAMPLE_TRIM_XG:SAMPLE_TRIM)[key]||0;
+  return _loading[id]=Promise.all(info.notes.map(n=>fetchBuf(`${B.dir}/${dir}/${n}.mp3`).then(b=>[n,b])))
+    .then(list=>{SAMPLES[id]={notes:info.notes,bufs:new Map(list),gain:dbGain(info.db,(BASSES.includes(key)?-24:-30)+trim)};return true;})
+    .catch(e=>{console.warn('sonido',key,e);delete _loading[id];return false;});
 }
 function loadKit(kit){
   if(!kit||kit==='synth'||DRUMSAMP[kit])return Promise.resolve(true);
-  if(typeof SAMPLE_BANK==='undefined'||!SAMPLE_BANK.drums[kit])return Promise.resolve(false);
+  const K=kitInfo(kit);if(!K)return Promise.resolve(false);
   const id='kit:'+kit;if(_loading[id])return _loading[id];
-  const lv=SAMPLE_BANK.drums[kit];const T={kick:-16,snare:-19,hihat:-28,tom1:-21,tom2:-21,tom3:-21};
-  return _loading[id]=Promise.all(Object.keys(T).map(f=>fetchBuf(`samples/drums/${kit}/${f}.mp3`).then(b=>[f,{buf:b,gain:dbGain(lv[f],T[f])}])))
+  const lv=K.lv;const T={kick:-16,snare:-19,hihat:-28,tom1:-21,tom2:-21,tom3:-21};
+  return _loading[id]=Promise.all(Object.keys(T).map(f=>fetchBuf(`${K.dir}/${kit}/${f}.mp3`).then(b=>[f,{buf:b,gain:dbGain(lv[f],T[f])}])))
     .then(list=>{DRUMSAMP[kit]=Object.fromEntries(list);return true;})
     .catch(e=>{console.warn('kit',kit,e);delete _loading[id];return false;});
 }
 /* carga todo lo que necesita la canción */
 function loadSounds(song){
-  if(SOUND.bank!=='real')return Promise.resolve(true);
+  if(!isSampled())return Promise.resolve(true);
   const jobs=['melody','comp','bass'].map(t=>loadInstrument(song.tracks[t].inst));
   jobs.push(loadKit(song.tracks.drums.kit));
   return Promise.all(jobs).then(r=>r.every(x=>x!==false));
 }
 function soundsReady(song){
-  if(SOUND.bank!=='real')return true;
-  for(const t of ['melody','comp','bass']){const k=song.tracks[t].inst;if(SAMPLE_BANK.inst[SAMPLE_ALIAS[k]||k]&&!SAMPLES[k])return false;}
+  if(!isSampled())return true;
+  const B=curBank();
+  for(const t of ['melody','comp','bass']){const k=song.tracks[t].inst;if(B.data&&B.data.inst[SAMPLE_ALIAS[k]||k]&&!SAMPLES[B.id+':'+k])return false;}
   const kit=song.tracks.drums.kit;return !kit||kit==='synth'||!!DRUMSAMP[kit];
 }
 const SAMPLE_LEVEL=4.5;   // volumen de las grabaciones frente al sintetizador
 function playSample(ctx,out,key,midi,t,dur,vel){
-  const S=SAMPLES[key];let best=S.notes[0];
+  const S=SAMPLES[sk(key)];let best=S.notes[0];
   for(const n of S.notes)if(Math.abs(n-midi)<Math.abs(best-midi))best=n;
   const buf=S.bufs.get(best);
   const src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=Math.pow(2,(midi-best)/12);
@@ -688,12 +704,12 @@ function playNote(ctx,out,key,midi,t,dur,vel){
   playNote1(ctx,out,key,midi,t,dur,vel);
 }
 function playNote1(ctx,out,key,midi,t,dur,vel){
-  if(SOUND.bank==='real'&&SAMPLES[key])playSample(ctx,out,key,midi,t,dur,vel);
+  if(isSampled()&&SAMPLES[sk(key)])playSample(ctx,out,key,midi,t,dur,vel);
   else playVoice(ctx,out,synthDef(key),midi,t,dur,vel);
 }
 const DRUM_FILE={K:'kick',S:'snare',H:'hihat',T:'tom3',M:'tom2'};
 function playDrumSample(ctx,out,k,t,vel,kit){
-  const ks=SOUND.bank==='real'&&kit&&DRUMSAMP[kit];const f=ks&&DRUM_FILE[k];
+  const ks=isSampled()&&kit&&DRUMSAMP[kit];const f=ks&&DRUM_FILE[k];
   if(!f)return false;
   const s=ks[f];const src=ctx.createBufferSource();src.buffer=s.buf;
   const g=ctx.createGain();g.gain.value=vel*s.gain*(k==='H'?.8:1);

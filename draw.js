@@ -130,7 +130,7 @@ function initDraw(){
     D.bars=nb;D.notes=D.notes.filter(n=>n.t<nb*16).map(n=>({...n,d:Math.min(n.d,nb*16-n.t)}));saveDraw();renderDraw();
   });
   $('dLen').addEventListener('change',e=>{D.len=+e.target.value;saveDraw();});
-  $('dInst').addEventListener('change',e=>{D.inst=e.target.value;saveDraw();if(SOUND.bank==='real')loadInstrument(D.inst);});
+  $('dInst').addEventListener('change',e=>{D.inst=e.target.value;saveDraw();if(SOUND.bank!=='synth')loadInstrument(D.inst);});
   $('dUndoBtn').addEventListener('click',()=>{const u=dUndo.pop();if(u!=null){D.notes=JSON.parse(u);saveDraw();renderDraw();}});
   $('dClear').addEventListener('click',()=>{if(!D.notes.length||!confirm(T('dClearQ')))return;pushUndo();D.notes=[];saveDraw();renderDraw();});
   $('dImport').addEventListener('click',importMelody);
@@ -140,7 +140,7 @@ function initDraw(){
   $('dParts').addEventListener('click',e=>{const b=e.target.closest('.dPart');if(b)switchPart(b.dataset.k);});
   $('dMp3').addEventListener('click',()=>exportDraft('mp3'));
   $('dMidi').addEventListener('click',()=>exportDraft('mid'));
-  if(SOUND.bank==='real')loadInstrument(D.inst);
+  if(SOUND.bank!=='synth')loadInstrument(D.inst);
   renderDraw();
 }
 /* trae al editor la melodía que está arriba (para retocarla) */
@@ -164,7 +164,7 @@ async function playDraft(){
   if(!D.notes.length){dStatus(T('dEmpty'));return;}
   if(player.playing)player.stop();
   player.ensure();
-  if(SOUND.bank==='real')await Promise.race([loadInstrument(D.inst),new Promise(r=>setTimeout(r,6000))]);
+  if(SOUND.bank!=='synth')await Promise.race([loadInstrument(D.inst),new Promise(r=>setTimeout(r,6000))]);
   const ctx=player.ctx,out=ctx.createGain();out.gain.value=.8;out.connect(ctx.destination);
   const sp=dSp(),t0=ctx.currentTime+.1,len=dSteps()*sp;
   for(const n of D.notes)if(n.t<dSteps())playNote(ctx,out,D.inst,n.p,t0+n.t*sp,n.d*sp*.95,n.v);
@@ -299,7 +299,7 @@ async function exportDraft(kind){
   dBusy=true;$('dMp3').disabled=true;
   try{
     dStatus('⏳ '+T('rendering'));
-    if(SOUND.bank==='real')await loadInstrument(D.inst);
+    if(SOUND.bank!=='synth')await loadInstrument(D.inst);
     const buf=await renderOffline(song,flatten(song,gen),D.bars*16*dSp()+2);
     dStatus('⏳ '+T('encoding'));
     let blob=await encodeMp3(buf,f=>dStatus('⏳ '+T('encoding')+' '+Math.round(f*100)+'%')),ext='mp3';
