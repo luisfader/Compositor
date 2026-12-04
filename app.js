@@ -47,7 +47,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
-  renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();renderSoundStatus();
+  renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();renderSoundStatus();if(typeof renderDraw==='function')renderDraw();
 }
 
 /* ------------------------- estilos ------------------------- */
@@ -58,6 +58,8 @@ $('styles').addEventListener('click',e=>{
   const b=e.target.closest('.style');if(!b)return;
   const keep=S;S=defaultState(b.dataset.id,keep);for(const t of TRACKS)HIST[t]=[];
   if(styleById(S.style).progs[0].length===12&&keep.bars%12!==0){S.bars=12;S.prog=expandProg(styleById(S.style).progs[0],12);}
+  const um=keep.tracks.melody.user;
+  if(um&&um.length){S.key=keep.key;S.mode=keep.mode;S.bars=keep.bars;S.prog=keep.prog.slice();S.tracks.melody.user=um;S.tracks.melody.inst=keep.tracks.melody.inst;}
   syncControls();regenerate();renderStyles();renderTracks();preloadSounds();
 });
 
@@ -70,7 +72,11 @@ function syncControls(){
   $('key').value=S.key;$('mode').value=S.mode;$('bars').value=S.bars;$('bpm').value=S.bpm;$('bpmVal').textContent=S.bpm;
   $('ending').checked=S.ending;$('bank').value=S.bank;$('loop').classList.toggle('on',S.loop);$('loop').setAttribute('aria-pressed',S.loop);player.loop=S.loop;
 }
-$('key').addEventListener('change',e=>{S.key=+e.target.value;regenerate();});
+$('key').addEventListener('change',e=>{
+  const nk=+e.target.value;let d=((nk-S.key)%12+12)%12;if(d>6)d-=12;
+  const u=S.tracks.melody.user;if(u)for(const n of u)n.p+=d;   // la melodía propia se transporta con la tonalidad
+  S.key=nk;regenerate();
+});
 $('mode').addEventListener('change',e=>{
   const nm=e.target.value;if(nm===S.mode)return;
   const map=nm==='minor'?MODE_MAP.toMinor:MODE_MAP.toMajor;
@@ -173,7 +179,7 @@ function renderTracks(){
     const sel=list?`<select data-t="${t}" class="inst">${list.map(k=>`<option value="${k}"${k===tr.inst?' selected':''}>${instName(k)}</option>`).join('')}</select>`
                   :`<select data-t="drums" class="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===tr.kit?' selected':''}>${kitName(k)}</option>`).join('')}</select>`;
     return`<div class="track" style="--c:${COLORS[t]}">
-      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong></div>
+      <div class="th"><span class="dot"></span><strong>${TRACK_ICONS[t]} ${T(t)}</strong>${t==='melody'&&tr.user&&tr.user.length?`<span class="mixTag">✏️ ${T('dYours')}</span>`:''}</div>
       <label class="lbl"><span>${T('trackStyle')}</span>${styleSelect(t)}</label>
       <label class="lbl"><span>${T('instrument')}</span>${sel}</label>${t==='melody'?`<label class="lbl"><span>${T('melType')}</span><select data-t="melody" class="mtype">${MEL_TYPES.map((m,i)=>`<option value="${i}"${i===(tr.type|0)?' selected':''}>${i+1}. ${S.lang==='ru'?m.ru:m.es}</option>`).join('')}</select></label>`:''}
       <div class="tc">
@@ -192,7 +198,7 @@ $('tracks').addEventListener('input',e=>{
 $('tracks').addEventListener('change',e=>{
   const t=e.target.dataset.t;if(!t)return;
   if(e.target.classList.contains('inst')){S.tracks[t].inst=e.target.value;hideResult();saveState();preloadSounds();}
-  if(e.target.classList.contains('mtype')){S.tracks.melody.type=+e.target.value;S.tracks.melody.seed=newSeed();GEN.melody=generateTrack('melody',S);afterGen();}
+  if(e.target.classList.contains('mtype')){pushHist('melody');S.tracks.melody.type=+e.target.value;S.tracks.melody.seed=newSeed();GEN.melody=generateTrack('melody',S);afterGen();}
   if(e.target.classList.contains('kit')){S.tracks.drums.kit=e.target.value;hideResult();saveState();preloadSounds();}
   if(e.target.classList.contains('tstyle'))setTrackStyle(t,e.target.value);
 });
@@ -235,7 +241,7 @@ $('genAll').addEventListener('click',()=>{for(const t of TRACKS)S.tracks[t].seed
 /* ---------- Magia de una sola pista (con historial para volver atrás) ---------- */
 const HIST={melody:[],comp:[],bass:[],drums:[]};
 function snapTrack(t){return{tr:JSON.parse(JSON.stringify(S.tracks[t])),mix:S.mix?S.mix[t]||null:null};}
-function pushHist(t){HIST[t].push(snapTrack(t));if(HIST[t].length>30)HIST[t].shift();}
+function pushHist(t){HIST[t].push(snapTrack(t));if(HIST[t].length>30)HIST[t].shift();if(t==='melody')delete S.tracks.melody.user;}
 function undoTrack(t){
   const h=HIST[t].pop();if(!h)return;
   S.tracks[t]=h.tr;S.mix=S.mix||{};if(h.mix)S.mix[t]=h.mix;else delete S.mix[t];

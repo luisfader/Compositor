@@ -108,6 +108,32 @@
     </div>
   </section>
 
+  <section class="card drawCard" id="drawCard">
+    <h2><b>✏️</b><span data-i="dTitle"></span></h2>
+    <p class="hint" data-i="dHint"></p>
+    <div class="dControls">
+      <label><span data-i="dBars"></span><select id="dBars"><option>4</option><option>8</option><option>12</option><option>16</option></select></label>
+      <label><span data-i="dLen"></span><select id="dLen"></select></label>
+      <label><span data-i="instrument"></span><select id="dInst"></select></label>
+    </div>
+    <div class="btnRow dTools">
+      <button type="button" class="ghost dtool" data-tool="pen">✏️ <span data-i="dPen"></span></button>
+      <button type="button" class="ghost dtool" data-tool="erase">🧽 <span data-i="dErase"></span></button>
+      <button type="button" class="ghost dtool" data-tool="move">✋ <span data-i="dMove"></span></button>
+      <button type="button" class="ghost" id="dUndoBtn">↩ <span data-i="dUndo"></span></button>
+      <button type="button" class="ghost" id="dClear">🗑 <span data-i="dClear"></span></button>
+      <button type="button" class="ghost" id="dImport">📥 <span data-i="dImport"></span></button>
+    </div>
+    <div class="dWrap"><canvas id="dKeys"></canvas><div class="dScroll"><canvas id="dGrid"></canvas></div></div>
+    <div class="btnRow">
+      <button type="button" class="primary" id="dPlayBtn"></button>
+      <button type="button" class="magicBtn" id="dAdapt">🪄 <span data-i="dAdapt"></span></button>
+      <button type="button" class="ghost" id="dMp3">🎧 <span data-i="dMp3"></span></button>
+      <button type="button" class="ghost" id="dMidi">🎹 <span data-i="dMidi"></span></button>
+    </div>
+    <p class="hint dStatus" id="dStatus" hidden></p>
+  </section>
+
   <footer data-i="footer"></footer>
 </main>
 
@@ -130,6 +156,7 @@
 <script src="samples/bank.js"></script>
 <script src="engine.js"></script>
 <script src="app.js"></script>
+<script src="draw.js"></script>
 <script src="arranger.js"></script>
 </body>
 </html>

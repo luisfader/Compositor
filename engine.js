@@ -424,7 +424,7 @@ function trackStyle(name,song){
 }
 function generateTrack(name,song){
   const st=trackStyle(name,song);const seed=song.tracks[name].seed;
-  if(name==='melody')return genMelody(song,st,seed);
+  if(name==='melody'){const u=song.tracks.melody.user;if(u&&u.length)return u.filter(n=>n.t<song.bars*16).map(n=>({t:n.t,d:n.d,p:n.p,v:n.v}));return genMelody(song,st,seed);}
   if(name==='comp')return genComp(song,st,seed);
   if(name==='bass')return genBass(song,st,seed);
   return genDrums(song,st,seed);

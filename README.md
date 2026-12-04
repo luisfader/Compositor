@@ -20,6 +20,11 @@ sincopada, lírica, rápida, grave y aguda. Con 🎲 se crea otra versión del m
 ## Cómo usar
 1. Elegí un estilo. 2. Elegí tonalidad y tempo. 3. Cambiá los acordes. 4. ▶ Escuchá y usá 🎲 para cambiar una pista. 5. Tocá «Crear MP3» y después «Descargar» o «Enviar a otra app».
 
+## Creá tu propia melodía
+Al final de la página: elegí cuántos compases dura, dibujá las notas con el lápiz (la goma o un toque sobre la nota las borra),
+escuchala y guardala como **MP3** o **MIDI**. Con **«Adaptar»** el programa detecta la tonalidad, elige un acorde para cada compás
+y le agrega acompañamiento, bajo y batería del estilo elegido; tu melodía se mantiene aunque cambies de estilo o de tonalidad.
+
 ## Editor MIDI
 El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)
 a [Luis Fader Música Compositor](https://luisfader.github.io/midi/) para cambiar notas, agregar pistas o verla en partitura.
@@ -36,6 +41,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `data.js` — estilos, acordes, instrumentos y textos ES/RU
 - `engine.js` — generador, sintetizador (Web Audio), exportación MP3/MIDI/WAV
 - `app.js` — interfaz
+- `draw.js` — «Creá tu propia melodía» (dibujar, adaptar, exportar)
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 
 El MP3 se codifica con [lamejs](https://github.com/zhuker/lamejs) (copia incluida en `vendor/`, licencia LGPL-3.0; funciona sin internet).
