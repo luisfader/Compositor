@@ -16,7 +16,7 @@ const styleById=id=>STYLES.find(s=>s.id===id)||STYLES[0];
 const NOTE_NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const QUAL={maj:[0,4,7],min:[0,3,7],dim:[0,3,6],aug:[0,4,8],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],m7b5:[0,3,6,10],sus4:[0,5,7],sus2:[0,2,7],five:[0,7]};
 const QSYM={maj:'',min:'m',dim:'°',aug:'+','7':'7',maj7:'maj7',m7:'m7',m7b5:'m7♭5',sus4:'sus4',sus2:'sus2',five:'5'};
-const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10],dorian:[0,2,3,5,7,9,10],mixolydian:[0,2,4,5,7,9,10],harmonic:[0,2,3,5,7,8,11],hicaz:[0,1,4,5,7,8,10]};
+const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10],pentaMajor:[0,2,4,7,9],pentaMinor:[0,3,5,7,10],blues:[0,3,5,6,7,10],dorian:[0,2,3,5,7,9,10],mixolydian:[0,2,4,5,7,9,10],harmonic:[0,2,3,5,7,8,11],hicaz:[0,1,4,5,7,8,10],phrygian:[0,1,3,5,7,8,10]};
 
 function chordDef(mode,id){const t=CHORDS[mode];const d=t[id]||t[mode==='major'?'I':'i'];return{off:d[0],q:d[1]};}
 function colorize(c,flavor){
@@ -39,6 +39,7 @@ function barScale(song,chord,st){
   let base;
   if(kind==='penta')base=song.mode==='major'?SCALES.pentaMajor:SCALES.pentaMinor;
   else if(kind==='blues')base=SCALES.blues;
+  else if(kind==='phrygian')base=SCALES.phrygian;   // frigio: oscuro y oriental
   else if(kind==='hicaz')base=SCALES.hicaz;   // makam Hicaz (turco)
   else if(kind==='harmonic')base=song.mode==='major'?SCALES.major:SCALES.harmonic;
   else if(kind==='dorian')base=song.mode==='major'?SCALES.mixolydian:SCALES.dorian;
@@ -393,7 +394,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch','rockmist'].includes(st.id)&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
