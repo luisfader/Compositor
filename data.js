@@ -250,6 +250,13 @@ const STYLES = [
     bass:{inst:'upright',pat:[[0,4,'R'],[4,4,'5'],[8,4,'R'],[12,4,'5']]},
     mel:{inst:'violin',density:.6,oct:72,min:2,scale:'diatonic',legato:.95}},
 
+  { id:'popfr', es:'Pop oscuro francés', ru:'Французский мрачный поп', icon:'🥀', bpm:116, mode:'minor', flavor:'triad', kit:'electro', sampleKit:'LINN', melType:8, trackVol:{bass:.55},
+    progs:[['i','VI','III','VII'],['i','iv','VI','V'],['i','VI','VII','i'],['iv','i','VII','III'],['i','III','VI','V'],['VI','VII','i','i']],
+    drums:{K:'x.......x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.'}, fill:true, crash:true, drumVol:1.2,
+    comp:{type:'arp',inst:'pluck',grid:1,seq:[0,1,2,3,2,1,2,3]},
+    bass:{inst:'synthBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'8'],[6,2,'R'],[8,2,'R'],[10,2,'R'],[12,2,'8'],[14,2,'5']]},
+    mel:{inst:'strings',density:.45,oct:72,min:2,scale:'harmonic',legato:1}},
+
   { id:'popsa', es:'Popsa (pop ruso)', ru:'Попса', icon:'💃', bpm:124, mode:'minor', flavor:'triad', kit:'e808', sampleKit:'Techno',
     progs:[['i','iv','VII','III'],['i','VI','VII','i'],['i','iv','V','i'],['VI','VII','i','i'],['i','VI','III','VII']],
     drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'}, fill:false, crash:true, drumVol:1.2,
