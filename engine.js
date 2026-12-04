@@ -594,9 +594,12 @@ function makeImpulse(ctx,sec,decay){
 }
 const SENDS={melody:.28,comp:.22,bass:.03,drums:.08};
 function buildGraph(ctx){
-  const master=ctx.createGain();master.gain.value=.85;
-  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.attack.value=.005;comp.release.value=.2;
-  master.connect(comp);comp.connect(ctx.destination);
+  const master=ctx.createGain();master.gain.value=.7;
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=2.5;comp.knee.value=8;comp.attack.value=.01;comp.release.value=.25;
+  // limitador: frena los picos antes de que saturen (la estática viene de pasar de 0 dB)
+  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;
+  const out=ctx.createGain();out.gain.value=.9;
+  master.connect(comp);comp.connect(lim);lim.connect(out);out.connect(ctx.destination);
   const rev=ctx.createConvolver();rev.buffer=makeImpulse(ctx,2.2,2.6);const rg=ctx.createGain();rg.gain.value=.7;rev.connect(rg);rg.connect(master);
   const tracks={};
   for(const n of ['melody','comp','bass','drums']){
@@ -744,7 +747,9 @@ function applyMix(graph,song){
 class Player{
   constructor(){this.ctx=null;this.playing=false;this.loop=true;this.timer=null;this.onStop=null;}
   ensure(){
-    if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;this.ctx=new AC();this.graph=buildGraph(this.ctx);}
+    if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;
+      try{this.ctx=new AC({latencyHint:'playback'});}catch(e){this.ctx=new AC();}
+      this.graph=buildGraph(this.ctx);}
     if(this.ctx.state==='suspended')this.ctx.resume();
   }
   start(song,events,len,fromSec=0){
@@ -755,7 +760,7 @@ class Player{
     this.playing=true;clearInterval(this.timer);this.timer=setInterval(()=>this.tick(),25);this.tick();
   }
   tick(){
-    const ctx=this.ctx,ahead=ctx.currentTime+.15;const ev=this.events;
+    const ctx=this.ctx,ahead=ctx.currentTime+(document.hidden?1.6:.4);this.horizon=ahead;const ev=this.events;
     let guard=0;
     while(guard++<5000){
       if(this.idx>=ev.length){
@@ -772,8 +777,11 @@ class Player{
   position(){if(!this.playing)return 0;const p=this.ctx.currentTime-this.startAt;return p<0?0:(this.loop?p%this.len:Math.min(p,this.len));}
   update(song,events,len){
     if(!this.playing)return;
-    const frac=this.position()/this.len;
-    this.start(song,events,len,frac*len);
+    if(Math.abs(len-this.len)>1e-6){const frac=this.position()/this.len;this.start(song,events,len,frac*len);return;}
+    // ya está programado hasta "horizon": seguir desde ahí con las notas nuevas
+    this.song=song;this.events=events;applyMix(this.graph,song);
+    const done=(this.horizon||this.ctx.currentTime)-this.startAt-this.cycle*this.len;
+    this.idx=events.findIndex(e=>e.time>done+1e-6);if(this.idx<0)this.idx=events.length;
   }
   stop(){
     clearInterval(this.timer);this.playing=false;

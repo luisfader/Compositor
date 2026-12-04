@@ -165,7 +165,9 @@ async function playDraft(){
   if(player.playing)player.stop();
   player.ensure();
   if(SOUND.bank!=='synth')await Promise.race([loadInstrument(D.inst),new Promise(r=>setTimeout(r,6000))]);
-  const ctx=player.ctx,out=ctx.createGain();out.gain.value=.8;out.connect(ctx.destination);
+  const ctx=player.ctx,out=ctx.createGain();out.gain.value=.7;
+  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;
+  out.connect(lim);lim.connect(ctx.destination);
   const sp=dSp(),t0=ctx.currentTime+.1,len=dSteps()*sp;
   for(const n of D.notes)if(n.t<dSteps())playNote(ctx,out,D.inst,n.p,t0+n.t*sp,n.d*sp*.95,n.v);
   dPlay={out,t0,len};renderDraw();
