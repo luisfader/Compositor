@@ -331,6 +331,7 @@ const THEMES = { night:['Noche (original)','Ночь (оригинал)'], pro:[
 const KEY_NAMES = {
   es:['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si'],
   ru:['До','До♯','Ре','Ми♭','Ми','Фа','Фа♯','Соль','Ля♭','Ля','Си♭','Си']
+  ,tr:['Do','Do♯','Re','Mi♭','Mi','Fa','Fa♯','Sol','La♭','La','Si♭','Si']
 };
 
 /* ---------- Textos ES / RU ---------- */

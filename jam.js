@@ -159,6 +159,41 @@ const JI18N={
     rendering:'Создаём аудио…',encoding:'Кодируем MP3…',mp3Fail:'Не удалось загрузить MP3-кодировщик: создан WAV.',
     nothing:'Нечего экспортировать: включи несколько лупов.',toMelodico:'Закончить в «Мелодике» (добавить мелодию)',confirmStyle:'Смена стиля удалит живую запись. Продолжить?',
     footer:'Luis Fader Gran Compositor · Режим джема'
+  },
+  tr:{
+    subtitle:'Döngüleri canlı aç, tamamla ve birleştir',back:'← Besteci',helpTitle:'Nasıl kullanılır',
+    help:[
+      'Bir <b>stil</b> ve onun <b>varyantını</b> seç: her kanalda o stille yapılmış birkaç <b>döngü (loop)</b> var.',
+      'Bir döngüyü açmak için ona dokun, kapatmak için tekrar dokun. Müzik durmadan <b>bir sonraki ölçünün</b> başında girer.',
+      '<b>Bölümler</b> (A, B, C…) hangi döngülerin çaldığını ve <b>akorlarını</b> hatırlar. Çalarken bir bölüme dokunarak ona geçebilirsin.',
+      '🪄 <b>Tamamla</b> bölümün boş kanallarını doldurur; 🎲 <b>Sürpriz</b> bölümü rastgele kurar; bir kanaldaki 🎲 o kanalın döngülerinin yeni sürümlerini yaratır.',
+      '⚙ ile enstrümanı değiştirebilir ya da <b>başka bir stilin</b> ritmini alıp birleştirebilirsin.',
+      'Bölümleri <b>şarkı</b> listesinde sırala ya da 🔴 ile canlı çaldığını <b>kaydet</b>; sonra MP3, WAV veya MIDI olarak indir.'
+    ],
+    quickTitle:'Hızlı başlangıç',
+    quick:[
+      'Yukarıdan bir <b>varyant</b> seç (örneğin <b>meNgo</b>, <b>Barış Mango</b> ya da <b>Cezalı</b>).',
+      'Alttaki <b>▶ Çal</b> düğmesine bas.',
+      'Kanallardaki kutucuklara (<b>döngülere</b>) dokunarak sesleri aç ve kapat: davul, bas, akorlar, melodi…',
+      'Hepsini birden denemek için <b>🪄 Tamamla</b> ya da <b>🎲 Sürpriz</b> düğmesine bas.',
+      'Beğendiğinde en alttaki <b>MP3 oluştur</b> ile şarkını indir. Hepsi bu kadar, iyi eğlenceler! 🎶'
+    ],
+    sSetup:'Stil, ton ve tempo',style:'Stil',key:'Ton',mode:'Mod',major:'Majör',minor:'Minör',tempo:'Tempo',styleTempo:'Stilin temposu',
+    bank:'Sesler',bankReal:'Kayıtlı (gerçekçi)',bankXG:'XG tarzı (90’lar)',bankSynth:'Sentezlenmiş',
+    loading:'Sesler yükleniyor…',ready:'Kayıtlı sesler hazır ✓',synthMode:'Sentezlenmiş ses',failed:'Bazı sesler yüklenemedi: sentezleyici çalıyor.',
+    sJam:'Canlı döngüler',part:'Bölüm',bars:'Ölçü',harmony:'Bölümün akorları',otherHarm:'Diğerleri',dup:'Çoğalt',del:'Sil',clear:'Boşalt',addPart:'Yeni',
+    instrument:'Enstrüman',kit:'Davul',combine:'Başka stilin ritmi (birleştir)',sameStyle:'— aynı stil —',volume:'Ses düzeyi',newVer:'Yeni sürümler',
+    mute:'Sessiz',solo:'Solo',settings:'Ayarlar',
+    play:'Çal',stop:'Durdur',complete:'Tamamla',surprise:'Sürpriz',rec:'Kaydet',recOn:'Kaydediliyor',
+    sSong:'Şarkı',songHint:'Bölümleri sıraya koymak için «+ A», «+ B»… düğmelerine dokun; listeden çıkarmak için bir bölüme dokun. Liste boşsa tüm bölümler sırayla çalar.',
+    allParts:'(boş: tüm bölümler sırayla)',playSong:'Şarkıyı dinle',clearSong:'Listeyi boşalt',
+    recTake:'Canlı kayıt',nBars:'ölçü',playRec:'Dinle',delRec:'Sil',
+    expFrom:'Ne dışa aktarılsın',fromSong:'Şarkı (bölüm listesi)',fromRec:'Canlı kayıt',ending:'Son bir akorla bitir',
+    mp3:'MP3 oluştur',wav:'WAV oluştur',midi:'MIDI oluştur',download:'İndir',share:'Başka uygulamaya gönder',
+    shareNo:'Bu tarayıcı dosya gönderemiyor: dosya indirildi, elle ekleyebilirsin.',
+    rendering:'Ses oluşturuluyor…',encoding:'MP3 kodlanıyor…',mp3Fail:'MP3 kodlayıcı yüklenemedi: WAV oluşturuldu.',
+    nothing:'Dışa aktarılacak bir şey yok: birkaç döngü aç.',toMelodico:'Melódico’da bitir (melodi ekle)',confirmStyle:'Stili değiştirmek canlı kaydı siler. Devam edilsin mi?',
+    footer:'Luis Fader Gran Compositor · Jam modu'
   }
 };
 
@@ -171,19 +206,41 @@ const THEME_IDS=themeStyleIds(THEME);
 const inTheme=id=>!THEME_IDS||THEME_IDS.includes(id);
 const JAM_KEY='lfgc_jam'+(THEME_ID==='classic'?'':'_'+THEME_ID);
 let J=loadJam()||newJam(THEME_IDS?THEME_IDS[0]:'ondedamore');
-const T=k=>(JI18N[J.lang]||JI18N.es)[k]??k;
-const L2=a=>a[J.lang==='ru'?1:0];
-const nm=o=>J.lang==='ru'?o.ru:o.es;
+try{const dil=new URLSearchParams(location.search).get('dil');if(dil&&['es','ru','tr'].includes(dil))J.lang=dil;}catch(e){}
+const T=k=>(JI18N[J.lang]||JI18N.es)[k]??(JI18N.es[k]??k);
+/* turco: nombres de pistas, loops, instrumentos y baterías (se buscan por el nombre en español) */
+const TRN={'Batería':'Davul','Percusión':'Perküsyon','Bajo':'Bas','Acordes':'Akorlar','Colchón':'Pad','Melodía':'Melodi','Arpegios':'Arpejler',
+  'Ritmo del estilo':'Stilin ritmi','Básico':'Temel','Suave':'Yumuşak','Medio tiempo':'Yarım tempo','Intenso':'Yoğun','Con redobles':'Geçişli','Sólo bombo':'Sadece bas davul',
+  'Del estilo':'Stilden','Shaker':'Shaker','Palmas':'El çırpma','Güiro':'Güiro','Clave (aro)':'Clave (rim)','Toms':'Tomlar','Platillo ride':'Ride zil',
+  'Notas largas':'Uzun notalar','Raíz y quinta':'Kök ve beşli','Corcheas':'Sekizlikler','Octavas':'Oktavlar','Sincopado':'Senkoplu','Caminando':'Yürüyen',
+  'Acordes largos':'Uzun akorlar','Negras':'Dörtlükler','Contratiempo':'Ters vuruş','Rasgueo':'Tarama','Síncopa':'Senkop','Arpegio':'Arpej',
+  'Dos por compás':'Ölçüde iki','Agudo':'Tiz','Grave':'Pes','Arpegio lento':'Yavaş arpej',
+  'Cantable':'Şarkı gibi','Gancho pegadizo':'Akılda kalan motif','En olas':'Dalga dalga','Pregunta y respuesta':'Soru-cevap','Sincopada':'Senkoplu',
+  'Lírica (notas largas)':'Lirik (uzun notalar)','Rápida (corridas)':'Hızlı (pasajlar)','Aguda y brillante':'Tiz ve parlak','Grave y oscura':'Pes ve karanlık',
+  'Sube':'Yukarı','Baja':'Aşağı','Rápido':'Hızlı','Saltos':'Sıçramalar','Campanitas':'Çıngıraklar','Contramelodía':'Karşı melodi',
+  'Piano':'Piyano','Piano eléctrico':'Elektrikli piyano','Órgano':'Org','Cuerdas':'Yaylılar','Colchón (pad)':'Pad','Pad oscuro':'Karanlık pad','Sinte lead':'Synth lead',
+  'Lead cuadrado':'Kare dalga lead','Guitarra criolla':'Klasik gitar','Guitarra acústica':'Akustik gitar','Guitarra limpia':'Temiz elektro gitar',
+  'Guitarra distorsionada':'Distorsiyonlu gitar','Metales':'Nefesliler','Bandoneón':'Bandoneon','Flauta':'Flüt','Saxo':'Saksafon','Violín':'Keman',
+  'Flauta dulce':'Blok flüt','Salterio':'Kanun (psalteryum)','Clavecín':'Klavsen','Guitarra portuguesa':'Portekiz gitarı','Campanas':'Çanlar','Caja de música':'Müzik kutusu',
+  'Bajo eléctrico':'Elektro bas','Bajo con púa':'Penayla bas','Bajo sintetizado':'Synth bas','Bajo 808':'808 bas','Contrabajo':'Kontrbas','Trompeta':'Trompet',
+  'Trombón':'Trombon','Acordeón / bayán':'Akordeon','Violonchelo':'Viyolonsel','Arpa':'Arp','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü',
+  'Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka','Vibráfono':'Vibrafon','Clarinete':'Klarnet','Obue':'Obua','Oboe':'Obua','Tuba':'Tuba','Bajo slap':'Slap bas','Bajo fretless':'Perdesiz bas',
+  'Sintetizada':'Sentezlenmiş','Acústica':'Akustik','Acústica suave':'Yumuşak akustik','LinnDrum (años 80)':'LinnDrum (80’ler)','Electrónica':'Elektronik',
+  'Electrónica dura':'Sert elektronik','KPR-77 (analógica)':'KPR-77 (analog)','FM (sintética)':'FM (sentetik)','Estilo XG estándar':'XG standart','Estilo XG sala':'XG oda',
+  'Nu misterio turco':'Türk nu gizemi'};
+const L2=a=>J.lang==='tr'?(TRN[a[0]]||a[0]):a[J.lang==='ru'?1:0];
+const nm=o=>J.lang==='tr'?(o.tr||TRN[o.es]||o.es):J.lang==='ru'?o.ru:o.es;
 /* lista de estilos con sus variantes (inspiradas en artistas y canciones) */
 function styleOptions(cur,skip){
   return STYLES.filter(s=>!THEME_IDS||THEME_IDS.some(id=>baseId(id)===s.id)).map(s=>{
     const vs=variantsOf(s.id);
     if(!vs.length)return s.id===skip?'':`<option value="${s.id}"${s.id===cur?' selected':''}>${s.icon} ${nm(s)}</option>`;
     return`<optgroup label="${s.icon} ${nm(s)}">${vs.map((v,k)=>{const id=k?s.id+'~'+k:s.id;
-      return id===skip||!inTheme(id)?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${v.n}</option>`;}).join('')}</optgroup>`;
+      return id===skip||!inTheme(id)?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${vName(v)}</option>`;}).join('')}</optgroup>`;
   }).join('');
 }
-function variantLabel(id){const v=variantsOf(id)[varIdx(id)];return v?v.n:'';}
+const vName=v=>J.lang==='tr'&&v.nt?v.nt:v.n;
+function variantLabel(id){const v=variantsOf(id)[varIdx(id)];return v?vName(v):'';}
 const instName=k=>L2(INST_NAMES[k]||[k,k]);
 
 function styleDefaults(st){
@@ -396,7 +453,10 @@ function applyLang(){
   $('jamThemes').innerHTML=Object.keys(JAM_THEMES).map(k=>`<option value="${k}"${k===THEME_ID?' selected':''}>${JAM_THEMES[k].icon} ${nm(JAM_THEMES[k])}</option>`).join('');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===J.lang));
+  const q=J.lang==='tr'&&JI18N.tr.quick;$('quick').hidden=!q;
+  if(q){$('quickTitle').textContent='👋 '+JI18N.tr.quickTitle;$('quickSteps').innerHTML=q.map(h=>`<li>${h}</li>`).join('');}
+  const langs=THEME.langs||['es','ru'];
+  document.querySelectorAll('.lang button').forEach(b=>{b.hidden=!langs.includes(b.dataset.lang);b.classList.toggle('on',b.dataset.lang===J.lang);});
   if($('soundStatus').dataset.k)setStatus($('soundStatus').dataset.k,$('soundStatus').className.replace('soundStatus','').trim());
   renderSetup();renderAll();
 }
@@ -405,7 +465,7 @@ function renderAll(){renderParts();renderPartEdit();renderBeats();renderRows();r
 function renderSetup(){
   $('style').innerHTML=styleOptions(J.style,null);
   $('style').value=J.style;
-  $('varRef').textContent=(()=>{const v=variantsOf(J.style)[varIdx(J.style)];return v?'✨ '+v.n+' — '+v.ref:'';})();
+  $('varRef').textContent=(()=>{const v=variantsOf(J.style)[varIdx(J.style)];return v?'✨ '+vName(v)+' — '+(J.lang==='tr'&&v.tr?v.tr:v.ref):'';})();
   $('key').innerHTML=KEY_NAMES[J.lang].map((n,i)=>`<option value="${i}">${n} (${NOTE_NAMES[i]})</option>`).join('');
   $('key').value=J.key;$('mode').value=J.mode;$('bpm').value=J.bpm;$('bpmVal').textContent=J.bpm;$('bank').value=J.bank;$('ending').checked=J.ending;
 }

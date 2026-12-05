@@ -81,3 +81,8 @@ label.inline select{width:auto;padding:6px 8px}
 .themeName{display:block;font-size:15px;font-family:var(--font);font-weight:600;color:var(--mut);margin-top:2px}
 label.jamPick{display:flex;flex-direction:row;align-items:center;gap:6px;margin:0}
 label.jamPick select{width:auto;max-width:240px;padding:7px 10px;border-radius:999px;font-weight:650}
+
+/* guía rápida (turco) */
+.quick{border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.quick h2{margin:0 0 8px;font-size:18px}
+.quick ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;line-height:1.45}

@@ -25,11 +25,16 @@
     <div class="lang" role="group" aria-label="Idioma / Язык">
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="tr" hidden>TR</button>
     </div>
   </div>
 </header>
 
 <main>
+  <section class="card quick" id="quick" hidden>
+    <h2 id="quickTitle"></h2>
+    <ol id="quickSteps"></ol>
+  </section>
   <details class="card help" id="help">
     <summary><span class="ico">💡</span> <span data-i="helpTitle"></span></summary>
     <ol id="helpSteps"></ol>

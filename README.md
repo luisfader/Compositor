@@ -27,6 +27,7 @@ Además del Jam **Clásico** (todos los estilos) hay Jams que solo traen la mús
 y con su propia sesión guardada: **Rock ruso misterioso** (`jam.html?tema=misterioso`), **Anatolia: rock, nu metal y rap turco**
 (`?tema=anatolia`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
 Los temas se definen en `jamthemes.js`.
+El Jam de Anatolia también está **en turco** (botón TR) con una guía rápida: `jam.html?tema=anatolia&dil=tr`.
 
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,

@@ -5,12 +5,12 @@
    de su tema. «Clásico» es el Jam con todos los estilos.
    ========================================================= */
 const JAM_THEMES={
-  classic:   {icon:'🎛',es:'Clásico',ru:'Классический',styles:null},
-  misterioso:{icon:'🌑',es:'Rock ruso misterioso',ru:'Таинственный русский рок',styles:['rockmist']},
-  anatolia:  {icon:'🧿',es:'Anatolia: rock, nu metal y rap turco',ru:'Анатолия: турецкий рок, ню-метал и рэп',styles:['numisterio']},
-  popsa:     {icon:'💃',es:'Popsa (pop ruso)',ru:'Попса',styles:['popsa']},
-  rockarg:   {icon:'🧉',es:'Rock argentino',ru:'Аргентинский рок',styles:['rocknacional']},
-  francesa:  {icon:'🥀',es:'Pop oscuro francés',ru:'Французский мрачный поп',styles:['popfr']},
+  classic:   {icon:'🎛',es:'Clásico',ru:'Классический',tr:'Klasik',styles:null},
+  misterioso:{icon:'🌑',es:'Rock ruso misterioso',ru:'Таинственный русский рок',tr:'Gizemli Rus rock’ı',styles:['rockmist']},
+  anatolia:  {icon:'🧿',es:'Anatolia: rock, nu metal y rap turco',ru:'Анатолия: турецкий рок, ню-метал и рэп',tr:'Anadolu: Türk rock, nu metal ve rap',styles:['numisterio'],langs:['es','ru','tr']},
+  popsa:     {icon:'💃',es:'Popsa (pop ruso)',ru:'Попса',tr:'Popsa (Rus popu)',styles:['popsa']},
+  rockarg:   {icon:'🧉',es:'Rock argentino',ru:'Аргентинский рок',tr:'Arjantin rock’ı',styles:['rocknacional']},
+  francesa:  {icon:'🥀',es:'Pop oscuro francés',ru:'Французский мрачный поп',tr:'Karanlık Fransız popu',styles:['popfr']},
 };
 /* todas las variantes de los estilos del tema ('estilo' o 'estilo~n') */
 function themeStyleIds(theme){
