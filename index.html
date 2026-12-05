@@ -131,6 +131,12 @@
       <button type="button" class="ghost" id="dImport">📥 <span data-i="dImport"></span></button>
     </div>
     <div class="dWrap"><canvas id="dKeys"></canvas><div class="dScroll"><canvas id="dGrid"></canvas></div></div>
+    <div class="dBar" id="dBar">
+      <button type="button" class="ghost" id="dLeft" aria-label="◀">◀</button>
+      <input type="range" id="dPos" min="0" max="1000" value="0" aria-label="posición">
+      <button type="button" class="ghost" id="dRight" aria-label="▶">▶</button>
+      <span class="dPosTxt" id="dPosTxt"></span>
+    </div>
     <div class="btnRow">
       <button type="button" class="primary" id="dPlayBtn"></button>
       <button type="button" class="magicBtn" id="dAdapt">🪄 <span data-i="dAdapt"></span></button>

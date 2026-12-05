@@ -172,7 +172,7 @@ dialog form>button{margin-top:12px;width:100%}
 .dControls label{flex:1 1 160px}
 .dTools{margin-bottom:10px}
 .dtool.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--txt)}
-.dWrap{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--rollbg);margin-bottom:12px}
+.dWrap{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--rollbg);margin-bottom:8px}
 .dWrap #dKeys{flex:0 0 46px;border-right:1px solid var(--line)}
 .dScroll{overflow-x:auto;flex:1}
 #dGrid{display:block;cursor:crosshair}
@@ -236,3 +236,14 @@ html[data-theme="tchaikovsky"] .top{border-bottom:3px double #c9a75f}
 .jamLink{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);
   color:var(--txt);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
 .jamLink:hover{border-color:var(--gold)}
+
+/* barra grande para mover la grilla con el dedo (celulares) */
+.dBar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dBar[hidden]{display:none}
+.dBar button{min-width:48px;min-height:44px;font-size:18px;padding:0}
+.dBar input[type=range]{flex:1;height:44px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;touch-action:none}
+.dBar input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:999px;background:var(--line)}
+.dBar input[type=range]::-moz-range-track{height:14px;border-radius:999px;background:var(--line)}
+.dBar input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:64px;height:36px;margin-top:-11px;border-radius:12px;background:var(--gold);border:2px solid var(--bg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dBar input[type=range]::-moz-range-thumb{width:64px;height:36px;border-radius:12px;background:var(--gold);border:2px solid var(--bg)}
+.dPosTxt{min-width:64px;text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}

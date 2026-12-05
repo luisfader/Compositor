@@ -32,6 +32,7 @@ const dSp=()=>60/S.bpm/4;
 /* ---------------------- interfaz ---------------------- */
 function renderDraw(){
   renderParts();
+  setTimeout(syncBar,0);
   $('dBars').value=D.bars;
   $('dLen').innerHTML=[1,2,4,8,16].map((v,i)=>`<option value="${v}"${v===D.len?' selected':''}>${T('dLens')[i]}</option>`).join('');
   $('dInst').innerHTML=MELODIC.map(k=>`<option value="${k}"${k===D.inst?' selected':''}>${instName(k)}</option>`).join('');
@@ -80,6 +81,30 @@ function drawDraft(head){
     c.fill();c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+w-4,y+2,2,DRAW.ROW-4);
   }
   if(head!=null){c.fillStyle='#ff5d8f';c.fillRect(head*DRAW.STEP,0,2,H);}
+}
+
+/* ------------- barra para moverse (sirve con el dedo) ------------- */
+function syncBar(){
+  const sc=document.querySelector('#drawCard .dScroll');if(!sc)return;
+  const max=sc.scrollWidth-sc.clientWidth;
+  $('dBar').hidden=max<=4;
+  if(max<=4)return;
+  $('dPos').value=Math.round(sc.scrollLeft/max*1000);
+  const first=Math.floor(sc.scrollLeft/(16*DRAW.STEP))+1,last=Math.min(D.bars,Math.ceil((sc.scrollLeft+sc.clientWidth)/(16*DRAW.STEP)));
+  $('dPosTxt').textContent=`${T('dBars')} ${first}–${last} / ${D.bars}`;
+}
+function scrollGridTo(x,smooth){
+  const sc=document.querySelector('#drawCard .dScroll');
+  sc.scrollTo({left:Math.max(0,x),behavior:smooth?'smooth':'auto'});
+}
+function initBar(){
+  const sc=document.querySelector('#drawCard .dScroll');
+  sc.addEventListener('scroll',syncBar,{passive:true});
+  $('dPos').addEventListener('input',e=>{const max=sc.scrollWidth-sc.clientWidth;sc.scrollLeft=+e.target.value/1000*max;syncBar();});
+  const page=dir=>scrollGridTo(sc.scrollLeft+dir*16*DRAW.STEP,true);
+  $('dLeft').addEventListener('click',()=>page(-1));
+  $('dRight').addEventListener('click',()=>page(1));
+  addEventListener('resize',syncBar);
 }
 
 /* ---------------------- edición ---------------------- */
@@ -141,6 +166,7 @@ function initDraw(){
   $('dMp3').addEventListener('click',()=>exportDraft('mp3'));
   $('dMidi').addEventListener('click',()=>exportDraft('mid'));
   if(SOUND.bank!=='synth')loadInstrument(D.inst);
+  initBar();
   renderDraw();
 }
 /* trae al editor la melodía que está arriba (para retocarla) */
@@ -174,7 +200,10 @@ async function playDraft(){
   const anim=()=>{
     if(!dPlay)return;const pos=ctx.currentTime-dPlay.t0;
     if(pos>dPlay.len+.2){stopDraft();return;}
-    drawDraft(Math.max(0,pos/sp));requestAnimationFrame(anim);
+    const head=Math.max(0,pos/sp);drawDraft(head);
+    const sc=document.querySelector('#drawCard .dScroll'),x=head*DRAW.STEP;
+    if(x>sc.scrollLeft+sc.clientWidth-40||x<sc.scrollLeft)sc.scrollLeft=x-40;
+    requestAnimationFrame(anim);
   };
   requestAnimationFrame(anim);
 }
