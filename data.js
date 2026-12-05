@@ -229,6 +229,20 @@ const STYLES = [
     bass:{inst:'pickBass',pat:[[0,1,'R'],[1,1,'R'],[3,2,'R'],[6,1,'R'],[8,1,'R'],[10,1,'R'],[11,2,'R'],[14,2,'A']]},
     mel:{inst:'saz',density:.6,oct:69,min:1,scale:'hicaz',legato:.95}},
 
+  { id:'poptr', es:'Pop turco', ru:'Турецкий поп', tr:'Türk popu', icon:'🌷', bpm:118, mode:'minor', flavor:'triad', kit:'e808', sampleKit:'Techno', drumVol:1.1,
+    progs:[['i','iv','VII','III'],['i','VII','VI','V'],['i','iv','V','i'],['VI','VII','i','i'],['i','VI','iv','V']],
+    drums:{K:'x.......x.x.....',C:'....x.......x...',R:'..x...x.....x.x.',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true,
+    comp:{type:'block',inst:'strings',hits:[[0,1,1],[3,1,.8],[6,1,.9],[8,1,1],[11,1,.8],[14,1,.9]],legato:.5},
+    bass:{inst:'synthBass',pat:[[0,3,'R'],[3,3,'R'],[6,2,'5'],[8,3,'R'],[11,3,'R'],[14,2,'8']]},
+    mel:{inst:'violin',density:.55,oct:72,min:2,scale:'harmonic',legato:.92}},
+
+  { id:'arabesk', es:'Arabesk turco', ru:'Турецкий арабеск', tr:'Arabesk', icon:'🌙', bpm:84, mode:'minor', flavor:'triad', kit:'soft', sampleKit:'Kit3', drumVol:.75, trackVol:{comp:.9},
+    progs:[['i','iv','V','i'],['i','VII','VI','V'],['iv','V','i','i'],['i','bII','V','i'],['i','iv','VII','III']],
+    drums:{K:'x.......x.......',R:'..x...x.....x...',T:'..........x...x.'}, fill:false,
+    comp:{type:'block',inst:'strings',hits:[[0,2,1],[4,2,.8],[8,2,1],[12,2,.8]],legato:.6},
+    bass:{inst:'fretless',pat:[[0,4,'R'],[6,2,'5'],[8,4,'R'],[14,2,'5']]},
+    mel:{inst:'saz',density:.55,oct:69,min:1,scale:'hicaz',legato:.95}},
+
   { id:'rockfin', es:'Rock finlandés', ru:'Финский рок', icon:'🦢', bpm:168, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', melType:4, trackVol:{drums:.7},
     progs:[['i','VI','VII','i'],['i','iv','V','i'],['VI','VII','i','i'],['i','VII','VI','V'],['i','VI','III','VII']],
     drums:{K:'x.x.x.x.x.x.x.x.',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, fill:true, crash:true, adapt16:true, drumVol:1.1,

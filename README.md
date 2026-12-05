@@ -1,17 +1,17 @@
 # 🎼 Luis Fader Gran Compositor · Луис Фадер Великий Композитор
 
 **ES** — Generador de música en el navegador: **melodía, acompañamiento (acordes), bajo y batería**.
-39 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
+41 estilos, acordes combinables, ritmos que se adaptan al tempo, compás 4/4 (tonada y celta con ritmo ternario 12/8). Exporta en **MP3**, **MIDI** y **WAV**: se puede escuchar, descargar o enviar directo a otra app.
 Español y ruso.
 
 **RU** — Генератор музыки в браузере: **мелодия, аккомпанемент (аккорды), бас и ударные**.
-38 стилей, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
+41 стиль, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
 Испанский и русский языки.
 
 ## Estilos / Стили
 Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Etno-rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
-Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
+Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Pop turco · Arabesk turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
 ## Variantes de cada estilo
 Cada estilo tiene **al menos 4 variantes** (177 en total), cada una con el carácter de una corriente del estilo
@@ -25,9 +25,10 @@ y la Magia también elige variantes. Están en `variants.js`.
 ### Jams temáticos
 Además del Jam **Clásico** (todos los estilos) hay Jams que solo traen la música de un tema, cada uno en su propia página
 y con su propia sesión guardada: **Rock ruso misterioso** (`jam.html?tema=misterioso`), **Anatolia: rock, nu metal y rap turco**
-(`?tema=anatolia`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
+(`?tema=anatolia`), **Música turca: Anatolia, pop y arabesk** (`?tema=turca`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
 Los temas se definen en `jamthemes.js`.
 El Jam de Anatolia también está **en turco** (botón TR) con una guía rápida: `jam.html?tema=anatolia&dil=tr`.
+El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…), con el mismo dibujo de la chica con el bağlama, en español, ruso y turco: `jam.html?tema=turca&dil=tr`.
 
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,

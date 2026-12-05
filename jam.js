@@ -172,7 +172,7 @@ const JI18N={
     ],
     quickTitle:'Hızlı başlangıç',
     quick:[
-      'Yukarıdan bir <b>varyant</b> seç (örneğin <b>meNgo</b>, <b>Barış Mango</b> ya da <b>Cezalı</b>).',
+      'Yukarıdan bir <b>varyant</b> seç (örneğin {ej}).',
       'Alttaki <b>▶ Çal</b> düğmesine bas.',
       'Kanallardaki kutucuklara (<b>döngülere</b>) dokunarak sesleri aç ve kapat: davul, bas, akorlar, melodi…',
       'Hepsini birden denemek için <b>🪄 Tamamla</b> ya da <b>🎲 Sürpriz</b> düğmesine bas.',
@@ -227,7 +227,7 @@ const TRN={'Batería':'Davul','Percusión':'Perküsyon','Bajo':'Bas','Acordes':'
   'Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka','Vibráfono':'Vibrafon','Clarinete':'Klarnet','Obue':'Obua','Oboe':'Obua','Tuba':'Tuba','Bajo slap':'Slap bas','Bajo fretless':'Perdesiz bas',
   'Sintetizada':'Sentezlenmiş','Acústica':'Akustik','Acústica suave':'Yumuşak akustik','LinnDrum (años 80)':'LinnDrum (80’ler)','Electrónica':'Elektronik',
   'Electrónica dura':'Sert elektronik','KPR-77 (analógica)':'KPR-77 (analog)','FM (sintética)':'FM (sentetik)','Estilo XG estándar':'XG standart','Estilo XG sala':'XG oda',
-  'Nu misterio turco':'Türk nu gizemi'};
+  'Nu misterio turco':'Türk nu gizemi','Pop turco':'Türk popu','Arabesk turco':'Arabesk'};
 const L2=a=>J.lang==='tr'?(TRN[a[0]]||a[0]):a[J.lang==='ru'?1:0];
 const nm=o=>J.lang==='tr'?(o.tr||TRN[o.es]||o.es):J.lang==='ru'?o.ru:o.es;
 /* lista de estilos con sus variantes (inspiradas en artistas y canciones) */
@@ -454,7 +454,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   const q=J.lang==='tr'&&JI18N.tr.quick;$('quick').hidden=!q;
-  if(q){$('quickTitle').textContent='👋 '+JI18N.tr.quickTitle;$('quickSteps').innerHTML=q.map(h=>`<li>${h}</li>`).join('');}
+  if(q){$('quickTitle').textContent='👋 '+JI18N.tr.quickTitle;const ej=THEME_ID==='turca'?'<b>Tarkın</b>, <b>Bengi</b>, <b>meNgo</b> ya da <b>Orhan Gencebey</b>':'<b>meNgo</b>, <b>Barış Mango</b> ya da <b>Cezalı</b>';$('quickSteps').innerHTML=q.map(h=>`<li>${h.replace('{ej}',ej)}</li>`).join('');}
   const langs=THEME.langs||['es','ru'];
   document.querySelectorAll('.lang button').forEach(b=>{b.hidden=!langs.includes(b.dataset.lang);b.classList.toggle('on',b.dataset.lang===J.lang);});
   if($('soundStatus').dataset.k)setStatus($('soundStatus').dataset.k,$('soundStatus').className.replace('soundStatus','').trim());
@@ -775,9 +775,9 @@ $('resShare').addEventListener('click',async()=>{
 });
 
 /* ------------------------- inicio ------------------------- */
-if(THEME_ID==='anatolia'){
+if(THEME.art){
   const art=$('jamArt');
-  art.src='assets/rosa-baglama.webp';
+  art.src=THEME.art;
   art.hidden=false;
   $('jamIntro').classList.add('withArt');
 }
