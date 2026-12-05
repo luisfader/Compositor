@@ -275,6 +275,11 @@ const VARIANTS={
     {n:'Alizia',ref:'pop francés juguetón de los 2000',o:{bpm:120,melType:5,mel:{inst:'synthLead',density:.55},comp:{type:'block',inst:'pluck',hits:VHT.off,legato:.6}}},
     {n:'Indocéane',ref:'new wave francesa con guitarras',o:{bpm:112,comp:{type:'strum',inst:'cleanGuitar',hits:VHT.eighth},mel:{inst:'synthLead'},bass:{inst:'pickBass'}}},
     {n:'Indira',ref:'pop francés de cuerdas y voz intensa',o:{bpm:118,comp:{type:'block',inst:'strings',hits:VHT.eighth,legato:.5},mel:{inst:'piano',scale:'harmonic'},melType:7}},
+    {n:'Myriam Fermier · balada',ref:'balada oscura y teatral: piano, cuerdas y coro',o:{bpm:84,drums:VDR.half,comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},mel:{inst:'choir',density:.35},bass:{inst:'cello',pat:VBS.long},melType:8,progs:[['i','VI','III','VII'],['i','iv','i','V'],['VI','VII','i','i']]}},
+    {n:'Alizia · electro',ref:'pop electrónico juguetón y bailable',o:{bpm:124,drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',H:'x.x.x.x.x.x.x.x.'},sampleKit:'Techno',comp:{type:'arp',inst:'pluck',grid:1,seq:[0,2,1,3,2,1,3,2]},mel:{inst:'squareLead',density:.6},melType:5}},
+    {n:'Indira · oriental',ref:'pop francés con aire oriental y cuerdas',o:{bpm:96,comp:{type:'block',inst:'strings',hits:[[0,1,1],[3,1,.8],[6,1,.9],[8,1,1],[11,1,.8],[14,1,.9]],legato:.5},mel:{inst:'violin',scale:'hicaz',density:.5},drums:{K:'x......x..x.....',S:'....X.......X...',R:'..x...x.....x.x.',H:'x.x.x.x.x.x.x.x.'},melType:7}},
+    {n:'Désirable',ref:'synth-pop francés de los 80, viaje nocturno',o:{bpm:128,sampleKit:'LINN',comp:{type:'block',inst:'synthLead',hits:VHT.pad2,legato:1},bass:{pat:VBS.oct8},mel:{inst:'squareLead',density:.5},progs:[['i','VII','VI','VII'],['i','III','VII','VI'],['i','VI','VII','i']]}},
+    {n:'Stromo',ref:'electro oscuro en francés, beat seco y piano',o:{bpm:120,kit:'e808',sampleKit:'Stark',drums:{K:'x...x...x...x...',C:'....x.......x...',H:'..x...x...x...x.'},comp:{type:'block',inst:'piano',hits:[[0,2,1],[3,1,.7],[6,2,.85],[10,2,.8],[14,2,.7]],legato:.6},bass:{inst:'synthBass',pat:VBS.root8},mel:{inst:'synthLead',density:.45},melType:5}},
   ],
   popsa:[
     {n:'Ноги Вверх!',ref:'popsa bailable de los 90'},

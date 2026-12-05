@@ -14,7 +14,7 @@ Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Ro
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
 ## Variantes de cada estilo
-Cada estilo tiene **al menos 4 variantes** (172 en total), cada una con el carácter de una corriente del estilo
+Cada estilo tiene **al menos 4 variantes** (177 en total), cada una con el carácter de una corriente del estilo
 (clima, tempo, instrumentos y tipo de ritmo). Los nombres de las variantes son **artistas inventados** (por ejemplo,
 en Rock nacional argentino: Sodá Mono, Asalto 78, Los Cuadrados, Multiplicados y Charlie Garcés), y **la música siempre
 se genera de cero; no se copia ninguna canción**. Los estilos de Luis Fader usan como variantes sus propias canciones.
@@ -25,7 +25,7 @@ y la Magia también elige variantes. Están en `variants.js`.
 ### Jams temáticos
 Además del Jam **Clásico** (todos los estilos) hay Jams que solo traen la música de un tema, cada uno en su propia página
 y con su propia sesión guardada: **Rock ruso misterioso** (`jam.html?tema=misterioso`), **Anatolia: rock, nu metal y rap turco**
-(`?tema=anatolia`), **Popsa** (`?tema=popsa`) y **Rock argentino** (`?tema=rockarg`). Se abren desde el menú 🎛 Jam.
+(`?tema=anatolia`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
 Los temas se definen en `jamthemes.js`.
 
 ## Melodías

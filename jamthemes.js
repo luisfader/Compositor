@@ -10,6 +10,7 @@ const JAM_THEMES={
   anatolia:  {icon:'🧿',es:'Anatolia: rock, nu metal y rap turco',ru:'Анатолия: турецкий рок, ню-метал и рэп',styles:['numisterio']},
   popsa:     {icon:'💃',es:'Popsa (pop ruso)',ru:'Попса',styles:['popsa']},
   rockarg:   {icon:'🧉',es:'Rock argentino',ru:'Аргентинский рок',styles:['rocknacional']},
+  francesa:  {icon:'🥀',es:'Pop oscuro francés',ru:'Французский мрачный поп',styles:['popfr']},
 };
 /* todas las variantes de los estilos del tema ('estilo' o 'estilo~n') */
 function themeStyleIds(theme){
