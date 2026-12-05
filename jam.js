@@ -109,7 +109,7 @@ const JI18N={
   es:{
     subtitle:'Prendé, completá y combiná loops en vivo',back:'← Compositor',helpTitle:'Cómo se usa',
     help:[
-      'Elegí un <b>estilo</b>: cada pista trae varios <b>loops</b> hechos con ese estilo.',
+      'Elegí un <b>estilo</b> y su <b>variante</b> (inspirada en un artista o canción): cada pista trae varios <b>loops</b> hechos con ese estilo.',
       'Tocá un loop para prenderlo y otra vez para apagarlo. Entra al empezar el <b>compás siguiente</b>, sin cortar la música.',
       'Las <b>partes</b> (A, B, C…) guardan qué loops suenan y sus <b>acordes</b>. Tocá una parte para pasar a ella mientras suena.',
       '🪄 <b>Completar</b> llena las pistas vacías de la parte; 🎲 <b>Sorpresa</b> la arma al azar; 🎲 en una pista crea versiones nuevas de sus loops.',
@@ -136,7 +136,7 @@ const JI18N={
   ru:{
     subtitle:'Включай, дополняй и сочетай лупы вживую',back:'← Композитор',helpTitle:'Как пользоваться',
     help:[
-      'Выбери <b>стиль</b>: у каждой дорожки есть несколько <b>лупов</b> в этом стиле.',
+      'Выбери <b>стиль</b> и его <b>вариант</b> (по мотивам артиста или песни): у каждой дорожки есть несколько <b>лупов</b> в этом стиле.',
       'Нажми на луп, чтобы включить его, и ещё раз — чтобы выключить. Он вступает со <b>следующего такта</b>, музыка не прерывается.',
       '<b>Части</b> (A, B, C…) запоминают, какие лупы звучат и какие <b>аккорды</b>. Нажми на часть, чтобы перейти к ней во время игры.',
       '🪄 <b>Дополнить</b> заполняет пустые дорожки части; 🎲 <b>Сюрприз</b> собирает её случайно; 🎲 на дорожке создаёт новые версии её лупов.',
@@ -168,6 +168,16 @@ let J=loadJam()||newJam('ondedamore');
 const T=k=>(JI18N[J.lang]||JI18N.es)[k]??k;
 const L2=a=>a[J.lang==='ru'?1:0];
 const nm=o=>J.lang==='ru'?o.ru:o.es;
+/* lista de estilos con sus variantes (inspiradas en artistas y canciones) */
+function styleOptions(cur,skip){
+  return STYLES.map(s=>{
+    const vs=variantsOf(s.id);
+    if(!vs.length)return s.id===skip?'':`<option value="${s.id}"${s.id===cur?' selected':''}>${s.icon} ${nm(s)}</option>`;
+    return`<optgroup label="${s.icon} ${nm(s)}">${vs.map((v,k)=>{const id=k?s.id+'~'+k:s.id;
+      return id===skip?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${v.n}</option>`;}).join('')}</optgroup>`;
+  }).join('');
+}
+function variantLabel(id){const v=variantsOf(id)[varIdx(id)];return v?v.n:'';}
 const instName=k=>L2(INST_NAMES[k]||[k,k]);
 
 function styleDefaults(st){
@@ -386,8 +396,9 @@ function applyLang(){
 function renderAll(){renderParts();renderPartEdit();renderBeats();renderRows();renderSong();renderRec();renderTransport();}
 
 function renderSetup(){
-  $('style').innerHTML=STYLES.map(s=>`<option value="${s.id}">${s.icon} ${nm(s)}</option>`).join('');
+  $('style').innerHTML=styleOptions(J.style,null);
   $('style').value=J.style;
+  $('varRef').textContent=(()=>{const v=variantsOf(J.style)[varIdx(J.style)];return v?'✨ '+v.n+' — '+v.ref:'';})();
   $('key').innerHTML=KEY_NAMES[J.lang].map((n,i)=>`<option value="${i}">${n} (${NOTE_NAMES[i]})</option>`).join('');
   $('key').value=J.key;$('mode').value=J.mode;$('bpm').value=J.bpm;$('bpmVal').textContent=J.bpm;$('bank').value=J.bank;$('ending').checked=J.ending;
 }
@@ -434,11 +445,11 @@ function renderRows(){
         ?(c.id==='drums'?`<label>${T('kit')}<select data-set="kit">${Object.keys(DRUM_KITS).map(k=>`<option value="${k}"${k===J.kit?' selected':''}>${L2(DRUM_KITS[k])}</option>`).join('')}</select></label>`:'')
         :`<label>${T('instrument')}<select data-set="inst">${(c.id==='bass'?BASSES:MELODIC).map(k=>`<option value="${k}"${k===J.inst[c.id]?' selected':''}>${instName(k)}</option>`).join('')}</select></label>`;
       set=`<div class="rset">${sel}
-        <label>${T('combine')}<select data-set="style"><option value="">${T('sameStyle')}</option>${STYLES.filter(s=>s.id!==J.style).map(s=>`<option value="${s.id}"${s.id===J.chStyle[c.id]?' selected':''}>${s.icon} ${nm(s)}</option>`).join('')}</select></label>
+        <label>${T('combine')}<select data-set="style"><option value="">${T('sameStyle')}</option>${styleOptions(J.chStyle[c.id],J.style)}</select></label>
         <label>${T('volume')}<input type="range" min="0" max="1.2" step="0.01" value="${J.vol[c.id]}" data-set="vol"></label></div>`;
     }
     return `<div class="row${open?' open':''}" style="--c:${c.c}" data-ch="${c.id}">
-      <div class="rh"><span class="ico">${c.icon}</span><b>${L2(CH_NAMES[c.id])}${J.chStyle[c.id]?` <small>· ${styleById(J.chStyle[c.id]).icon}</small>`:''}</b>
+      <div class="rh"><span class="ico">${c.icon}</span><b>${L2(CH_NAMES[c.id])}${J.chStyle[c.id]?` <small>· ${styleById(J.chStyle[c.id]).icon} ${variantLabel(J.chStyle[c.id])}</small>`:''}</b>
         <button type="button" class="m${J.mute[c.id]?' on':''}" data-act="mute" title="${T('mute')}">M</button>
         <button type="button" class="s${J.solo[c.id]?' on':''}" data-act="solo" title="${T('solo')}">S</button>
         <button type="button" data-act="dice" title="${T('newVer')}">🎲</button>
@@ -600,7 +611,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 
 /* ------------------------- exportación ------------------------- */
 function progress(show,frac,text){$('progress').hidden=!show;if(!show)return;$('progBar').style.width=Math.round(frac*100)+'%';$('progText').textContent=text||'';}
-function fileBase(){const st=styleById(J.style);return('LuisFader-Jam-'+st.es).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/-+$/,'');}
+function fileBase(){const st=styleById(J.style);return('LuisFader-Jam-'+st.es+'-'+variantLabel(J.style)).replace(/[^\p{L}\p{N}]+/gu,'-').replace(/-+$/,'');}
 function listEvents(list){
   const out=[];
   list.forEach((it,i)=>{

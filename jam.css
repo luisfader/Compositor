@@ -75,3 +75,5 @@ label.inline select{width:auto;padding:6px 8px}
 @media(max-width:520px){.transport{gap:5px;padding-left:6px;padding-right:6px}
   .transport button{flex:1 1 0;min-width:0;padding:9px 3px;font-size:12.5px;line-height:1.15;white-space:normal}
   .transport .play{min-width:0;flex:1.2 1 0;font-size:14px}}
+
+.varRef{grid-column:1/-1;margin:-4px 0 0;font-size:13px}
