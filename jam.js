@@ -772,6 +772,12 @@ $('resShare').addEventListener('click',async()=>{
 });
 
 /* ------------------------- inicio ------------------------- */
+if(THEME_ID==='anatolia'){
+  const art=$('jamArt');
+  art.src='assets/rosa-baglama.webp';
+  art.hidden=false;
+  $('jamIntro').classList.add('withArt');
+}
 J.recording=false;
 applyLang();
 if(!localStorage.getItem('lfgc_jam_seen')){$('help').open=true;try{localStorage.setItem('lfgc_jam_seen','1');}catch(e){}}

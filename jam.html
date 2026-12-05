@@ -7,7 +7,7 @@
 <meta name="description" content="Luis Fader Gran Compositor · Modo Jam: prendé y combiná loops en vivo, armá partes y exportá en MP3, WAV y MIDI.">
 <link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="jam.css">
+<link rel="stylesheet" href="jam.css?v=rosa">
 <script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
 <body class="jam">
@@ -40,30 +40,33 @@
     <ol id="helpSteps"></ol>
   </details>
 
-  <section class="card">
-    <h2><b>1</b><span data-i="sSetup"></span></h2>
-    <div class="grid4">
-      <label class="wide"><span data-i="style"></span><select id="style"></select></label>
-      <p class="hint varRef" id="varRef"></p>
-      <label><span data-i="key"></span><select id="key"></select></label>
-      <label><span data-i="mode"></span><select id="mode"><option value="major" data-i="major"></option><option value="minor" data-i="minor"></option></select></label>
-    </div>
-    <div class="tempo">
-      <label for="bpm"><span data-i="tempo"></span>: <strong id="bpmVal">110</strong> BPM</label>
-      <div class="tempoRow">
-        <button type="button" class="mini" id="bpmDown" aria-label="-">−</button>
-        <input type="range" id="bpm" min="50" max="200" value="110">
-        <button type="button" class="mini" id="bpmUp" aria-label="+">+</button>
-        <button type="button" class="ghost" id="bpmReset" data-i="styleTempo"></button>
+  <div class="jamIntro" id="jamIntro">
+    <img class="jamArt" id="jamArt" alt="" width="1050" height="700" hidden>
+    <section class="card">
+      <h2><b>1</b><span data-i="sSetup"></span></h2>
+      <div class="grid4">
+        <label class="wide"><span data-i="style"></span><select id="style"></select></label>
+        <p class="hint varRef" id="varRef"></p>
+        <label><span data-i="key"></span><select id="key"></select></label>
+        <label><span data-i="mode"></span><select id="mode"><option value="major" data-i="major"></option><option value="minor" data-i="minor"></option></select></label>
       </div>
-    </div>
-    <div class="bankRow">
-      <label><span data-i="bank"></span>
-        <select id="bank"><option value="real" data-i="bankReal"></option><option value="xg" data-i="bankXG"></option><option value="synth" data-i="bankSynth"></option></select>
-      </label>
-      <span class="soundStatus" id="soundStatus"></span>
-    </div>
-  </section>
+      <div class="tempo">
+        <label for="bpm"><span data-i="tempo"></span>: <strong id="bpmVal">110</strong> BPM</label>
+        <div class="tempoRow">
+          <button type="button" class="mini" id="bpmDown" aria-label="-">−</button>
+          <input type="range" id="bpm" min="50" max="200" value="110">
+          <button type="button" class="mini" id="bpmUp" aria-label="+">+</button>
+          <button type="button" class="ghost" id="bpmReset" data-i="styleTempo"></button>
+        </div>
+      </div>
+      <div class="bankRow">
+        <label><span data-i="bank"></span>
+          <select id="bank"><option value="real" data-i="bankReal"></option><option value="xg" data-i="bankXG"></option><option value="synth" data-i="bankSynth"></option></select>
+        </label>
+        <span class="soundStatus" id="soundStatus"></span>
+      </div>
+    </section>
+  </div>
 
   <section class="card">
     <h2><b>2</b><span data-i="sJam"></span></h2>
@@ -127,6 +130,6 @@
 <script src="samples/bank.js"></script>
 <script src="samples/xg/bank.js"></script>
 <script src="engine.js"></script>
-<script src="jam.js"></script>
+<script src="jam.js?v=rosa"></script>
 </body>
 </html>
