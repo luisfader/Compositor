@@ -28,7 +28,7 @@ y con su propia sesión guardada: **Rock ruso misterioso** (`jam.html?tema=miste
 (`?tema=anatolia`), **Música turca: Anatolia, pop y arabesk** (`?tema=turca`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
 Los temas se definen en `jamthemes.js`.
 El Jam de Anatolia también está **en turco** (botón TR) con una guía rápida: `jam.html?tema=anatolia&dil=tr`.
-El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…), con el mismo dibujo de la chica con el bağlama, en español, ruso y turco: `jam.html?tema=turca&dil=tr`.
+El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…), con el mismo dibujo de la chica con el bağlama, en **español, inglés**, ruso y turco: `jam.html?tema=turca` (español), `jam.html?tema=turca&dil=en` (inglés).
 
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,

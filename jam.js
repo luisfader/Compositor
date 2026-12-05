@@ -160,6 +160,41 @@ const JI18N={
     nothing:'Нечего экспортировать: включи несколько лупов.',toMelodico:'Закончить в «Мелодике» (добавить мелодию)',toVoz:'Записать голос (микрофон)',vozLink:'Голос',confirmStyle:'Смена стиля удалит живую запись. Продолжить?',
     footer:'Luis Fader Gran Compositor · Режим джема'
   },
+  en:{
+    subtitle:'Switch on, complete and combine loops live',back:'← Composer',helpTitle:'How to use it',
+    help:[
+      'Choose a <b>style</b> and its <b>variant</b>: each track brings several <b>loops</b> made in that style.',
+      'Tap a loop to switch it on and tap again to switch it off. It comes in at the start of the <b>next bar</b>, without stopping the music.',
+      '<b>Parts</b> (A, B, C…) remember which loops are playing and their <b>chords</b>. Tap a part to jump to it while the music plays.',
+      '🪄 <b>Complete</b> fills the empty tracks of the part; 🎲 <b>Surprise</b> builds it at random; 🎲 on a track creates new versions of its loops.',
+      'With ⚙ you change the instrument or borrow the rhythm of <b>another style</b> to combine them.',
+      'Put the parts in order in the <b>song</b> or 🔴 <b>record</b> what you play live, and download it as MP3, WAV or MIDI.'
+    ],
+    quickTitle:'Quick start',
+    quick:[
+      'Pick a <b>variant</b> at the top (for example {ej}).',
+      'Press the <b>▶ Play</b> button at the bottom.',
+      'Tap the boxes on the tracks (the <b>loops</b>) to switch sounds on and off: drums, bass, chords, melody…',
+      'To try everything at once, press <b>🪄 Complete</b> or <b>🎲 Surprise</b>.',
+      'When you like it, press <b>Create MP3</b> at the bottom to download your song. That’s all — have fun! 🎶'
+    ],
+    sSetup:'Style, key and tempo',style:'Style',key:'Key',mode:'Mode',major:'Major',minor:'Minor',tempo:'Tempo',styleTempo:'Style tempo',
+    bank:'Sounds',bankReal:'Recorded (realistic)',bankXG:'XG style (90s)',bankSynth:'Synthesized',
+    loading:'Loading sounds…',ready:'Recorded sounds ready ✓',synthMode:'Synthesized sound',failed:'Some sounds did not load: the synthesizer is playing.',
+    sJam:'Live loops',part:'Part',bars:'Bars',harmony:'Chords of the part',otherHarm:'Others',dup:'Duplicate',del:'Delete',clear:'Clear',addPart:'New',
+    instrument:'Instrument',kit:'Drums',combine:'Rhythm of another style (combine)',sameStyle:'— same style —',volume:'Volume',newVer:'New versions',
+    mute:'Mute',solo:'Solo',settings:'Settings',
+    play:'Play',stop:'Stop',complete:'Complete',surprise:'Surprise',rec:'Record',recOn:'Recording',
+    sSong:'Song',songHint:'Tap «+ A», «+ B»… to put the parts in order; tap one in the list to remove it. If the list is empty, all parts play in order.',
+    allParts:'(empty: all parts in order)',playSong:'Play song',clearSong:'Clear list',
+    recTake:'Live recording',nBars:'bars',playRec:'Play',delRec:'Delete',
+    expFrom:'What to export',fromSong:'The song (list of parts)',fromRec:'The live recording',ending:'End with a final chord',
+    mp3:'Create MP3',wav:'Create WAV',midi:'Create MIDI',download:'Download',share:'Send to another app',
+    shareNo:'This browser cannot send files: it was downloaded so you can attach it by hand.',
+    rendering:'Creating the audio…',encoding:'Encoding MP3…',mp3Fail:'The MP3 encoder could not load: a WAV was created.',
+    nothing:'Nothing to export: switch on some loops.',toMelodico:'Finish in Melódico (add the melody)',toVoz:'Record your voice (microphone)',vozLink:'Voice',confirmStyle:'Changing the style deletes the live recording. Continue?',
+    footer:'Luis Fader Gran Compositor · Jam mode'
+  },
   tr:{
     subtitle:'Döngüleri canlı aç, tamamla ve birleştir',back:'← Besteci',helpTitle:'Nasıl kullanılır',
     help:[
@@ -206,7 +241,7 @@ const THEME_IDS=themeStyleIds(THEME);
 const inTheme=id=>!THEME_IDS||THEME_IDS.includes(id);
 const JAM_KEY='lfgc_jam'+(THEME_ID==='classic'?'':'_'+THEME_ID);
 let J=loadJam()||newJam(THEME_IDS?THEME_IDS[0]:'ondedamore');
-try{const dil=new URLSearchParams(location.search).get('dil');if(dil&&['es','ru','tr'].includes(dil))J.lang=dil;}catch(e){}
+try{const dil=new URLSearchParams(location.search).get('dil');if(dil&&['es','ru','tr','en'].includes(dil))J.lang=dil;}catch(e){}
 const T=k=>(JI18N[J.lang]||JI18N.es)[k]??(JI18N.es[k]??k);
 /* turco: nombres de pistas, loops, instrumentos y baterías (se buscan por el nombre en español) */
 const TRN={'Batería':'Davul','Percusión':'Perküsyon','Bajo':'Bas','Acordes':'Akorlar','Colchón':'Pad','Melodía':'Melodi','Arpegios':'Arpejler',
@@ -228,8 +263,28 @@ const TRN={'Batería':'Davul','Percusión':'Perküsyon','Bajo':'Bas','Acordes':'
   'Sintetizada':'Sentezlenmiş','Acústica':'Akustik','Acústica suave':'Yumuşak akustik','LinnDrum (años 80)':'LinnDrum (80’ler)','Electrónica':'Elektronik',
   'Electrónica dura':'Sert elektronik','KPR-77 (analógica)':'KPR-77 (analog)','FM (sintética)':'FM (sentetik)','Estilo XG estándar':'XG standart','Estilo XG sala':'XG oda',
   'Nu misterio turco':'Türk nu gizemi','Pop turco':'Türk popu','Arabesk turco':'Arabesk'};
-const L2=a=>J.lang==='tr'?(TRN[a[0]]||a[0]):a[J.lang==='ru'?1:0];
-const nm=o=>J.lang==='tr'?(o.tr||TRN[o.es]||o.es):J.lang==='ru'?o.ru:o.es;
+/* inglés: igual que TRN (se busca por el nombre en español) */
+const ENN={'Batería':'Drums','Percusión':'Percussion','Bajo':'Bass','Acordes':'Chords','Colchón':'Pad','Melodía':'Melody','Arpegios':'Arpeggios',
+  'Ritmo del estilo':'Style rhythm','Básico':'Basic','Suave':'Soft','Medio tiempo':'Half time','Intenso':'Intense','Con redobles':'With fills','Sólo bombo':'Kick only',
+  'Del estilo':'From the style','Shaker':'Shaker','Palmas':'Claps','Güiro':'Güiro','Clave (aro)':'Clave (rim)','Toms':'Toms','Platillo ride':'Ride cymbal',
+  'Notas largas':'Long notes','Raíz y quinta':'Root and fifth','Corcheas':'Eighths','Octavas':'Octaves','Sincopado':'Syncopated','Caminando':'Walking',
+  'Acordes largos':'Long chords','Negras':'Quarters','Contratiempo':'Offbeat','Rasgueo':'Strumming','Síncopa':'Syncopation','Arpegio':'Arpeggio',
+  'Dos por compás':'Two per bar','Agudo':'High','Grave':'Low','Arpegio lento':'Slow arpeggio',
+  'Cantable':'Singable','Gancho pegadizo':'Catchy hook','En olas':'In waves','Pregunta y respuesta':'Call and response','Sincopada':'Syncopated',
+  'Lírica (notas largas)':'Lyrical (long notes)','Rápida (corridas)':'Fast (runs)','Aguda y brillante':'High and bright','Grave y oscura':'Low and dark',
+  'Sube':'Rising','Baja':'Falling','Rápido':'Fast','Saltos':'Leaps','Campanitas':'Little bells','Contramelodía':'Countermelody',
+  'Piano':'Piano','Piano eléctrico':'Electric piano','Órgano':'Organ','Cuerdas':'Strings','Colchón (pad)':'Pad','Pad oscuro':'Dark pad','Sinte lead':'Synth lead',
+  'Lead cuadrado':'Square lead','Guitarra criolla':'Nylon guitar','Guitarra acústica':'Acoustic guitar','Guitarra limpia':'Clean electric guitar',
+  'Guitarra distorsionada':'Distorted guitar','Metales':'Brass','Bandoneón':'Bandoneon','Flauta':'Flute','Saxo':'Sax','Violín':'Violin',
+  'Flauta dulce':'Recorder','Salterio':'Dulcimer','Clavecín':'Harpsichord','Guitarra portuguesa':'Portuguese guitar','Campanas':'Bells','Caja de música':'Music box',
+  'Bajo eléctrico':'Electric bass','Bajo con púa':'Picked bass','Bajo sintetizado':'Synth bass','Bajo 808':'808 bass','Contrabajo':'Double bass','Trompeta':'Trumpet',
+  'Trombón':'Trombone','Acordeón / bayán':'Accordion','Violonchelo':'Cello','Arpa':'Harp','Arpa celta':'Celtic harp','Gusli':'Gusli','Coro':'Choir','Flauta de pan / zampoña':'Pan flute','Silbato irlandés':'Tin whistle',
+  'Gaita':'Bagpipe','Violín folk':'Fiddle','Armónica':'Harmonica','Vibráfono':'Vibraphone','Clarinete':'Clarinet','Oboe':'Oboe','Tuba':'Tuba','Bajo slap':'Slap bass','Bajo fretless':'Fretless bass',
+  'Sintetizada':'Synthesized','Acústica':'Acoustic','Acústica suave':'Soft acoustic','LinnDrum (años 80)':'LinnDrum (80s)','Electrónica':'Electronic',
+  'Electrónica dura':'Hard electronic','KPR-77 (analógica)':'KPR-77 (analog)','FM (sintética)':'FM (synthetic)','Estilo XG estándar':'XG standard','Estilo XG sala':'XG room','CR-78 (vintage)':'CR-78 (vintage)',
+  'Nu misterio turco':'Turkish nu mystery','Pop turco':'Turkish pop','Arabesk turco':'Turkish arabesk'};
+const L2=a=>J.lang==='tr'?(TRN[a[0]]||a[0]):J.lang==='en'?(ENN[a[0]]||a[0]):a[J.lang==='ru'?1:0];
+const nm=o=>J.lang==='tr'?(o.tr||TRN[o.es]||o.es):J.lang==='en'?(o.en||ENN[o.es]||o.es):J.lang==='ru'?o.ru:o.es;
 /* lista de estilos con sus variantes (inspiradas en artistas y canciones) */
 function styleOptions(cur,skip){
   return STYLES.filter(s=>!THEME_IDS||THEME_IDS.some(id=>baseId(id)===s.id)).map(s=>{
@@ -239,7 +294,7 @@ function styleOptions(cur,skip){
       return id===skip||!inTheme(id)?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${vName(v)}</option>`;}).join('')}</optgroup>`;
   }).join('');
 }
-const vName=v=>J.lang==='tr'&&v.nt?v.nt:v.n;
+const vName=v=>J.lang==='tr'&&v.nt?v.nt:J.lang==='en'&&v.ne?v.ne:v.n;
 function variantLabel(id){const v=variantsOf(id)[varIdx(id)];return v?vName(v):'';}
 const instName=k=>L2(INST_NAMES[k]||[k,k]);
 
@@ -453,8 +508,8 @@ function applyLang(){
   $('jamThemes').innerHTML=Object.keys(JAM_THEMES).map(k=>`<option value="${k}"${k===THEME_ID?' selected':''}>${JAM_THEMES[k].icon} ${nm(JAM_THEMES[k])}</option>`).join('');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
-  const q=J.lang==='tr'&&JI18N.tr.quick;$('quick').hidden=!q;
-  if(q){$('quickTitle').textContent='👋 '+JI18N.tr.quickTitle;const ej=THEME_ID==='turca'?'<b>Tarkın</b>, <b>Bengi</b>, <b>meNgo</b> ya da <b>Orhan Gencebey</b>':'<b>meNgo</b>, <b>Barış Mango</b> ya da <b>Cezalı</b>';$('quickSteps').innerHTML=q.map(h=>`<li>${h.replace('{ej}',ej)}</li>`).join('');}
+  const q=(J.lang==='tr'||J.lang==='en')&&JI18N[J.lang].quick;$('quick').hidden=!q;
+  if(q){$('quickTitle').textContent='👋 '+JI18N[J.lang].quickTitle;const or=J.lang==='en'?'or':'ya da';const ej=THEME_ID==='turca'?`<b>Tarkın</b>, <b>Bengi</b>, <b>meNgo</b> ${or} <b>Orhan Gencebey</b>`:`<b>meNgo</b>, <b>Barış Mango</b> ${or} <b>Cezalı</b>`;$('quickSteps').innerHTML=q.map(h=>`<li>${h.replace('{ej}',ej)}</li>`).join('');}
   const langs=THEME.langs||['es','ru'];
   document.querySelectorAll('.lang button').forEach(b=>{b.hidden=!langs.includes(b.dataset.lang);b.classList.toggle('on',b.dataset.lang===J.lang);});
   if($('soundStatus').dataset.k)setStatus($('soundStatus').dataset.k,$('soundStatus').className.replace('soundStatus','').trim());
@@ -465,8 +520,8 @@ function renderAll(){renderParts();renderPartEdit();renderBeats();renderRows();r
 function renderSetup(){
   $('style').innerHTML=styleOptions(J.style,null);
   $('style').value=J.style;
-  $('varRef').textContent=(()=>{const v=variantsOf(J.style)[varIdx(J.style)];return v?'✨ '+vName(v)+' — '+(J.lang==='tr'&&v.tr?v.tr:v.ref):'';})();
-  $('key').innerHTML=KEY_NAMES[J.lang].map((n,i)=>`<option value="${i}">${n} (${NOTE_NAMES[i]})</option>`).join('');
+  $('varRef').textContent=(()=>{const v=variantsOf(J.style)[varIdx(J.style)];return v?'✨ '+vName(v)+' — '+(J.lang==='tr'&&v.tr?v.tr:J.lang==='en'&&v.en?v.en:v.ref):'';})();
+  $('key').innerHTML=(KEY_NAMES[J.lang]||KEY_NAMES.es).map((n,i)=>`<option value="${i}">${J.lang==='en'?NOTE_NAMES[i]:n+' ('+NOTE_NAMES[i]+')'}</option>`).join('');
   $('key').value=J.key;$('mode').value=J.mode;$('bpm').value=J.bpm;$('bpmVal').textContent=J.bpm;$('bank').value=J.bank;$('ending').checked=J.ending;
 }
 
