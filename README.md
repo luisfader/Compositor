@@ -10,7 +10,7 @@ Español y ruso.
 
 ## Estilos / Стили
 Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
-Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Rock ruso misterioso · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
+Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
 ## Melodías

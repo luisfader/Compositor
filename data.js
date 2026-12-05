@@ -71,12 +71,12 @@ const STYLES = [
     bass:{inst:'pickBass',pat:[[0,2,'R'],[2,2,'R'],[4,2,'R'],[6,2,'5'],[8,2,'R'],[10,2,'R'],[12,2,'8'],[14,2,'5']]},
     mel:{inst:'distGuitar',density:.5,oct:69,min:2,scale:'diatonic',legato:.95}},
 
-  { id:'rockmist', es:'Rock ruso misterioso', ru:'Таинственный русский рок', icon:'🌑', bpm:92, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', melType:8, trackVol:{comp:.55,bass:.7},
-    progs:[['i','bII','i','i'],['i','VI','bII','i'],['i','iv','v','i'],['i','VII','VI','bII'],['i','i','VI','VII'],['iv','bII','i','i']],
-    drums:{K:'x......x..x.....',S:'....X.......X...',T:'..x...x...xx..x.',M:'..........x.....',P:'x.xxx.xxx.xxx.xx'}, fill:true, crash:true, drumVol:.9,
-    comp:{type:'power',inst:'distGuitar',hits:[[0,6,1],[6,2,.75],[8,6,.95],[14,2,.7]],legato:1},
+  { id:'rockmist', es:'Rock ruso misterioso (Северный ветер)', ru:'Таинственный русский рок (Северный ветер)', icon:'🌬️', bpm:88, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'Kit8', melType:8, trackVol:{comp:.75,bass:.7},
+    progs:[['i','VI','VII','i'],['i','iv','VI','V'],['i','VII','VI','VII'],['i','bII','i','i'],['VI','VII','i','i'],['i','iv','v','i']],
+    drums:{K:'x......x..x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',T:'..............xx',P:'..x...x...x...x.'}, swing:{a:.12,g:16}, fill:true, crash:true, drumVol:.9,
+    comp:{type:'arp',inst:'steel',grid:2,seq:[0,1,2,3,2,1,2,1]},
     bass:{inst:'synthBass',pat:[[0,6,'R'],[6,2,'R'],[8,6,'R'],[14,2,'5']]},
-    mel:{inst:'oboe',density:.45,oct:72,min:2,scale:'phrygian',legato:1}},
+    mel:{inst:'flute',density:.45,oct:72,min:2,scale:'harmonic',legato:1}},
 
   { id:'rockruso', es:'Rock ruso', ru:'Русский рок', icon:'⭐', bpm:136, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'LINN',
     progs:[['i','VI','III','VII'],['i','VII','VI','VII'],['i','iv','VII','III'],['i','III','VII','VI'],['i','i','VI','VII']],
