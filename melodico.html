@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luis Fader Melódico</title>
+<meta name="theme-color" content="#120e19">
+<link rel="icon" href="assets/logo-compositor.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="melodico.css">
+<script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="assets/logo-compositor.png" alt="" width="192" height="192">
+    <div>
+      <h1><span>Luis Fader</span> <em data-i="appName">Melódico</em></h1>
+      <p data-i="subtitle"></p>
+    </div>
+  </div>
+  <div class="topRight">
+    <a class="jamLink" href="index.html" data-i="back"></a>
+    <a class="jamLink" href="jam.html">🎛 Jam</a>
+    <div class="lang" role="group" aria-label="Idioma / Язык">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card" id="emptyCard" hidden>
+    <h2><b>🎤</b><span data-i="emptyTitle"></span></h2>
+    <p data-i="emptyText"></p>
+    <div class="btnRow">
+      <a class="primary linkBtn" href="index.html" data-i="goCompositor"></a>
+      <a class="ghost linkBtn" href="jam.html" data-i="goJam"></a>
+    </div>
+  </section>
+
+  <section class="card" id="songCard" hidden>
+    <h2><b>1</b><span data-i="songTitle"></span></h2>
+    <div class="mInfo" id="mInfo"></div>
+    <div class="mMix">
+      <label><span data-i="songVol"></span><input type="range" id="songVol" min="0" max="1.2" step="0.01"></label>
+      <label><span data-i="mineVol"></span><input type="range" id="mineVol" min="0" max="1.5" step="0.01"></label>
+      <label class="check"><input type="checkbox" id="muteOrig"> <span data-i="muteOrig"></span></label>
+    </div>
+    <div class="btnRow">
+      <button type="button" class="primary" id="mPlay"></button>
+      <button type="button" class="ghost" id="mPlayHere">⏵ <span data-i="playHere"></span></button>
+      <span class="soundStatus" id="mStatus"></span>
+    </div>
+  </section>
+
+  <section class="card drawCard" id="meloCard" hidden>
+    <h2><b>2</b><span data-i="meloTitle"></span></h2>
+    <p class="hint" data-i="meloHint"></p>
+    <div class="dControls">
+      <label><span data-i="dLen"></span><select id="mLen"></select></label>
+      <label><span data-i="instrument"></span><select id="mInst"></select></label>
+    </div>
+    <div class="btnRow dTools">
+      <button type="button" class="ghost dtool" data-tool="pen">✏️ <span data-i="pen"></span></button>
+      <button type="button" class="ghost dtool" data-tool="erase">🧽 <span data-i="erase"></span></button>
+      <button type="button" class="ghost dtool" data-tool="move">✋ <span data-i="move"></span></button>
+      <button type="button" class="ghost" id="mUndo">↩ <span data-i="undo"></span></button>
+      <button type="button" class="ghost" id="mClear">🗑 <span data-i="clear"></span></button>
+      <button type="button" class="ghost" id="mCopyOrig">📥 <span data-i="copyOrig"></span></button>
+    </div>
+    <div class="dWrap mWrap">
+      <canvas id="mKeys"></canvas>
+      <div class="dScroll" id="mScroll"><canvas id="mRuler"></canvas><canvas id="mGrid"></canvas></div>
+    </div>
+    <div class="dBar" id="mBar">
+      <button type="button" class="ghost" id="mLeft">◀</button>
+      <input type="range" id="mPos" min="0" max="1000" value="0" aria-label="posición">
+      <button type="button" class="ghost" id="mRight">▶</button>
+      <span class="dPosTxt" id="mPosTxt"></span>
+    </div>
+    <p class="hint mLegend"><span class="lg mine"></span><span data-i="lgMine"></span> <span class="lg orig"></span><span data-i="lgOrig"></span> <span class="lg acc"></span><span data-i="lgAcc"></span></p>
+  </section>
+
+  <section class="card" id="saveCard" hidden>
+    <h2><b>3</b><span data-i="saveTitle"></span></h2>
+    <div class="btnRow">
+      <button type="button" class="primary" id="mMp3">🎧 <span data-i="mp3"></span></button>
+      <button type="button" class="ghost" id="mWav">🎙 <span data-i="wav"></span></button>
+      <button type="button" class="ghost" id="mMidi">🎹 <span data-i="midi"></span></button>
+    </div>
+    <div class="progress" id="mProg" hidden><div class="pbar"><i id="mProgBar"></i></div><span id="mProgText"></span></div>
+    <div class="result" id="mResult" hidden>
+      <div class="resName">✅ <span id="mResName"></span></div>
+      <audio id="mResAudio" controls preload="auto"></audio>
+      <div class="btnRow"><button type="button" class="primary" id="mDownload">⬇ <span data-i="download"></span></button></div>
+    </div>
+  </section>
+
+  <footer data-i="footer"></footer>
+</main>
+
+<script src="data.js"></script>
+<script src="samples/bank.js"></script>
+<script src="samples/xg/bank.js"></script>
+<script src="engine.js"></script>
+<script src="melodico.js"></script>
+</body>
+</html>

@@ -57,6 +57,12 @@ Como Music Maker Jam, con los mismos estilos y sonidos. Botón **🎛 Jam** arri
 
 **RU** — как Music Maker Jam: 7 дорожек с лупами, части A–H со своими аккордами, «Дополнить», «Сюрприз», сочетание стилей, живая запись и экспорт в MP3/WAV/MIDI.
 
+## Melódico (terminar la canción)
+Cuando una canción está lista, el botón **«🎤 Terminar en Melódico»** (en el Compositor, en «Armar la canción» y en el Jam)
+la pasa entera a `melodico.html` como una sola pista de notas, liviana como un MIDI. Ahí se ven los acordes de cada compás
+y lo que toca la canción, se dibuja la melodía encima con el lápiz (se puede quitar o copiar la melodía que traía),
+se escucha todo junto y se guarda en **MP3**, WAV o MIDI.
+
 ## Editor MIDI
 El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)
 a [Luis Fader Música Compositor](https://luisfader.github.io/midi/) para cambiar notas, agregar pistas o verla en partitura.

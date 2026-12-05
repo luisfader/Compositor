@@ -1,0 +1,15 @@
+/* Melódico: agregarle la melodía a una canción terminada */
+.linkBtn{display:inline-flex;align-items:center;text-decoration:none;padding:11px 16px;border-radius:11px;font-weight:750}
+.mInfo{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.mInfo b{color:var(--txt)}
+.mMix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px;align-items:end}
+.mMix label.check{display:flex;flex-direction:row;align-items:center;gap:8px}
+.mWrap .dScroll{display:flex;flex-direction:column}
+#mRuler{display:block;border-bottom:1px solid var(--line)}
+#mGrid{display:block;cursor:crosshair}
+#mKeys{flex:0 0 46px;border-right:1px solid var(--line)}
+.mLegend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lg{display:inline-block;width:14px;height:9px;border-radius:3px;vertical-align:middle}
+.lg.mine{background:#f2c14e}
+.lg.orig{background:rgba(180,150,255,.55)}
+.lg.acc{background:rgba(124,198,254,.28)}

@@ -145,6 +145,18 @@ function songAnim(){
 
 /* ---------------- exportación de la canción ---------------- */
 function songBase(){return`${S.lang==='ru'?'LuisFader_VelikiyKompozitor':'LuisFader_GranCompositor'}_Cancion_${SONG.order.length}partes`;}
+/* la canción armada pasa entera a «Melódico» */
+function songToMelodico(){
+  if(!SONG.order.length)return;if(player.playing)player.stop();
+  const{ev,marks}=songEvents(SONG.order);const out=[];const chords=[];
+  for(const e of ev){const tr=e.song.tracks[e.tr];if(tr.mute)continue;
+    out.push(e.tr==='drums'?meloDrum(e.time,e.k,e.v,tr.vol,tr.kit,e.kit):meloNote(e.time,tr.inst,e.p,e.d,e.v,tr.vol,e.tr==='melody'));}
+  for(const m of marks){const p=partById(m.id);if(!p)continue;const sn=p.snap,st=styleById(sn.style),sp=60/sn.bpm/4;
+    sn.prog.slice(0,sn.bars).forEach((id,b)=>chords.push({t:_r4(m.from+b*16*sp),n:chordInfo(sn,id,st).name}));}
+  const first=partById(SONG.order[0]).snap;
+  const fs=styleById(first.style),fv=variantsOf(first.style)[varIdx(first.style)];
+  sendToMelodico({v:1,from:'cancion',title:styleName(fs)+(fv?' · '+fv.n:''),bpm:first.bpm,key:first.key,mode:first.mode,len:meloLen(out),chords,ev:out});
+}
 async function exportSong(kind){
   if(busy||!SONG.order.length)return;lockExport(true);hideResult();
   try{
@@ -267,6 +279,7 @@ function renderSong(){
     <div class="btnRow songBtns">
       <button type="button" class="primary" data-a="playSong" ${SONG.order.length?'':'disabled'}>▶ ${T('playSong')}</button>
       <button type="button" class="primary" data-a="mp3" ${SONG.order.length?'':'disabled'}>⬇ ${T('songMp3')}</button>
+      <button type="button" class="meloBtn sm" data-a="melo" ${SONG.order.length?'':'disabled'}>🎤 ${T('toMelodico')}</button>
       <button type="button" class="ghost" data-a="wav" ${SONG.order.length?'':'disabled'}>⬇ ${T('songWav')}</button>
       <button type="button" class="ghost" data-a="midi" ${SONG.order.length?'':'disabled'}>🎹 ${T('songMidi')}</button>
     </div>
@@ -300,6 +313,7 @@ $('songCard').addEventListener('click',e=>{
     case 'dup':SONG.order.splice(i+1,0,SONG.order[i]);saveSong();break;
     case 'rm':SONG.order.splice(i,1);saveSong();break;
     case 'playSong':if(player.playing&&player.songMode){player.stop();updatePlayBtn();}else playIds(SONG.order,false);return;
+    case 'melo':songToMelodico();return;
     case 'mp3':exportSong('mp3');return;
     case 'wav':exportSong('wav');return;
     case 'midi':if(!busy)showResult(buildSongMidi(),'mid',songBase());return;

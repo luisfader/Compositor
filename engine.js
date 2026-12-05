@@ -893,3 +893,22 @@ function buildMidi(song,gen,extra,names,title){
   const head=[0x4D,0x54,0x68,0x64,0,0,0,6,0,1,0,tracks.length,(TPQ>>8)&255,TPQ&255];
   return new Blob([new Uint8Array([...head,...tracks.flat()])],{type:'audio/midi'});
 }
+
+
+/* =========================================================
+   MELÓDICO: una canción terminada pasa a «melodico.html»
+   como una sola pista (lista de notas, liviana como un MIDI)
+   para agregarle la melodía encima.
+   Notas: {t,i,p,d,v,g,m}  · batería: {t,k,v,g,kit,sk}
+   (t y d en segundos, g = volumen de la pista, m = melodía original)
+   ========================================================= */
+const MELO_IN='lfgc_melodico_in';
+const _r4=x=>Math.round(x*1e4)/1e4,_r3=x=>Math.round(x*1e3)/1e3;
+function meloNote(t,inst,p,d,v,g,mel){return{t:_r4(t),i:inst,p,d:_r4(d),v:_r3(v),g:_r3(g),m:mel?1:0};}
+function meloDrum(t,k,v,g,kit,sk){return{t:_r4(t),k,v:_r3(v),g:_r3(g),kit,sk};}
+function meloLen(ev){let m=0;for(const e of ev)m=Math.max(m,e.t+(e.d||.5));return _r4(m);}
+function sendToMelodico(pkg){
+  try{localStorage.setItem(MELO_IN,JSON.stringify(pkg));}
+  catch(e){alert('No hay espacio para pasar la canción / Недостаточно места');return;}
+  location.href='melodico.html';
+}

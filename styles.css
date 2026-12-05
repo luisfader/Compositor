@@ -267,3 +267,6 @@ html[data-theme="tchaikovsky"] .top{border-bottom:3px double #c9a75f}
 .jamList{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;min-width:260px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .jamList a{padding:10px 12px;border-radius:10px;color:var(--txt);text-decoration:none;font-weight:600}
 .jamList a:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+
+.meloBtn{border:0;padding:12px 18px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--magic1),var(--magic2));margin-bottom:6px}
+.editorBox .meloBtn+.hint{margin:0 0 12px}

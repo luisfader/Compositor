@@ -524,6 +524,20 @@ $('toEditor').addEventListener('click',()=>{
   }
 });
 
+/* -------------- terminar la canción en «Melódico» -------------- */
+function compositorPackage(){
+  S.ending=$('ending').checked;const st=styleById(S.style);
+  const extra=S.ending?genEnding(S,st,GEN):null;const ev=flatten(S,GEN,extra);
+  const solo=TRACKS.some(t=>S.tracks[t].solo);const out=[];
+  for(const e of ev){const tr=S.tracks[e.tr];if(tr.mute||(solo&&!tr.solo))continue;
+    out.push(e.tr==='drums'?meloDrum(e.time,e.k,e.v,tr.vol,tr.kit,ev.kit):meloNote(e.time,tr.inst,e.p,e.d,e.v,tr.vol,e.tr==='melody'));}
+  const sp=60/S.bpm/4;
+  const vv=variantsOf(S.style)[varIdx(S.style)];
+  return{v:1,from:'compositor',title:styleName(st)+(vv?' · '+vv.n:''),bpm:S.bpm,key:S.key,mode:S.mode,len:meloLen(out),
+    chords:S.prog.map((id,b)=>({t:_r4(b*16*sp),n:chordInfo(S,id,st).name})),ev:out};
+}
+$('toMelodico').addEventListener('click',()=>{if(player.playing)player.stop();sendToMelodico(compositorPackage());});
+
 /* --------------------------- idioma --------------------------- */
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;saveState();applyLang();}));
 
