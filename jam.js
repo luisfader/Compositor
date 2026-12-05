@@ -109,7 +109,7 @@ const JI18N={
   es:{
     subtitle:'Prendé, completá y combiná loops en vivo',back:'← Compositor',helpTitle:'Cómo se usa',
     help:[
-      'Elegí un <b>estilo</b> y su <b>variante</b> (inspirada en un artista o canción): cada pista trae varios <b>loops</b> hechos con ese estilo.',
+      'Elegí un <b>estilo</b> y su <b>variante</b>: cada pista trae varios <b>loops</b> hechos con ese estilo.',
       'Tocá un loop para prenderlo y otra vez para apagarlo. Entra al empezar el <b>compás siguiente</b>, sin cortar la música.',
       'Las <b>partes</b> (A, B, C…) guardan qué loops suenan y sus <b>acordes</b>. Tocá una parte para pasar a ella mientras suena.',
       '🪄 <b>Completar</b> llena las pistas vacías de la parte; 🎲 <b>Sorpresa</b> la arma al azar; 🎲 en una pista crea versiones nuevas de sus loops.',
@@ -136,7 +136,7 @@ const JI18N={
   ru:{
     subtitle:'Включай, дополняй и сочетай лупы вживую',back:'← Композитор',helpTitle:'Как пользоваться',
     help:[
-      'Выбери <b>стиль</b> и его <b>вариант</b> (по мотивам артиста или песни): у каждой дорожки есть несколько <b>лупов</b> в этом стиле.',
+      'Выбери <b>стиль</b> и его <b>вариант</b>: у каждой дорожки есть несколько <b>лупов</b> в этом стиле.',
       'Нажми на луп, чтобы включить его, и ещё раз — чтобы выключить. Он вступает со <b>следующего такта</b>, музыка не прерывается.',
       '<b>Части</b> (A, B, C…) запоминают, какие лупы звучат и какие <b>аккорды</b>. Нажми на часть, чтобы перейти к ней во время игры.',
       '🪄 <b>Дополнить</b> заполняет пустые дорожки части; 🎲 <b>Сюрприз</b> собирает её случайно; 🎲 на дорожке создаёт новые версии её лупов.',

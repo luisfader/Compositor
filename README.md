@@ -14,9 +14,10 @@ Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Ro
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
 ## Variantes de cada estilo
-Cada estilo tiene **al menos 4 variantes** (155 en total). Cada una se inspira en un artista o en un par de canciones
-(por ejemplo, Rock nacional argentino: Soda Stereo, Ataque 77, Los Redondos, Divididos y Charly García): toma su clima,
-tempo, instrumentos y tipo de ritmo, pero **la música siempre se genera de cero; no se copia ninguna canción**.
+Cada estilo tiene **al menos 4 variantes** (155 en total), cada una con el carácter de una corriente del estilo
+(clima, tempo, instrumentos y tipo de ritmo). Los nombres de las variantes son **artistas inventados** (por ejemplo,
+en Rock nacional argentino: Sodá Mono, Asalto 78, Los Cuadrados, Multiplicados y Charlie Garcés), y **la música siempre
+se genera de cero; no se copia ninguna canción**. Los estilos de Luis Fader usan como variantes sus propias canciones.
 Se eligen debajo de la lista de estilos; en el menú «Estilo de esta pista» aparecen todas, agrupadas por estilo,
 y la Magia también elige variantes. Están en `variants.js`.
 
