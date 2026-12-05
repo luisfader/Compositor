@@ -164,17 +164,23 @@ const JI18N={
 
 /* ------------------------- estado ------------------------- */
 const LETTERS='ABCDEFGH';
-let J=loadJam()||newJam('ondedamore');
+/* Jam temático (jam.html?tema=…): limita los estilos y guarda su propia sesión */
+const THEME_ID=(()=>{try{const t=new URLSearchParams(location.search).get('tema');return t&&JAM_THEMES[t]?t:'classic';}catch(e){return 'classic';}})();
+const THEME=JAM_THEMES[THEME_ID];
+const THEME_IDS=themeStyleIds(THEME);
+const inTheme=id=>!THEME_IDS||THEME_IDS.includes(id);
+const JAM_KEY='lfgc_jam'+(THEME_ID==='classic'?'':'_'+THEME_ID);
+let J=loadJam()||newJam(THEME_IDS?THEME_IDS[0]:'ondedamore');
 const T=k=>(JI18N[J.lang]||JI18N.es)[k]??k;
 const L2=a=>a[J.lang==='ru'?1:0];
 const nm=o=>J.lang==='ru'?o.ru:o.es;
 /* lista de estilos con sus variantes (inspiradas en artistas y canciones) */
 function styleOptions(cur,skip){
-  return STYLES.map(s=>{
+  return STYLES.filter(s=>!THEME_IDS||THEME_IDS.some(id=>baseId(id)===s.id)).map(s=>{
     const vs=variantsOf(s.id);
     if(!vs.length)return s.id===skip?'':`<option value="${s.id}"${s.id===cur?' selected':''}>${s.icon} ${nm(s)}</option>`;
     return`<optgroup label="${s.icon} ${nm(s)}">${vs.map((v,k)=>{const id=k?s.id+'~'+k:s.id;
-      return id===skip?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${v.n}</option>`;}).join('')}</optgroup>`;
+      return id===skip||!inTheme(id)?'':`<option value="${id}"${id===cur?' selected':''}>${nm(s)} · ${v.n}</option>`;}).join('')}</optgroup>`;
   }).join('');
 }
 function variantLabel(id){const v=variantsOf(id)[varIdx(id)];return v?v.n:'';}
@@ -208,11 +214,11 @@ function newJam(styleId,keep){
   ];
   return j;
 }
-function saveJam(){try{localStorage.setItem('lfgc_jam',JSON.stringify(J));}catch(e){}}
+function saveJam(){try{localStorage.setItem(JAM_KEY,JSON.stringify(J));}catch(e){}}
 function loadJam(){
   try{
-    const j=JSON.parse(localStorage.getItem('lfgc_jam'));
-    if(!j||j.v!==1||!validStyle(j.style)||!j.parts||!j.parts.length)return null;
+    const j=JSON.parse(localStorage.getItem(JAM_KEY));
+    if(!j||j.v!==1||!validStyle(j.style)||!inTheme(j.style)||!j.parts||!j.parts.length)return null;
     for(const c of CHANNELS){
       if(!j.seeds[c.id]||j.seeds[c.id].length!==LOOPS[c.id].length)j.seeds[c.id]=LOOPS[c.id].map(()=>newSeed());
       if(j.vol[c.id]==null)j.vol[c.id]=c.vol;
@@ -386,7 +392,8 @@ function exportList(){return($('expSrc').value==='rec'&&J.rec&&J.rec.length)?J.r
 
 /* ------------------------- interfaz ------------------------- */
 function applyLang(){
-  document.documentElement.lang=J.lang;document.title='Luis Fader Jam';
+  document.documentElement.lang=J.lang;document.title='Luis Fader Jam · '+nm(THEME);$('themeName').textContent=THEME.icon+' '+nm(THEME);
+  $('jamThemes').innerHTML=Object.keys(JAM_THEMES).map(k=>`<option value="${k}"${k===THEME_ID?' selected':''}>${JAM_THEMES[k].icon} ${nm(JAM_THEMES[k])}</option>`).join('');
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===J.lang));
@@ -586,6 +593,9 @@ $('playSong').addEventListener('click',()=>{if(JP.playing)stopPlay();loadAll();c
 $('playRec').addEventListener('click',()=>{if(JP.playing)stopPlay();if(J.rec&&J.rec.length){loadAll();startPlay('list',J.rec);}});
 $('delRec').addEventListener('click',()=>{J.rec=null;J.recording=false;saveJam();renderRec();renderTransport();});
 $('ending').addEventListener('change',e=>{J.ending=e.target.checked;saveJam();});
+
+/* cambiar de Jam temático (cada uno es su propia página) */
+$('jamThemes').addEventListener('change',e=>{location.href=jamUrl(e.target.value);});
 
 /* ajustes generales */
 $('style').addEventListener('change',e=>{

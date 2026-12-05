@@ -259,3 +259,11 @@ html[data-theme="tchaikovsky"] .top{border-bottom:3px double #c9a75f}
 .var small{color:var(--mut);font-size:12px;line-height:1.3}
 .var.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);box-shadow:0 0 0 1px var(--gold) inset}
 .variants .hint{margin:8px 0 0}
+
+/* menú de Jams (clásico y temáticos) */
+.jamMenu{position:relative}
+.jamMenu summary{list-style:none;cursor:pointer}
+.jamMenu summary::-webkit-details-marker{display:none}
+.jamList{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;min-width:260px;padding:6px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.jamList a{padding:10px 12px;border-radius:10px;color:var(--txt);text-decoration:none;font-weight:600}
+.jamList a:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}

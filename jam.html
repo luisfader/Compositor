@@ -15,11 +15,12 @@
   <div class="brand">
     <img class="logo" src="assets/logo-compositor.png" alt="" width="192" height="192">
     <div>
-      <h1><span>Luis Fader</span> <em>Jam</em></h1>
+      <h1><span>Luis Fader</span> <em>Jam</em> <small class="themeName" id="themeName"></small></h1>
       <p data-i="subtitle"></p>
     </div>
   </div>
   <div class="topRight">
+    <label class="jamPick">🎛 <select id="jamThemes" aria-label="Jam"></select></label>
     <a class="jamLink" href="index.html" data-i="back"></a>
     <div class="lang" role="group" aria-label="Idioma / Язык">
       <button type="button" data-lang="es">ES</button>
@@ -116,6 +117,7 @@
 
 <script src="data.js"></script>
 <script src="variants.js"></script>
+<script src="jamthemes.js"></script>
 <script src="samples/bank.js"></script>
 <script src="samples/xg/bank.js"></script>
 <script src="engine.js"></script>
