@@ -270,3 +270,7 @@ html[data-theme="tchaikovsky"] .top{border-bottom:3px double #c9a75f}
 
 .meloBtn{border:0;padding:12px 18px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--magic1),var(--magic2));margin-bottom:6px}
 .editorBox .meloBtn+.hint{margin:0 0 12px}
+.vozBtn{border:0;padding:12px 18px;border-radius:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ff4d6d,#c9184a);margin-bottom:6px}
+.vozBtn.sm{padding:9px 13px;margin-bottom:0}
+.vozBtn:disabled{opacity:.45}
+.editorBox .vozBtn+.hint{margin:0 0 12px}

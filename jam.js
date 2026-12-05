@@ -130,7 +130,7 @@ const JI18N={
     mp3:'Crear MP3',wav:'Crear WAV',midi:'Crear MIDI',download:'Descargar',share:'Enviar a otra app',
     shareNo:'Este navegador no puede enviar archivos: se descargó para que lo adjuntes a mano.',
     rendering:'Creando el audio…',encoding:'Codificando MP3…',mp3Fail:'No se pudo cargar el codificador MP3: se creó un WAV.',
-    nothing:'No hay nada para exportar: prendé algunos loops.',toMelodico:'Terminar en Melódico (agregarle la melodía)',confirmStyle:'Cambiar de estilo borra la grabación en vivo. ¿Seguir?',
+    nothing:'No hay nada para exportar: prendé algunos loops.',toMelodico:'Terminar en Melódico (agregarle la melodía)',toVoz:'Grabar la voz (micrófono)',vozLink:'Voz',confirmStyle:'Cambiar de estilo borra la grabación en vivo. ¿Seguir?',
     footer:'Luis Fader Gran Compositor · Modo Jam'
   },
   ru:{
@@ -157,7 +157,7 @@ const JI18N={
     mp3:'Создать MP3',wav:'Создать WAV',midi:'Создать MIDI',download:'Скачать',share:'Отправить в приложение',
     shareNo:'Этот браузер не умеет отправлять файлы: файл скачан, прикрепи его вручную.',
     rendering:'Создаём аудио…',encoding:'Кодируем MP3…',mp3Fail:'Не удалось загрузить MP3-кодировщик: создан WAV.',
-    nothing:'Нечего экспортировать: включи несколько лупов.',toMelodico:'Закончить в «Мелодике» (добавить мелодию)',confirmStyle:'Смена стиля удалит живую запись. Продолжить?',
+    nothing:'Нечего экспортировать: включи несколько лупов.',toMelodico:'Закончить в «Мелодике» (добавить мелодию)',toVoz:'Записать голос (микрофон)',vozLink:'Голос',confirmStyle:'Смена стиля удалит живую запись. Продолжить?',
     footer:'Luis Fader Gran Compositor · Режим джема'
   },
   tr:{
@@ -192,7 +192,7 @@ const JI18N={
     mp3:'MP3 oluştur',wav:'WAV oluştur',midi:'MIDI oluştur',download:'İndir',share:'Başka uygulamaya gönder',
     shareNo:'Bu tarayıcı dosya gönderemiyor: dosya indirildi, elle ekleyebilirsin.',
     rendering:'Ses oluşturuluyor…',encoding:'MP3 kodlanıyor…',mp3Fail:'MP3 kodlayıcı yüklenemedi: WAV oluşturuldu.',
-    nothing:'Dışa aktarılacak bir şey yok: birkaç döngü aç.',toMelodico:'Melódico’da bitir (melodi ekle)',confirmStyle:'Stili değiştirmek canlı kaydı siler. Devam edilsin mi?',
+    nothing:'Dışa aktarılacak bir şey yok: birkaç döngü aç.',toMelodico:'Melódico’da bitir (melodi ekle)',toVoz:'Sesini kaydet (mikrofon)',vozLink:'Ses',confirmStyle:'Stili değiştirmek canlı kaydı siler. Devam edilsin mi?',
     footer:'Luis Fader Gran Compositor · Jam modu'
   }
 };
@@ -733,17 +733,20 @@ function showResult(blob,ext){
   $('resHint').hidden=true;$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}
-/* lo que suena en el Jam pasa entero a «Melódico» */
-function jamToMelodico(){
-  const list=exportList();if(!hasNotes(list)){alert(T('nothing'));return;}
+/* lo que suena en el Jam pasa entero a «Melódico» o al «Estudio de voz» */
+function jamToMelodico(){const p=jamPackage();if(p)sendToMelodico(p);}
+function jamToVoz(){const p=jamPackage();if(p)sendToVoz(p);}
+function jamPackage(){
+  const list=exportList();if(!hasNotes(list)){alert(T('nothing'));return null;}
   const sp=60/J.bpm/4;const solo=CHANNELS.some(c=>J.solo[c.id]);const out=[];
   for(const x of listEvents(list)){const c=CH[x.ch];if(J.mute[x.ch]||(solo&&!J.solo[x.ch]))continue;const e=x.e,t=x.abs*sp;
     out.push(c.drum?meloDrum(t,e.k,e.v,J.vol[x.ch],J.kit,chStyle(x.ch).kit):meloNote(t,J.inst[x.ch],e.p,e.d*sp,e.v,J.vol[x.ch],x.ch==='melody'));}
   const st=styleById(J.style);
   const chords=list.map((it,i)=>{const pr=it.part.prog;const id=pr[it.bar%pr.length];return{t:_r4(i*16*sp),n:chordInfo({key:J.key,mode:J.mode},id,st).name};});
-  sendToMelodico({v:1,from:'jam',lang:J.lang,title:nm(st)+(variantLabel(J.style)?' · '+variantLabel(J.style):''),bpm:J.bpm,key:J.key,mode:J.mode,len:meloLen(out),chords,ev:out});
+  return{v:1,from:'jam',lang:J.lang,title:nm(st)+(variantLabel(J.style)?' · '+variantLabel(J.style):''),bpm:J.bpm,key:J.key,mode:J.mode,len:meloLen(out),chords,ev:out};
 }
 $('toMelodico').addEventListener('click',jamToMelodico);
+$('toVoz').addEventListener('click',jamToVoz);
 async function doExport(kind){
   const list=exportList();
   if(!hasNotes(list)){alert(T('nothing'));return;}

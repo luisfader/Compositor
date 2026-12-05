@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luis Fader Estudio de voz</title>
+<meta name="description" content="Luis Fader Gran Compositor · Estudio de voz: poné la pista de tu canción y grabá tu voz encima con el micrófono. Guardá la mezcla en MP3 o WAV.">
+<meta name="theme-color" content="#120e19">
+<link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
+<link rel="stylesheet" href="styles.css?v=20261205b">
+<link rel="stylesheet" href="melodico.css?v=20261205b">
+<link rel="stylesheet" href="voz.css?v=20261205b">
+<script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="assets/logo-compositor.png" alt="" width="192" height="192">
+    <div>
+      <h1><span>Luis Fader</span> <em data-i="appName">Estudio de voz</em></h1>
+      <p data-i="subtitle"></p>
+    </div>
+  </div>
+  <div class="topRight">
+    <a class="jamLink" href="index.html" data-i="back"></a>
+    <a class="jamLink" href="jam.html">🎛 Jam</a>
+    <a class="jamLink" href="melodico.html">🎤 <span data-i="meloLink"></span></a>
+    <div class="lang" role="group" aria-label="Idioma / Язык / Language / Lingua / Dil">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="it">IT</button>
+      <button type="button" data-lang="tr">TR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <details class="card help" id="help">
+    <summary><span class="ico">💡</span> <span data-i="helpTitle"></span></summary>
+    <ol id="helpSteps"></ol>
+  </details>
+
+  <!-- 1 · la pista de música -->
+  <section class="card">
+    <h2><b>1</b><span data-i="musicTitle"></span></h2>
+    <div class="vEmpty" id="vEmpty">
+      <p data-i="emptyText"></p>
+      <div class="btnRow">
+        <a class="primary linkBtn" href="index.html" data-i="goCompositor"></a>
+        <a class="ghost linkBtn" href="jam.html" data-i="goJam"></a>
+      </div>
+    </div>
+    <div class="vInfo" id="vInfo" hidden></div>
+    <div class="btnRow vSrc">
+      <button type="button" class="ghost" id="vOpenFile">📂 <span data-i="openFile"></span></button>
+      <button type="button" class="ghost" id="vFromMelo" hidden>🎤 <span data-i="fromMelo"></span></button>
+      <button type="button" class="ghost" id="vNoMusic">🎙 <span data-i="noMusic"></span></button>
+      <input type="file" id="vFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm" hidden>
+    </div>
+    <p class="hint" data-i="fileHint"></p>
+    <span class="soundStatus" id="vStatus"></span>
+  </section>
+
+  <!-- 2 · grabar la voz -->
+  <section class="card">
+    <h2><b>2</b><span data-i="recTitle"></span></h2>
+    <div class="vMic">
+      <button type="button" class="primary" id="vMicOn">🎙 <span data-i="micOn"></span></button>
+      <label class="vDev" id="vDevWrap" hidden><span data-i="micDevice"></span><select id="vDev"></select></label>
+      <div class="vMeter" id="vMeterWrap" hidden><span data-i="level"></span><div class="vMeterBar"><i id="vMeter"></i></div></div>
+    </div>
+    <p class="hint vPhones" data-i="phonesHint"></p>
+    <div class="vOpts">
+      <label class="check"><input type="checkbox" id="vEcho"> <span data-i="echo"></span></label>
+      <label class="check"><input type="checkbox" id="vCount"> <span data-i="countIn"></span></label>
+      <label class="check"><input type="checkbox" id="vMonitor"> <span data-i="monitor"></span></label>
+      <label class="check"><input type="checkbox" id="vPlayTakes" checked> <span data-i="playTakes"></span></label>
+    </div>
+
+    <div class="vTimeline">
+      <div class="vLanes"><span>🎵 <em data-i="laneMusic"></em></span><span>🎙 <em data-i="laneVoice"></em></span></div>
+      <div class="vScroll" id="vScroll"><canvas id="vCanvas"></canvas></div>
+    </div>
+    <div class="vZoom">
+      <button type="button" class="ghost sm" id="vZoomOut" aria-label="zoom -">🔍−</button>
+      <button type="button" class="ghost sm" id="vZoomIn" aria-label="zoom +">🔍+</button>
+      <span class="hint" data-i="tapHint"></span>
+    </div>
+
+    <div class="mTransport vTransport">
+      <button type="button" class="vRec" id="vRec">⏺ <span data-i="rec"></span></button>
+      <button type="button" class="primary" id="vPlay">▶ <span data-i="play"></span></button>
+      <button type="button" class="ghost" id="vPause">⏸ <span data-i="pause"></span></button>
+      <button type="button" class="ghost" id="vStop">■ <span data-i="stop"></span></button>
+      <span class="vRecTag" id="vRecTag" hidden>● <span data-i="recording"></span></span>
+      <span class="mTime" id="vTime">0:00</span>
+    </div>
+
+    <h3 class="vSub" data-i="takesTitle"></h3>
+    <div class="vTakes" id="vTakes"></div>
+
+    <div class="mMix vMix">
+      <label><span data-i="musicVol"></span><input type="range" id="vMusicVol" min="0" max="1.4" step="0.01"></label>
+      <label><span data-i="voiceVol"></span><input type="range" id="vVoiceVol" min="0" max="2.5" step="0.01"></label>
+      <label><span data-i="reverb"></span><input type="range" id="vReverb" min="0" max="1" step="0.01"></label>
+      <label><span><span data-i="sync"></span>: <b id="vSyncVal">0 ms</b></span><input type="range" id="vSync" min="-300" max="300" step="5"></label>
+    </div>
+    <p class="hint" data-i="syncHint"></p>
+  </section>
+
+  <!-- 3 · guardar -->
+  <section class="card">
+    <h2><b>3</b><span data-i="saveTitle"></span></h2>
+    <div class="btnRow">
+      <button type="button" class="primary" id="vMp3">🎧 <span data-i="mixMp3"></span></button>
+      <button type="button" class="ghost" id="vWav">🎙 <span data-i="mixWav"></span></button>
+      <button type="button" class="ghost" id="vVoiceOnly">🗣 <span data-i="voiceOnly"></span></button>
+    </div>
+    <div class="progress" id="vProg" hidden><div class="pbar"><i id="vProgBar"></i></div><span id="vProgText"></span></div>
+    <div class="result" id="vResult" hidden>
+      <div class="resName">✅ <span id="vResName"></span></div>
+      <audio id="vResAudio" controls preload="auto"></audio>
+      <div class="btnRow">
+        <button type="button" class="primary" id="vDownload">⬇ <span data-i="download"></span></button>
+        <button type="button" class="share" id="vShare">📤 <span data-i="share"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer data-i="footer"></footer>
+</main>
+
+<script src="data.js?v=20261205b"></script>
+<script src="samples/bank.js?v=20261205b"></script>
+<script src="samples/xg/bank.js?v=20261205b"></script>
+<script src="engine.js?v=20261205b"></script>
+<script src="voz.js?v=20261205b"></script>
+</body>
+</html>

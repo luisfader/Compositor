@@ -25,7 +25,7 @@ const TX={
     dLen:'Duración de la nota',lens:['1/16 (semicorchea)','1/8 (corchea)','1/4 (negra)','1/2 (blanca)','1 (redonda)'],instrument:'Instrumento',
     pen:'Lápiz',erase:'Goma',move:'Mover',undo:'Deshacer',clear:'Borrar mi melodía',copyOrig:'Copiar la melodía de la canción',clearQ:'¿Borrar toda tu melodía?',
     lgMine:'tu melodía',lgOrig:'melodía que traía la canción',lgAcc:'acompañamiento',barTxt:'Compases',
-    saveTitle:'Guardar la canción terminada',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'Descargar',rendering:'Mezclando…',encoding:'Codificando MP3…',
+    saveTitle:'Guardar la canción terminada',mp3:'MP3',wav:'WAV',midi:'MIDI',toVoz:'Grabar la voz sobre esta canción',vozLink:'Voz',download:'Descargar',rendering:'Mezclando…',encoding:'Codificando MP3…',
     footer:'Hecho para Luis Fader · todo se genera en tu navegador'},
   ru:{appName:'Мелодика',subtitle:'Песня готова: теперь добавьте мелодию',back:'← Композитор',
     emptyTitle:'Пока нет ни одной песни',emptyText:'Закончите песню в Композиторе, в «Собрать песню» или в Джеме и нажмите «🎤 Закончить в «Мелодике»». Песня придёт сюда целиком, одной дорожкой, чтобы нарисовать к ней мелодию.',
@@ -38,7 +38,7 @@ const TX={
     dLen:'Длительность ноты',lens:['1/16 (шестнадцатая)','1/8 (восьмая)','1/4 (четверть)','1/2 (половинная)','1 (целая)'],instrument:'Инструмент',
     pen:'Карандаш',erase:'Ластик',move:'Двигать',undo:'Отменить',clear:'Стереть мою мелодию',copyOrig:'Скопировать мелодию песни',clearQ:'Стереть всю вашу мелодию?',
     lgMine:'ваша мелодия',lgOrig:'мелодия, которая была в песне',lgAcc:'аккомпанемент',barTxt:'Такты',
-    saveTitle:'Сохранить готовую песню',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'Скачать',rendering:'Свожу…',encoding:'Кодирую MP3…',
+    saveTitle:'Сохранить готовую песню',mp3:'MP3',wav:'WAV',midi:'MIDI',toVoz:'Записать голос на эту песню',vozLink:'Голос',download:'Скачать',rendering:'Свожу…',encoding:'Кодирую MP3…',
     footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере'},
   en:{appName:'Melódico',subtitle:'Your song is ready: now add the melody',back:'← Composer',
     emptyTitle:'There is no song yet',emptyText:'Finish a song in the Composer, in «Build the song» or in the Jam and tap «🎤 Finish in Melódico». The whole song arrives here as a single track so you can draw its melody.',
@@ -52,7 +52,7 @@ const TX={
     dLen:'Note length',lens:['1/16 (sixteenth)','1/8 (eighth)','1/4 (quarter)','1/2 (half)','1 (whole)'],instrument:'Instrument',
     pen:'Pencil',erase:'Eraser',move:'Move',undo:'Undo',clear:'Erase my melody',copyOrig:'Copy the song’s melody',clearQ:'Erase your whole melody?',
     lgMine:'your melody',lgOrig:'melody the song already had',lgAcc:'accompaniment',barTxt:'Bars',
-    saveTitle:'Save the finished song',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'Download',rendering:'Mixing…',encoding:'Encoding MP3…',myMelody:'My melody',drums:'Drums',
+    saveTitle:'Save the finished song',mp3:'MP3',wav:'WAV',midi:'MIDI',toVoz:'Record your voice over this song',vozLink:'Voice',download:'Download',rendering:'Mixing…',encoding:'Encoding MP3…',myMelody:'My melody',drums:'Drums',
     footer:'Made for Luis Fader · everything is created in your browser'},
   tr:{appName:'Melódico',subtitle:'Şarkın hazır: şimdi melodisini ekle',back:'← Besteci',
     emptyTitle:'Henüz bir şarkı yok',emptyText:'Bestecide, «Şarkıyı kur» bölümünde ya da Jam’de bir şarkıyı bitir ve «🎤 Melódico’da bitir» düğmesine dokun. Şarkının tamamı tek bir kanal olarak buraya gelir, sen de melodisini çizersin.',
@@ -66,7 +66,7 @@ const TX={
     dLen:'Nota süresi',lens:['1/16 (onaltılık)','1/8 (sekizlik)','1/4 (dörtlük)','1/2 (ikilik)','1 (birlik)'],instrument:'Enstrüman',
     pen:'Kalem',erase:'Silgi',move:'Taşı',undo:'Geri al',clear:'Melodimi sil',copyOrig:'Şarkının melodisini kopyala',clearQ:'Tüm melodin silinsin mi?',
     lgMine:'senin melodin',lgOrig:'şarkıda olan melodi',lgAcc:'eşlik',barTxt:'Ölçü',
-    saveTitle:'Bitmiş şarkıyı kaydet',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'İndir',rendering:'Miksleniyor…',encoding:'MP3 kodlanıyor…',myMelody:'Benim melodim',drums:'Davul',
+    saveTitle:'Bitmiş şarkıyı kaydet',mp3:'MP3',wav:'WAV',midi:'MIDI',toVoz:'Bu şarkının üzerine sesini kaydet',vozLink:'Ses',download:'İndir',rendering:'Miksleniyor…',encoding:'MP3 kodlanıyor…',myMelody:'Benim melodim',drums:'Davul',
     footer:'Luis Fader için yapıldı · her şey tarayıcında oluşturulur'}
 };
 const T=k=>(TX[LANG]||TX.es)[k]??(TX.es[k]??k);
@@ -431,6 +431,7 @@ function init(){
   $('mWav').addEventListener('click',()=>exportAudio('wav'));
   $('mMidi').addEventListener('click',()=>showResult(buildMidiM(),'mid'));
   $('mDownload').addEventListener('click',()=>{if(lastFile)download(lastFile,lastFile.name);});
+  $('mToVoz').addEventListener('click',()=>{if(MP.playing)stop();save();const p=meloStateToPkg(M);if(p){p.lang=LANG;sendToVoz(p);}});
   save();applyLang();loadSoundsM();
 }
 init();

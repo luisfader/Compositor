@@ -537,6 +537,7 @@ function compositorPackage(){
     chords:S.prog.map((id,b)=>({t:_r4(b*16*sp),n:chordInfo(S,id,st).name})),ev:out};
 }
 $('toMelodico').addEventListener('click',()=>{if(player.playing)player.stop();sendToMelodico(compositorPackage());});
+$('toVoz').addEventListener('click',()=>{if(player.playing)player.stop();const p=compositorPackage();p.lang=S.lang;sendToVoz(p);});
 
 /* --------------------------- idioma --------------------------- */
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{S.lang=b.dataset.lang;saveState();applyLang();}));

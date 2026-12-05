@@ -6,7 +6,7 @@
 <title>Luis Fader Jam</title>
 <meta name="description" content="Luis Fader Gran Compositor · Modo Jam: prendé y combiná loops en vivo, armá partes y exportá en MP3, WAV y MIDI.">
 <link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
-<link rel="stylesheet" href="styles.css?v=20261205">
+<link rel="stylesheet" href="styles.css?v=20261205b">
 <link rel="stylesheet" href="jam.css?v=rosa">
 <script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
@@ -22,6 +22,7 @@
   <div class="topRight">
     <label class="jamPick">🎛 <select id="jamThemes" aria-label="Jam"></select></label>
     <a class="jamLink" href="index.html" data-i="back"></a>
+    <a class="jamLink" href="voz.html">🎙 <span data-i="vozLink"></span></a>
     <div class="lang" role="group" aria-label="Idioma / Язык">
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="ru">RU</button>
@@ -101,6 +102,7 @@
         <button type="button" class="ghost" id="expMidi">🎹 <span data-i="midi"></span></button>
       </div>
       <button type="button" class="meloBtn" id="toMelodico">🎤 <span data-i="toMelodico"></span></button>
+      <button type="button" class="vozBtn" id="toVoz">🎙 <span data-i="toVoz"></span></button>
       <div class="progress" id="progress" hidden><div class="pbar"><i id="progBar"></i></div><span id="progText"></span></div>
       <div class="result" id="result" hidden>
         <div class="resName">✅ <span id="resName"></span></div>
@@ -124,12 +126,12 @@
   <button type="button" id="surprise">🎲 <span data-i="surprise"></span></button>
 </nav>
 
-<script src="data.js?v=20261205"></script>
-<script src="variants.js?v=20261205"></script>
-<script src="jamthemes.js?v=20261205"></script>
-<script src="samples/bank.js?v=20261205"></script>
-<script src="samples/xg/bank.js?v=20261205"></script>
-<script src="engine.js?v=20261205"></script>
+<script src="data.js?v=20261205b"></script>
+<script src="variants.js?v=20261205b"></script>
+<script src="jamthemes.js?v=20261205b"></script>
+<script src="samples/bank.js?v=20261205b"></script>
+<script src="samples/xg/bank.js?v=20261205b"></script>
+<script src="engine.js?v=20261205b"></script>
 <script src="jam.js?v=rosa"></script>
 </body>
 </html>

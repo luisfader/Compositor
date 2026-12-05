@@ -912,3 +912,24 @@ function sendToMelodico(pkg){
   catch(e){alert('No hay espacio para pasar la canción / Недостаточно места');return;}
   location.href='melodico.html';
 }
+
+/* =========================================================
+   ESTUDIO DE VOZ: la canción terminada pasa a «voz.html»
+   (mismo paquete que Melódico) para grabarle la voz encima
+   con el micrófono.
+   ========================================================= */
+const VOZ_IN='lfgc_voz_in';
+function sendToVoz(pkg){
+  try{localStorage.setItem(VOZ_IN,JSON.stringify(pkg));}
+  catch(e){alert('No hay espacio para pasar la canción / Недостаточно места');return;}
+  location.href='voz.html';
+}
+/* la canción de Melódico (con la melodía dibujada) como un solo paquete */
+function meloStateToPkg(st){
+  if(!st||!st.pkg||!st.pkg.ev)return null;
+  const P=st.pkg,sp=60/P.bpm/4,sv=st.songVol==null?.8:st.songVol,mv=st.mineVol==null?1:st.mineVol,ev=[];
+  for(const e of P.ev){if(e.m&&st.muteOrig)continue;const c=Object.assign({},e);c.g=_r3((e.g==null?.8:e.g)*sv);ev.push(c);}
+  if(st.mine)for(const n of st.mine.notes||[])ev.push(meloNote(n.t*sp,st.mine.inst,n.p,n.d*sp,n.v,mv,true));
+  ev.sort((a,b)=>a.t-b.t);
+  return{v:1,from:'melodico',lang:P.lang,title:P.title,bpm:P.bpm,key:P.key,mode:P.mode,len:meloLen(ev),chords:P.chords||[],ev};
+}

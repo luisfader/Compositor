@@ -65,6 +65,20 @@ y lo que toca la canción, se dibuja la melodía encima con el lápiz (se puede 
 se escucha todo junto y se guarda en **MP3**, WAV o MIDI. Está en español, ruso, inglés y turco
 (si la canción viene del Jam en turco, Melódico se abre en turco).
 
+## Estudio de voz / Студия голоса (`voz.html`)
+Para grabar la voz encima de la música con el micrófono. El botón **«🎙 Grabar la voz»** (en el Compositor, en «Armar la canción», en el Jam y en Melódico)
+pasa la canción entera como **una sola pista de música**; también se puede abrir cualquier archivo de audio (MP3, WAV, OGG, M4A) o grabar sin música.
+- **Pista de voz**: ⏺ Grabar desde el punto elegido en la línea de tiempo, con cuenta previa de 4 golpes. Cada grabación es una **toma**: se escucha, se prende o apaga
+  (varias prendidas = coros) y se borra. Al grabar encima, las tomas anteriores que quedan debajo se apagan solas.
+- Volumen de música y voz, eco (reverberación) y **sincronía** (±300 ms) para corregir el retraso del micrófono. Elección de micrófono y medidor de nivel.
+- Se recomienda usar auriculares; sin auriculares, la casilla «quitar el eco de los parlantes» activa la cancelación de eco del navegador.
+- Se guarda la **canción + voz en MP3 o WAV**, o **solo la voz** (WAV).
+- Las tomas quedan guardadas en el navegador (IndexedDB); la voz no se sube a ningún lado.
+- Idiomas: **español, ruso, inglés, italiano y turco** (botones ES · RU · EN · IT · TR, o `voz.html?lang=it`).
+
+**RU** — запись голоса поверх песни: песня приходит одной дорожкой (или открывается аудиофайл), голос записывается дублями с микрофона,
+есть громкость, эхо и синхронность; результат сохраняется в MP3/WAV (песня + голос или только голос). Языки: ES, RU, EN, IT, TR.
+
 ## Editor MIDI
 El botón **«Abrir en el editor MIDI»** pasa la canción entera (melodía, acordes, bajo y batería, con tempo, tonalidad e instrumentos)
 a [Luis Fader Música Compositor](https://luisfader.github.io/midi/) para cambiar notas, agregar pistas o verla en partitura.
@@ -84,6 +98,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `app.js` — interfaz
 - `draw.js` — «Creá tu propia melodía» (dibujar, adaptar, exportar)
 - `jam.html`, `jam.js`, `jam.css` — Modo Jam (loops en vivo)
+- `voz.html`, `voz.js`, `voz.css` — Estudio de voz (pista de música + grabación con micrófono)
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 - `samples/xg/` — banco «Estilo XG» (GeneralUser GS)
 

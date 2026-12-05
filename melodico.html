@@ -6,8 +6,8 @@
 <title>Luis Fader Melódico</title>
 <meta name="theme-color" content="#120e19">
 <link rel="icon" href="assets/logo-compositor.png">
-<link rel="stylesheet" href="styles.css?v=20261205">
-<link rel="stylesheet" href="melodico.css?v=20261205">
+<link rel="stylesheet" href="styles.css?v=20261205b">
+<link rel="stylesheet" href="melodico.css?v=20261205b">
 <script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
 <body>
@@ -22,6 +22,7 @@
   <div class="topRight">
     <a class="jamLink" href="index.html" data-i="back"></a>
     <a class="jamLink" href="jam.html">🎛 Jam</a>
+    <a class="jamLink" href="voz.html">🎙 <span data-i="vozLink"></span></a>
     <div class="lang" role="group" aria-label="Idioma / Язык">
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="ru">RU</button>
@@ -105,6 +106,7 @@
       <button type="button" class="ghost" id="mWav">🎙 <span data-i="wav"></span></button>
       <button type="button" class="ghost" id="mMidi">🎹 <span data-i="midi"></span></button>
     </div>
+    <button type="button" class="vozBtn" id="mToVoz">🎙 <span data-i="toVoz"></span></button>
     <div class="progress" id="mProg" hidden><div class="pbar"><i id="mProgBar"></i></div><span id="mProgText"></span></div>
     <div class="result" id="mResult" hidden>
       <div class="resName">✅ <span id="mResName"></span></div>
@@ -116,10 +118,10 @@
   <footer data-i="footer"></footer>
 </main>
 
-<script src="data.js?v=20261205"></script>
-<script src="samples/bank.js?v=20261205"></script>
-<script src="samples/xg/bank.js?v=20261205"></script>
-<script src="engine.js?v=20261205"></script>
-<script src="melodico.js?v=20261205"></script>
+<script src="data.js?v=20261205b"></script>
+<script src="samples/bank.js?v=20261205b"></script>
+<script src="samples/xg/bank.js?v=20261205b"></script>
+<script src="engine.js?v=20261205b"></script>
+<script src="melodico.js?v=20261205b"></script>
 </body>
 </html>
