@@ -14,7 +14,7 @@ Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Ro
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Pop turco · Arabesk turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
 ## Variantes de cada estilo
-Cada estilo tiene **al menos 4 variantes** (177 en total), cada una con el carácter de una corriente del estilo
+Cada estilo tiene **al menos 4 variantes**, cada una con el carácter de una corriente del estilo
 (clima, tempo, instrumentos y tipo de ritmo). Los nombres de las variantes son **artistas inventados** (por ejemplo,
 en Rock nacional argentino: Sodá Mono, Asalto 78, Los Cuadrados, Multiplicados y Charlie Garcés), y **la música siempre
 se genera de cero; no se copia ninguna canción**. Los estilos de Luis Fader usan como variantes sus propias canciones.
@@ -28,7 +28,7 @@ y con su propia sesión guardada: **Rock ruso misterioso** (`jam.html?tema=miste
 (`?tema=anatolia`), **Música turca: Anatolia, pop y arabesk** (`?tema=turca`), **Popsa** (`?tema=popsa`) **Rock argentino** (`?tema=rockarg`) y **Pop oscuro francés** (`?tema=francesa`). Se abren desde el menú 🎛 Jam.
 Los temas se definen en `jamthemes.js`.
 El Jam de Anatolia también está **en turco** (botón TR) con una guía rápida: `jam.html?tema=anatolia&dil=tr`.
-El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…), con el mismo dibujo de la chica con el bağlama, en **español, inglés**, ruso y turco: `jam.html?tema=turca` (español), `jam.html?tema=turca&dil=en` (inglés).
+El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…); meNgo tiene variantes de sus primeros tiempos (nu metal con rap y bağlama, türkü metal), de Eurovisión, la balada de 2012 y el acústico y el rock de 2014, con el mismo dibujo de la chica con el bağlama, en **español, inglés**, ruso y turco: `jam.html?tema=turca` (español), `jam.html?tema=turca&dil=en` (inglés).
 
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,
