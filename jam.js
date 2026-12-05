@@ -741,7 +741,7 @@ function jamToMelodico(){
     out.push(c.drum?meloDrum(t,e.k,e.v,J.vol[x.ch],J.kit,chStyle(x.ch).kit):meloNote(t,J.inst[x.ch],e.p,e.d*sp,e.v,J.vol[x.ch],x.ch==='melody'));}
   const st=styleById(J.style);
   const chords=list.map((it,i)=>{const pr=it.part.prog;const id=pr[it.bar%pr.length];return{t:_r4(i*16*sp),n:chordInfo({key:J.key,mode:J.mode},id,st).name};});
-  sendToMelodico({v:1,from:'jam',title:nm(st)+(variantLabel(J.style)?' · '+variantLabel(J.style):''),bpm:J.bpm,key:J.key,mode:J.mode,len:meloLen(out),chords,ev:out});
+  sendToMelodico({v:1,from:'jam',lang:J.lang,title:nm(st)+(variantLabel(J.style)?' · '+variantLabel(J.style):''),bpm:J.bpm,key:J.key,mode:J.mode,len:meloLen(out),chords,ev:out});
 }
 $('toMelodico').addEventListener('click',jamToMelodico);
 async function doExport(kind){

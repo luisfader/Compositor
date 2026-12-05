@@ -18,7 +18,7 @@ const TX={
     emptyTitle:'Todavía no hay ninguna canción',emptyText:'Terminá una canción en el Compositor, en «Armar la canción» o en el Jam y tocá «🎤 Terminar en Melódico». La canción llega acá entera, como una sola pista, para que le dibujes la melodía.',
     goCompositor:'Ir al Compositor',goJam:'Ir al Jam',
     songTitle:'Tu canción',from_compositor:'del Compositor',from_cancion:'de «Armar la canción»',from_jam:'del Jam',
-    tempo:'Tempo',key:'Tonalidad',bars:'Compases',length:'Duración',notes:'notas',
+    tempo:'Tempo',key:'Tonalidad',bars:'Compases',length:'Duración',notes:'notas',major:'mayor',minor:'menor',myMelody:'Mi melodía',drums:'Batería',
     songVol:'Volumen de la canción',mineVol:'Volumen de tu melodía',muteOrig:'Quitar la melodía que ya tenía la canción',
     play:'Reproducir',pause:'Pausa',stop:'Stop',playHere:'Desde lo que ves',select:'Seleccionar',semiUp:'Semitono',semiDown:'Semitono',octUp:'Octava',octDown:'Octava',dup:'Duplicar',del:'Borrar',unsel:'Quitar selección',selCount:'seleccionadas',selNone:'Ninguna nota seleccionada',loading:'Cargando sonidos…',ready:'Sonidos listos',
     meloTitle:'Tu melodía',meloHint:'Dibujá con el lápiz sobre la canción (tocá una nota para borrarla). Con ⬚ Seleccionar arrastrá un recuadro para elegir varias notas y después movelas, duplicalas, transportalas o borralas (también con el teclado: flechas, Supr, Ctrl+A, Ctrl+C / Ctrl+V). Tocá la regla de acordes para elegir desde dónde suena.',
@@ -31,7 +31,7 @@ const TX={
     emptyTitle:'Пока нет ни одной песни',emptyText:'Закончите песню в Композиторе, в «Собрать песню» или в Джеме и нажмите «🎤 Закончить в «Мелодике»». Песня придёт сюда целиком, одной дорожкой, чтобы нарисовать к ней мелодию.',
     goCompositor:'В Композитор',goJam:'В Джем',
     songTitle:'Ваша песня',from_compositor:'из Композитора',from_cancion:'из «Собрать песню»',from_jam:'из Джема',
-    tempo:'Темп',key:'Тональность',bars:'Такты',length:'Длительность',notes:'нот',
+    tempo:'Темп',key:'Тональность',bars:'Такты',length:'Длительность',notes:'нот',major:'мажор',minor:'минор',myMelody:'Моя мелодия',drums:'Ударные',
     songVol:'Громкость песни',mineVol:'Громкость вашей мелодии',muteOrig:'Убрать мелодию, которая уже была в песне',
     play:'Играть',pause:'Пауза',stop:'Стоп',playHere:'С видимого места',select:'Выделить',semiUp:'Полутон',semiDown:'Полутон',octUp:'Октава',octDown:'Октава',dup:'Дублировать',del:'Удалить',unsel:'Снять выделение',selCount:'выделено',selNone:'Ничего не выделено',loading:'Загружаю звуки…',ready:'Звуки готовы',
     meloTitle:'Ваша мелодия',meloHint:'Рисуйте карандашом поверх песни (нажмите на ноту, чтобы стереть). Инструментом ⬚ Выделить обведите рамкой несколько нот и затем двигайте, дублируйте, транспонируйте или удаляйте их (также с клавиатуры: стрелки, Del, Ctrl+A, Ctrl+C / Ctrl+V). Нажмите на линейку аккордов, чтобы выбрать, откуда играть.',
@@ -39,9 +39,54 @@ const TX={
     pen:'Карандаш',erase:'Ластик',move:'Двигать',undo:'Отменить',clear:'Стереть мою мелодию',copyOrig:'Скопировать мелодию песни',clearQ:'Стереть всю вашу мелодию?',
     lgMine:'ваша мелодия',lgOrig:'мелодия, которая была в песне',lgAcc:'аккомпанемент',barTxt:'Такты',
     saveTitle:'Сохранить готовую песню',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'Скачать',rendering:'Свожу…',encoding:'Кодирую MP3…',
-    footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере'}
+    footer:'Сделано для Луиса Фадера · всё создаётся прямо в браузере'},
+  en:{appName:'Melódico',subtitle:'Your song is ready: now add the melody',back:'← Composer',
+    emptyTitle:'There is no song yet',emptyText:'Finish a song in the Composer, in «Build the song» or in the Jam and tap «🎤 Finish in Melódico». The whole song arrives here as a single track so you can draw its melody.',
+    goCompositor:'Go to the Composer',goJam:'Go to the Jam',
+    songTitle:'Your song',from_compositor:'from the Composer',from_cancion:'from «Build the song»',from_jam:'from the Jam',
+    tempo:'Tempo',key:'Key',bars:'Bars',length:'Length',notes:'notes',major:'major',minor:'minor',
+    songVol:'Song volume',mineVol:'Your melody volume',muteOrig:'Remove the melody the song already had',
+    play:'Play',pause:'Pause',stop:'Stop',playHere:'From what you see',select:'Select',semiUp:'Semitone',semiDown:'Semitone',octUp:'Octave',octDown:'Octave',dup:'Duplicate',del:'Delete',unsel:'Clear selection',selCount:'selected',selNone:'No notes selected',
+    loading:'Loading sounds…',ready:'Sounds ready',
+    meloTitle:'Your melody',meloHint:'Draw with the pencil over the song (tap a note to erase it). With ⬚ Select drag a box to pick several notes, then move, duplicate, transpose or delete them (also with the keyboard: arrows, Del, Ctrl+A, Ctrl+C / Ctrl+V). Tap the chord ruler to choose where playback starts.',
+    dLen:'Note length',lens:['1/16 (sixteenth)','1/8 (eighth)','1/4 (quarter)','1/2 (half)','1 (whole)'],instrument:'Instrument',
+    pen:'Pencil',erase:'Eraser',move:'Move',undo:'Undo',clear:'Erase my melody',copyOrig:'Copy the song’s melody',clearQ:'Erase your whole melody?',
+    lgMine:'your melody',lgOrig:'melody the song already had',lgAcc:'accompaniment',barTxt:'Bars',
+    saveTitle:'Save the finished song',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'Download',rendering:'Mixing…',encoding:'Encoding MP3…',myMelody:'My melody',drums:'Drums',
+    footer:'Made for Luis Fader · everything is created in your browser'},
+  tr:{appName:'Melódico',subtitle:'Şarkın hazır: şimdi melodisini ekle',back:'← Besteci',
+    emptyTitle:'Henüz bir şarkı yok',emptyText:'Bestecide, «Şarkıyı kur» bölümünde ya da Jam’de bir şarkıyı bitir ve «🎤 Melódico’da bitir» düğmesine dokun. Şarkının tamamı tek bir kanal olarak buraya gelir, sen de melodisini çizersin.',
+    goCompositor:'Besteciye git',goJam:'Jam’e git',
+    songTitle:'Şarkın',from_compositor:'Besteciden',from_cancion:'«Şarkıyı kur» bölümünden',from_jam:'Jam’den',
+    tempo:'Tempo',key:'Ton',bars:'Ölçü',length:'Süre',notes:'nota',major:'majör',minor:'minör',
+    songVol:'Şarkının ses düzeyi',mineVol:'Melodinin ses düzeyi',muteOrig:'Şarkıda zaten olan melodiyi kaldır',
+    play:'Çal',pause:'Duraklat',stop:'Durdur',playHere:'Gördüğün yerden',select:'Seç',semiUp:'Yarım ses',semiDown:'Yarım ses',octUp:'Oktav',octDown:'Oktav',dup:'Çoğalt',del:'Sil',unsel:'Seçimi kaldır',selCount:'seçili',selNone:'Seçili nota yok',
+    loading:'Sesler yükleniyor…',ready:'Sesler hazır',
+    meloTitle:'Senin melodin',meloHint:'Şarkının üzerine kalemle çiz (silmek için notaya dokun). ⬚ Seç ile bir kutu çizerek birkaç nota seç; sonra onları taşı, çoğalt, transpoze et ya da sil (klavyeyle de olur: oklar, Del, Ctrl+A, Ctrl+C / Ctrl+V). Çalmanın nereden başlayacağını seçmek için akor cetveline dokun.',
+    dLen:'Nota süresi',lens:['1/16 (onaltılık)','1/8 (sekizlik)','1/4 (dörtlük)','1/2 (ikilik)','1 (birlik)'],instrument:'Enstrüman',
+    pen:'Kalem',erase:'Silgi',move:'Taşı',undo:'Geri al',clear:'Melodimi sil',copyOrig:'Şarkının melodisini kopyala',clearQ:'Tüm melodin silinsin mi?',
+    lgMine:'senin melodin',lgOrig:'şarkıda olan melodi',lgAcc:'eşlik',barTxt:'Ölçü',
+    saveTitle:'Bitmiş şarkıyı kaydet',mp3:'MP3',wav:'WAV',midi:'MIDI',download:'İndir',rendering:'Miksleniyor…',encoding:'MP3 kodlanıyor…',myMelody:'Benim melodim',drums:'Davul',
+    footer:'Luis Fader için yapıldı · her şey tarayıcında oluşturulur'}
 };
-const T=k=>(TX[LANG]||TX.es)[k]??k;
+const T=k=>(TX[LANG]||TX.es)[k]??(TX.es[k]??k);
+const INST_X={
+  en:{'Piano':'Piano','Piano eléctrico':'Electric piano','Órgano':'Organ','Cuerdas':'Strings','Colchón (pad)':'Pad','Pad oscuro':'Dark pad','Sinte lead':'Synth lead','Lead cuadrado':'Square lead','Pluck':'Pluck',
+    'Guitarra criolla':'Nylon guitar','Guitarra acústica':'Acoustic guitar','Guitarra limpia':'Clean electric guitar','Guitarra distorsionada':'Distorted guitar','Clavinet':'Clavinet','Metales':'Brass',
+    'Bandoneón':'Bandoneon','Flauta':'Flute','Saxo':'Sax','Violín':'Violin','Balalaika':'Balalaika','Flauta dulce':'Recorder','Salterio':'Dulcimer','Clavecín':'Harpsichord','Guitarra portuguesa':'Portuguese guitar',
+    'Quena':'Quena','Bağlama (saz)':'Bağlama (saz)','Charango':'Charango','Campanas':'Bells','Caja de música':'Music box','Marimba':'Marimba','Trompeta':'Trumpet','Trombón':'Trombone','Acordeón / bayán':'Accordion',
+    'Violonchelo':'Cello','Arpa':'Harp','Coro':'Choir','Flauta de pan / zampoña':'Pan flute','Silbato irlandés':'Tin whistle','Gaita':'Bagpipe','Violín folk':'Fiddle','Armónica':'Harmonica',
+    'Vibráfono':'Vibraphone','Clarinete':'Clarinet','Oboe':'Oboe'},
+  tr:{'Piano':'Piyano','Piano eléctrico':'Elektrikli piyano','Órgano':'Org','Cuerdas':'Yaylılar','Colchón (pad)':'Pad','Pad oscuro':'Karanlık pad','Sinte lead':'Synth lead','Lead cuadrado':'Kare dalga lead','Pluck':'Pluck',
+    'Guitarra criolla':'Klasik gitar','Guitarra acústica':'Akustik gitar','Guitarra limpia':'Temiz elektro gitar','Guitarra distorsionada':'Distorsiyonlu gitar','Clavinet':'Clavinet','Metales':'Nefesliler',
+    'Bandoneón':'Bandoneon','Flauta':'Flüt','Saxo':'Saksafon','Violín':'Keman','Balalaika':'Balalayka','Flauta dulce':'Blok flüt','Salterio':'Kanun (psalteryum)','Clavecín':'Klavsen','Guitarra portuguesa':'Portekiz gitarı',
+    'Quena':'Quena','Bağlama (saz)':'Bağlama (saz)','Charango':'Charango','Campanas':'Çanlar','Caja de música':'Müzik kutusu','Marimba':'Marimba','Trompeta':'Trompet','Trombón':'Trombon','Acordeón / bayán':'Akordeon',
+    'Violonchelo':'Viyolonsel','Arpa':'Arp','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü','Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka',
+    'Vibráfono':'Vibrafon','Clarinete':'Klarnet','Oboe':'Obua'}
+};
+function instLabel(k){const a=INST_NAMES[k]||[k,k];if(LANG==='ru')return a[1];if(INST_X[LANG])return INST_X[LANG][a[0]]||a[0];return a[0];}
+const NOTE_X={en:['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B']};
+const keyNames=()=>NOTE_X[LANG]||KEY_NAMES[LANG]||KEY_NAMES.es;
 
 /* ---------------------- estado ---------------------- */
 function loadState(){
@@ -55,6 +100,8 @@ function loadState(){
   return st;
 }
 let M=loadState();
+if(M&&M.pkg.lang&&TX[M.pkg.lang]&&!M.langSet){LANG=M.pkg.lang;}
+try{const d=new URLSearchParams(location.search).get('dil');if(d&&TX[d])LANG=d;}catch(e){}
 function save(){try{localStorage.setItem(MKEY,JSON.stringify(M));}catch(e){}}
 const sp=()=>60/M.pkg.bpm/4;
 const steps=()=>bars()*16;
@@ -76,14 +123,14 @@ function renderSel(){
   document.querySelectorAll('#selBar [data-sel]').forEach(b=>b.disabled=!SEL.size);
 }
 function render(){
-  const P=M.pkg,mode=P.mode==='minor'?(LANG==='ru'?'минор':'menor'):(LANG==='ru'?'мажор':'mayor');
+  const P=M.pkg,mode=T(P.mode==='minor'?'minor':'major');
   const secs=Math.round(P.len),mm=Math.floor(secs/60),ss=String(secs%60).padStart(2,'0');
   $('mInfo').innerHTML=`<span>🎵 <b>${P.title||''}</b> · ${T('from_'+P.from)||''}</span><span>${T('tempo')}: <b>${P.bpm} BPM</b></span>
-    <span>${T('key')}: <b>${KEY_NAMES[LANG][P.key]} ${mode}</b></span><span>${T('bars')}: <b>${bars()}</b></span><span>${T('length')}: <b>${mm}:${ss}</b></span>
+    <span>${T('key')}: <b>${keyNames()[P.key]} ${mode}</b></span><span>${T('bars')}: <b>${bars()}</b></span><span>${T('length')}: <b>${mm}:${ss}</b></span>
     <span>✏️ <b>${M.mine.notes.length}</b> ${T('notes')}</span>`;
   $('songVol').value=M.songVol;$('mineVol').value=M.mineVol;$('muteOrig').checked=M.muteOrig;
   $('mLen').innerHTML=[1,2,4,8,16].map((v,i)=>`<option value="${v}"${v===M.mine.len?' selected':''}>${T('lens')[i]}</option>`).join('');
-  $('mInst').innerHTML=MELODIC.map(k=>`<option value="${k}"${k===M.mine.inst?' selected':''}>${(INST_NAMES[k]||[k,k])[LANG==='ru'?1:0]}</option>`).join('');
+  $('mInst').innerHTML=MELODIC.map(k=>`<option value="${k}"${k===M.mine.inst?' selected':''}>${instLabel(k)}</option>`).join('');
   document.querySelectorAll('.dtool').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
   $('mGrid').style.touchAction=tool==='move'?'pan-x pan-y':'none';
   $('mUndo').disabled=!undo.length;
@@ -94,7 +141,7 @@ function render(){
 
 /* ---------------------- dibujo ---------------------- */
 const BLACK=new Set([1,3,6,8,10]);
-function noteName(p){return KEY_NAMES[LANG][p%12]+(Math.floor(p/12)-1);}
+function noteName(p){return keyNames()[p%12]+(Math.floor(p/12)-1);}
 function sizeCanvas(c,w,h){const d=window.devicePixelRatio||1;if(c.width!==w*d||c.height!==h*d){c.width=w*d;c.height=h*d;c.style.width=w+'px';c.style.height=h+'px';}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);return x;}
 function draw(head){
   const rows=G.HI-G.LO+1,W=steps()*G.STEP,H=rows*G.ROW,P=M.pkg,stepSec=sp();
@@ -303,7 +350,7 @@ function buildMidiM(){
     for(const e of list){const note=drum?GM_DRUM[e.k]:e.p;if(note==null)continue;const on=Math.max(0,Math.round(e.t*TPS));
       const dur=drum?60:Math.max(10,Math.round(e.d*TPS));const vel=Math.max(1,Math.min(127,Math.round(e.v*(e.g||.8)*120)+8));
       out.push({tick:on,ord:2,data:[0x90|c,note,vel]});out.push({tick:on+dur,ord:1,data:[0x80|c,note,0]});}
-    const nm=key==='__drums'?'Batería':key==='__mine'?(LANG==='ru'?'Моя мелодия':'Mi melodía'):(INST_NAMES[key]||[key,key])[LANG==='ru'?1:0];
+    const nm=key==='__drums'?T('drums'):key==='__mine'?T('myMelody'):instLabel(key);
     tracks.push(midiTrack(out,nm));
   }
   const head=[0x4D,0x54,0x68,0x64,0,0,0,6,0,1,0,tracks.length,(TPQ>>8)&255,TPQ&255];
@@ -312,8 +359,8 @@ function buildMidiM(){
 
 /* ---------------------- eventos ---------------------- */
 function init(){
-  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang;
-    try{const s=JSON.parse(localStorage.getItem('lfgc_state'))||{};s.lang=LANG;localStorage.setItem('lfgc_state',JSON.stringify(s));}catch(e){}applyLang();}));
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang;if(M){M.pkg.lang=LANG;save();}
+    if(LANG==='es'||LANG==='ru')try{const s=JSON.parse(localStorage.getItem('lfgc_state'))||{};s.lang=LANG;localStorage.setItem('lfgc_state',JSON.stringify(s));}catch(e){}applyLang();}));
   if(!M){$('emptyCard').hidden=false;applyLang();return;}
   for(const id of ['songCard','meloCard','saveCard'])$(id).hidden=false;
   const g=$('mGrid');
