@@ -235,7 +235,7 @@ const JI18N={
 /* ------------------------- estado ------------------------- */
 const LETTERS='ABCDEFGH';
 /* Jam temático (jam.html?tema=…): limita los estilos y guarda su propia sesión */
-const THEME_ID=(()=>{try{const t=new URLSearchParams(location.search).get('tema');return t&&JAM_THEMES[t]&&!JAM_THEMES[t].url?t:'classic';}catch(e){return 'classic';}})();
+const THEME_ID=(()=>{try{const t=new URLSearchParams(location.search).get('tema');return t&&JAM_THEMES[t]?t:'classic';}catch(e){return 'classic';}})();
 const THEME=JAM_THEMES[THEME_ID];
 const THEME_IDS=themeStyleIds(THEME);
 const inTheme=id=>!THEME_IDS||THEME_IDS.includes(id);

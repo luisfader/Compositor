@@ -30,16 +30,6 @@ Los temas se definen en `jamthemes.js`.
 El Jam de Anatolia también está **en turco** (botón TR) con una guía rápida: `jam.html?tema=anatolia&dil=tr`.
 El Jam de **Música turca** junta el rock, nu metal y rap de Anatolia con el **pop turco** (Tarkın, Bengi, Sezer Aksoy, Mustafa Sandık, Hadiye…) y el **arabesk** (Orhan Gencebey, Müslim Gürsoy…); meNgo tiene variantes de sus primeros tiempos (nu metal con rap y bağlama, türkü metal), de Eurovisión, la balada de 2012 y el acústico y el rock de 2014, con el mismo dibujo de la chica con el bağlama, en **español, inglés**, ruso y turco: `jam.html?tema=turca` (español), `jam.html?tema=turca&dil=en` (inglés).
 
-### Jam de Luis Fader (`luis.html`)
-Página aparte con **el estilo de Luis Fader**: el material sale de sus propios MIDIs (2002–2014, 25 discos, 293 canciones),
-convertidos en **2455 loops de 4 compases**: batería, épico (timbales y taikos), bajo, guitarras y acordes, cuerdas/coros/colchones, melodías y arpegios.
-- Cada loop lleva el nombre de su canción y de su disco; se pueden filtrar por disco.
-- **🎼 Sección de Luis** pone un pedazo de una canción con todas sus pistas, tal cual. **🪄 Completar** y **🎲 Sorpresa** mezclan canciones.
-- La pista marcada con 👑 manda la armonía; las demás se adaptan a sus acordes moviendo las notas por la escala, así una melodía de una canción encaja sobre la base de otra. En «Armonía» se pueden elegir los acordes de cualquiera de sus canciones.
-- Partes A–H, canción, exportación en MP3, WAV y MIDI (el MIDI lleva los instrumentos General MIDI originales), y paso a Melódico o al Estudio de voz.
-- Suena por defecto con el banco **Estilo XG**, como sus MIDIs. Idiomas: español, ruso, inglés, italiano y turco.
-- Los loops están en `luisdata.js`, generados con `tools/luis_extract.py` (`python3 tools/luis_extract.py <carpeta Midis> luisdata.js`).
-
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,
 sincopada, lírica, rápida, grave y aguda. Con 🎲 se crea otra versión del mismo tipo (sin límite).
