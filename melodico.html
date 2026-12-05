@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#120e19">
 <link rel="icon" href="assets/logo-compositor.png">
 <link rel="stylesheet" href="styles.css?v=20261205m">
-<link rel="stylesheet" href="melodico.css?v=20261205m">
+<link rel="stylesheet" href="melodico.css?v=20261205m-rosa">
 <script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
 </head>
 <body>
@@ -33,25 +33,30 @@
 </header>
 
 <main>
-  <section class="card" id="emptyCard" hidden>
-    <h2><b>🎤</b><span data-i="emptyTitle"></span></h2>
-    <p data-i="emptyText"></p>
-    <div class="btnRow">
-      <a class="primary linkBtn" href="index.html" data-i="goCompositor"></a>
-      <a class="ghost linkBtn" href="jam.html" data-i="goJam"></a>
-    </div>
-  </section>
+  <div class="intro mIntro">
+    <div>
+      <section class="card" id="emptyCard" hidden>
+        <h2><b>🎤</b><span data-i="emptyTitle"></span></h2>
+        <p data-i="emptyText"></p>
+        <div class="btnRow">
+          <a class="primary linkBtn" href="index.html" data-i="goCompositor"></a>
+          <a class="ghost linkBtn" href="jam.html" data-i="goJam"></a>
+        </div>
+      </section>
 
-  <section class="card" id="songCard" hidden>
-    <h2><b>1</b><span data-i="songTitle"></span></h2>
-    <div class="mInfo" id="mInfo"></div>
-    <div class="mMix">
-      <label><span data-i="songVol"></span><input type="range" id="songVol" min="0" max="1.2" step="0.01"></label>
-      <label><span data-i="mineVol"></span><input type="range" id="mineVol" min="0" max="1.5" step="0.01"></label>
-      <label class="check"><input type="checkbox" id="muteOrig"> <span data-i="muteOrig"></span></label>
+      <section class="card" id="songCard" hidden>
+        <h2><b>1</b><span data-i="songTitle"></span></h2>
+        <div class="mInfo" id="mInfo"></div>
+        <div class="mMix">
+          <label><span data-i="songVol"></span><input type="range" id="songVol" min="0" max="1.2" step="0.01"></label>
+          <label><span data-i="mineVol"></span><input type="range" id="mineVol" min="0" max="1.5" step="0.01"></label>
+          <label class="check"><input type="checkbox" id="muteOrig"> <span data-i="muteOrig"></span></label>
+        </div>
+        <span class="soundStatus" id="mStatus"></span>
+      </section>
     </div>
-    <span class="soundStatus" id="mStatus"></span>
-  </section>
+    <img class="intro-art" src="assets/rosa-falda-larga.webp" alt="" width="1050" height="700">
+  </div>
 
   <section class="card drawCard" id="meloCard" hidden>
     <h2><b>2</b><span data-i="meloTitle"></span></h2>
