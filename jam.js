@@ -223,7 +223,7 @@ const TRN={'Batería':'Davul','Percusión':'Perküsyon','Bajo':'Bas','Acordes':'
   'Guitarra distorsionada':'Distorsiyonlu gitar','Metales':'Nefesliler','Bandoneón':'Bandoneon','Flauta':'Flüt','Saxo':'Saksafon','Violín':'Keman',
   'Flauta dulce':'Blok flüt','Salterio':'Kanun (psalteryum)','Clavecín':'Klavsen','Guitarra portuguesa':'Portekiz gitarı','Campanas':'Çanlar','Caja de música':'Müzik kutusu',
   'Bajo eléctrico':'Elektro bas','Bajo con púa':'Penayla bas','Bajo sintetizado':'Synth bas','Bajo 808':'808 bas','Contrabajo':'Kontrbas','Trompeta':'Trompet',
-  'Trombón':'Trombon','Acordeón / bayán':'Akordeon','Violonchelo':'Viyolonsel','Arpa':'Arp','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü',
+  'Trombón':'Trombon','Acordeón / bayán':'Akordeon','Violonchelo':'Viyolonsel','Arpa':'Arp','Arpa celta':'Kelt arpı','Gusli':'Gusli','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü',
   'Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka','Vibráfono':'Vibrafon','Clarinete':'Klarnet','Obue':'Obua','Oboe':'Obua','Tuba':'Tuba','Bajo slap':'Slap bas','Bajo fretless':'Perdesiz bas',
   'Sintetizada':'Sentezlenmiş','Acústica':'Akustik','Acústica suave':'Yumuşak akustik','LinnDrum (años 80)':'LinnDrum (80’ler)','Electrónica':'Elektronik',
   'Electrónica dura':'Sert elektronik','KPR-77 (analógica)':'KPR-77 (analog)','FM (sintética)':'FM (sentetik)','Estilo XG estándar':'XG standart','Estilo XG sala':'XG oda',

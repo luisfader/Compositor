@@ -78,6 +78,13 @@ const STYLES = [
     bass:{inst:'synthBass',pat:[[0,6,'R'],[6,2,'R'],[8,6,'R'],[14,2,'5']]},
     mel:{inst:'flute',density:.45,oct:72,min:2,scale:'harmonic',legato:1}},
 
+  { id:'etnorock', es:'Etno-rock ruso', ru:'Русский этно-рок', icon:'🪶', bpm:112, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'acoustic-kit', trackVol:{comp:.8},
+    progs:[['i','VII','VI','VII'],['i','III','VII','i'],['i','iv','VII','i'],['VI','VII','i','i'],['i','v','VI','VII'],['i','VII','i','v']],
+    drums:{K:'x..x..x.x.......',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.',P:'..x...x...x...x.',T:'..............xx'}, fill:true, crash:true,
+    comp:{type:'arp',inst:'celticHarp',grid:2,seq:[0,1,2,3,2,1,2,1]},
+    bass:{inst:'cello',pat:[[0,4,'R'],[4,2,'5'],[6,2,'R'],[8,4,'R'],[12,2,'5'],[14,2,'8']]},
+    mel:{inst:'flute',density:.55,oct:74,min:2,scale:'dorian',legato:.95}},
+
   { id:'rockruso', es:'Rock ruso', ru:'Русский рок', icon:'⭐', bpm:136, mode:'minor', flavor:'triad', kit:'acoustic', sampleKit:'LINN',
     progs:[['i','VI','III','VII'],['i','VII','VI','VII'],['i','iv','VII','III'],['i','III','VII','VI'],['i','i','VI','VII']],
     drums:{K:'x.......x.x.....',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'}, drumVol:1.4, fill:true, crash:true,
@@ -294,7 +301,7 @@ const MARKOV = {
 
 /* ---------- Instrumentos (síntesis Web Audio) ---------- */
 const MELODIC = ['piano','epiano','organ','strings','pad','darkPad','choir','synthLead','squareLead','pluck',
-  'nylon','steel','portGuitar','saz','charango','cleanGuitar','distGuitar','harp','balalaika','harpsichord','dulcimer','clav','brass','trumpet','trombone','sax','clarinet','oboe','recorder',
+  'nylon','steel','portGuitar','saz','charango','cleanGuitar','distGuitar','harp','celticHarp','gusli','balalaika','harpsichord','dulcimer','clav','brass','trumpet','trombone','sax','clarinet','oboe','recorder',
   'flute','quena','panFlute','whistle','bagpipe','bandoneon','accordion','harmonica','violin','fiddle','cello',
   'bell','musicBox','marimba','vibraphone'];
 const BASSES = ['fingerBass','pickBass','slapBass','fretless','upright','cello','tuba','synthBass','bass808'];
@@ -309,7 +316,7 @@ const INST_NAMES = {
   fingerBass:['Bajo eléctrico','Бас-гитара'], pickBass:['Bajo con púa','Бас медиатором'], synthBass:['Bajo sintetizado','Синт-бас'],
   bass808:['Bajo 808','Бас 808'], upright:['Contrabajo','Контрабас'],
   trumpet:['Trompeta','Труба'], trombone:['Trombón','Тромбон'], accordion:['Acordeón / bayán','Аккордеон / баян'], cello:['Violonchelo','Виолончель'],
-  harp:['Arpa','Арфа'], choir:['Coro','Хор'], panFlute:['Flauta de pan / zampoña','Флейта Пана'], whistle:['Silbato irlandés','Вистл'],
+  harp:['Arpa','Арфа'], celticHarp:['Arpa celta','Кельтская арфа'], gusli:['Gusli','Гусли'], choir:['Coro','Хор'], panFlute:['Flauta de pan / zampoña','Флейта Пана'], whistle:['Silbato irlandés','Вистл'],
   bagpipe:['Gaita','Волынка'], fiddle:['Violín folk','Народная скрипка'], harmonica:['Armónica','Губная гармошка'], vibraphone:['Vibráfono','Вибрафон'],
   clarinet:['Clarinete','Кларнет'], oboe:['Oboe','Гобой'], tuba:['Tuba','Туба'], slapBass:['Bajo slap','Слэп-бас'], fretless:['Bajo fretless','Безладовый бас'],
   drums:['Batería','Ударные']

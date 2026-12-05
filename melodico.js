@@ -75,13 +75,13 @@ const INST_X={
     'Guitarra criolla':'Nylon guitar','Guitarra acústica':'Acoustic guitar','Guitarra limpia':'Clean electric guitar','Guitarra distorsionada':'Distorted guitar','Clavinet':'Clavinet','Metales':'Brass',
     'Bandoneón':'Bandoneon','Flauta':'Flute','Saxo':'Sax','Violín':'Violin','Balalaika':'Balalaika','Flauta dulce':'Recorder','Salterio':'Dulcimer','Clavecín':'Harpsichord','Guitarra portuguesa':'Portuguese guitar',
     'Quena':'Quena','Bağlama (saz)':'Bağlama (saz)','Charango':'Charango','Campanas':'Bells','Caja de música':'Music box','Marimba':'Marimba','Trompeta':'Trumpet','Trombón':'Trombone','Acordeón / bayán':'Accordion',
-    'Violonchelo':'Cello','Arpa':'Harp','Coro':'Choir','Flauta de pan / zampoña':'Pan flute','Silbato irlandés':'Tin whistle','Gaita':'Bagpipe','Violín folk':'Fiddle','Armónica':'Harmonica',
+    'Violonchelo':'Cello','Arpa':'Harp','Arpa celta':'Celtic harp','Gusli':'Gusli','Coro':'Choir','Flauta de pan / zampoña':'Pan flute','Silbato irlandés':'Tin whistle','Gaita':'Bagpipe','Violín folk':'Fiddle','Armónica':'Harmonica',
     'Vibráfono':'Vibraphone','Clarinete':'Clarinet','Oboe':'Oboe'},
   tr:{'Piano':'Piyano','Piano eléctrico':'Elektrikli piyano','Órgano':'Org','Cuerdas':'Yaylılar','Colchón (pad)':'Pad','Pad oscuro':'Karanlık pad','Sinte lead':'Synth lead','Lead cuadrado':'Kare dalga lead','Pluck':'Pluck',
     'Guitarra criolla':'Klasik gitar','Guitarra acústica':'Akustik gitar','Guitarra limpia':'Temiz elektro gitar','Guitarra distorsionada':'Distorsiyonlu gitar','Clavinet':'Clavinet','Metales':'Nefesliler',
     'Bandoneón':'Bandoneon','Flauta':'Flüt','Saxo':'Saksafon','Violín':'Keman','Balalaika':'Balalayka','Flauta dulce':'Blok flüt','Salterio':'Kanun (psalteryum)','Clavecín':'Klavsen','Guitarra portuguesa':'Portekiz gitarı',
     'Quena':'Quena','Bağlama (saz)':'Bağlama (saz)','Charango':'Charango','Campanas':'Çanlar','Caja de música':'Müzik kutusu','Marimba':'Marimba','Trompeta':'Trompet','Trombón':'Trombon','Acordeón / bayán':'Akordeon',
-    'Violonchelo':'Viyolonsel','Arpa':'Arp','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü','Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka',
+    'Violonchelo':'Viyolonsel','Arpa':'Arp','Arpa celta':'Kelt arpı','Gusli':'Gusli','Coro':'Koro','Flauta de pan / zampoña':'Pan flütü','Silbato irlandés':'İrlanda düdüğü','Gaita':'Gayda','Violín folk':'Halk kemanı','Armónica':'Mızıka',
     'Vibráfono':'Vibrafon','Clarinete':'Klarnet','Oboe':'Obua'}
 };
 function instLabel(k){const a=INST_NAMES[k]||[k,k];if(LANG==='ru')return a[1];if(INST_X[LANG])return INST_X[LANG][a[0]]||a[0];return a[0];}

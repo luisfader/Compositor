@@ -108,6 +108,13 @@ const VARIANTS={
     {n:'Лина · «Игра с пламенем»',ref:'dance-rock de los 90, bombo en negras',o:{bpm:118,kit:'electro',sampleKit:'Techno',drums:{K:'x...x...x...x...',C:'....x.......x...',O:'..x...x...x...x.',P:'x.xxx.xxx.xxx.xx'},comp:{type:'block',inst:'pluck',hits:VHT.off,legato:.6},mel:{inst:'synthLead',scale:'harmonic',density:.55},bass:{pat:VBS.oct8},melType:5}},
     {n:'Лина · «Снег на снегу»',ref:'balada fría de piano y cuerdas',o:{bpm:72,drums:VDR.half,comp:{type:'arp',inst:'piano',grid:2,seq:[0,1,2,3,2,1,2,1]},mel:{inst:'strings',density:.35,scale:'harmonic'},bass:{inst:'cello',pat:VBS.long},melType:8}},
   ],
+  etnorock:[
+    {n:'Жернова',ref:'folk-rock de cuento: arpa celta, flauta y violonchelo'},
+    {n:'Жернова · баллада',ref:'balada en 6/8 de arpa celta y voz de flauta',o:{bpm:84,tri:true,drums:{K:'x.....x.....',R:'...x.....x..',T:'..........xx'},drumVol:.6,comp:{type:'strum',inst:'celticHarp',hits:VTRI(.9,.55,.7),legato:.95},bass:{pat:VBS.long},melType:8}},
+    {n:'Сирин',ref:'folk metal ruso: guitarras pesadas, flauta y coros paganos',o:{bpm:132,drums:{K:'x.x.x.x.x.x.x.x.',S:'....X.......X...',H:'x.x.x.x.x.x.x.x.'},adapt16:true,comp:{type:'power',inst:'distGuitar',hits:VHT.eighth,legato:.85},bass:{inst:'pickBass',pat:VBS.root8},mel:{inst:'flute',density:.65}}},
+    {n:'Сирин · гусли',ref:'rito pagano: gusli, coro y tambores',o:{bpm:96,drums:{K:'x.......x.......',T:'x...x...x..xx...',M:'......x.......x.'},comp:{type:'arp',inst:'gusli',grid:2,seq:[0,2,1,3,2,1,3,2]},bass:{inst:'cello',pat:VBS.long},mel:{inst:'choir',density:.4},melType:8}},
+    {n:'Рябиновый мост',ref:'folk-rock de taberna: violín, acordeón y guitarra',o:{bpm:120,comp:{type:'strum',inst:'steel',hits:VHT.eighth,legato:.85},mel:{inst:'fiddle',density:.65},bass:{inst:'pickBass'},melType:9}},
+  ],
   rockruso:[
     {n:'Фото',ref:'post-punk ruso de los 80: bajo melódico, guitarra limpia'},
     {n:'Гражданская защита',ref:'punk siberiano crudo y rápido',o:{bpm:170,drums:VDR.punk,adapt16:true,mel:{inst:'distGuitar',density:.45},sampleKit:'acoustic-kit'}},

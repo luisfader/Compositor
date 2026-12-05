@@ -410,7 +410,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch','rockmist'].includes(baseId(st.id))&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch','rockmist','etnorock'].includes(baseId(st.id))&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);
@@ -647,13 +647,13 @@ function kitInfo(kit){
 const SAMPLES={},DRUMSAMP={};            // buffers ya decodificados
 const _loading={};
 /* instrumentos que usan las grabaciones de otro */
-const SAMPLE_ALIAS={saz:'steel',saz:'steel',portGuitar:'steel',quena:'flute',charango:'steel'};
+const SAMPLE_ALIAS={celticHarp:'harp',gusli:'dulcimer',saz:'steel',portGuitar:'steel',quena:'flute',charango:'steel'};
 /* instrumentos que solo existen grabados: con qué sintetizador suenan hasta que cargan */
-const SYNTH_FALLBACK={trumpet:'brass',trombone:'brass',accordion:'bandoneon',cello:'violin',harp:'nylon',choir:'pad',panFlute:'flute',
+const SYNTH_FALLBACK={celticHarp:'nylon',gusli:'nylon',trumpet:'brass',trombone:'brass',accordion:'bandoneon',cello:'violin',harp:'nylon',choir:'pad',panFlute:'flute',
   whistle:'flute',bagpipe:'bandoneon',fiddle:'violin',harmonica:'bandoneon',vibraphone:'marimba',clarinet:'flute',oboe:'flute',
   tuba:'upright',slapBass:'fingerBass',fretless:'fingerBass',saz:'steel',portGuitar:'steel',quena:'flute',charango:'steel',recorder:'flute',dulcimer:'nylon',harpsichord:'clav'};
 /* programa General MIDI de cada instrumento (para exportar MIDI) */
-const GM_PROG={trumpet:56,trombone:57,accordion:21,cello:42,harp:46,choir:52,panFlute:75,whistle:78,bagpipe:109,fiddle:110,
+const GM_PROG={celticHarp:46,gusli:15,trumpet:56,trombone:57,accordion:21,cello:42,harp:46,choir:52,panFlute:75,whistle:78,bagpipe:109,fiddle:110,
   harmonica:22,vibraphone:11,clarinet:71,oboe:68,tuba:58,slapBass:36,fretless:35,balalaika:105,saz:105,portGuitar:25,quena:73,charango:24,recorder:74,dulcimer:15,harpsichord:6};
 const gmProgram=k=>GM_PROG[k]!=null?GM_PROG[k]:(INST[k]||INST.piano).gm;
 const synthDef=k=>INST[k]||INST[SYNTH_FALLBACK[k]]||INST.piano;
