@@ -10,7 +10,23 @@ const pick=(r,a)=>a[Math.floor(r()*a.length)];
 function wpick(r,items,w){let s=0;for(const x of w)s+=x;let v=r()*s;for(let i=0;i<items.length;i++){v-=w[i];if(v<=0)return items[i];}return items[items.length-1];}
 const newSeed=()=>Math.floor(Math.random()*2147483647);
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-const styleById=id=>STYLES.find(s=>s.id===id)||STYLES[0];
+/* un estilo puede llevar variante: 'tango~2' = Tango, variante 3 (ver variants.js) */
+const baseId=id=>String(id||'').split('~')[0];
+const varIdx=id=>{const k=String(id||'').split('~')[1];return k?+k:0;};
+const variantsOf=id=>(typeof VARIANTS!=='undefined'&&VARIANTS[baseId(id)])||[];
+const validStyle=id=>STYLES.some(s=>s.id===baseId(id));
+const _stCache={};
+function styleById(id){
+  if(_stCache[id])return _stCache[id];
+  const b=STYLES.find(s=>s.id===baseId(id))||STYLES[0];
+  const k=varIdx(id),v=variantsOf(b.id)[k];
+  if(!k||!v||!v.o)return b;
+  const o=v.o;
+  const st=Object.assign({},b,o,{id:b.id+'~'+k,base:b.id,variant:k,
+    mel:Object.assign({},b.mel,o.mel||{}),comp:o.comp?Object.assign({},b.comp,o.comp):b.comp,
+    bass:o.bass?Object.assign({},b.bass,o.bass):b.bass,drums:o.drums||b.drums});
+  return _stCache[id]=st;
+}
 
 /* --------------------------- teoría --------------------------- */
 const NOTE_NAMES=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
@@ -394,7 +410,7 @@ function genDrums(song,st,seed){
     }
     // variaciones
     if(st.jazzComp){for(let i=0;i<2;i++){const s=pick(r,[2,6,7,10,14,15]);out.push({t:bar*16+s+swingOff(s,st.swing),k:'S',v:.3*dv});}}
-    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch','rockmist'].includes(st.id)&&bar%2===1&&r()<.35)
+    if(!fillBar&&lanes.K&&['rock','rapmist','rapmist2','numetal','electrotango','reggaetonit','rocknacional','rockruso','chillstep','melodicdub','rockfin','rocknor','popsa','numisterio','volny3','volny4','predch','rockmist'].includes(baseId(st.id))&&bar%2===1&&r()<.35)
       out.push({t:bar*16+14+swingOff(14,st.swing),k:'K',v:.7*dv});
     if(fillBar){
       const f=Math.floor(r()*3);

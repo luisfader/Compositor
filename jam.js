@@ -202,7 +202,7 @@ function saveJam(){try{localStorage.setItem('lfgc_jam',JSON.stringify(J));}catch
 function loadJam(){
   try{
     const j=JSON.parse(localStorage.getItem('lfgc_jam'));
-    if(!j||j.v!==1||!STYLES.find(s=>s.id===j.style)||!j.parts||!j.parts.length)return null;
+    if(!j||j.v!==1||!validStyle(j.style)||!j.parts||!j.parts.length)return null;
     for(const c of CHANNELS){
       if(!j.seeds[c.id]||j.seeds[c.id].length!==LOOPS[c.id].length)j.seeds[c.id]=LOOPS[c.id].map(()=>newSeed());
       if(j.vol[c.id]==null)j.vol[c.id]=c.vol;

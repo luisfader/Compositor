@@ -13,6 +13,13 @@ Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro t
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
 
+## Variantes de cada estilo
+Cada estilo tiene **al menos 4 variantes** (155 en total). Cada una se inspira en un artista o en un par de canciones
+(por ejemplo, Rock nacional argentino: Soda Stereo, Ataque 77, Los Redondos, Divididos y Charly García): toma su clima,
+tempo, instrumentos y tipo de ritmo, pero **la música siempre se genera de cero; no se copia ninguna canción**.
+Se eligen debajo de la lista de estilos; en el menú «Estilo de esta pista» aparecen todas, agrupadas por estilo,
+y la Magia también elige variantes. Están en `variants.js`.
+
 ## Melodías
 Cada estilo tiene **12 tipos de melodía**: cantable, ascendente, descendente, en olas, arpegiada, gancho pegadizo, pregunta y respuesta,
 sincopada, lírica, rápida, grave y aguda. Con 🎲 se crea otra versión del mismo tipo (sin límite).

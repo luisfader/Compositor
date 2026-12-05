@@ -29,7 +29,7 @@ function defaultState(styleId,keep){
 function expandProg(p,bars){const out=[];for(let i=0;i<bars;i++)out.push(p[i%p.length]);return out;}
 function saveState(){try{localStorage.setItem('lfgc_state',JSON.stringify(S));}catch(e){}}
 function loadState(){
-  try{const s=JSON.parse(localStorage.getItem('lfgc_state'));if(s&&s.tracks&&s.prog&&STYLES.find(x=>x.id===s.style)){
+  try{const s=JSON.parse(localStorage.getItem('lfgc_state'));if(s&&s.tracks&&s.prog&&validStyle(s.style)){
     if(!s.bank)s.bank='real';
     if(!s.tracks.drums.kit)s.tracks.drums.kit=KIT_DEFAULT[styleById(s.style).kit]||'synth';
     for(const t of ['melody','comp'])if(!MELODIC.includes(s.tracks[t].inst))s.tracks[t].inst='piano';
@@ -65,16 +65,34 @@ $('theme').addEventListener('change',e=>{
 
 /* ------------------------- estilos ------------------------- */
 function renderStyles(){
-  $('styles').innerHTML=STYLES.map(st=>`<button type="button" class="style${st.id===S.style?' on':''}" data-id="${st.id}"><span class="si">${st.icon}</span><span>${styleName(st)}</span><small>${st.bpm}</small></button>`).join('');
+  renderVariants();
+  $('styles').innerHTML=STYLES.map(st=>`<button type="button" class="style${st.id===baseId(S.style)?' on':''}" data-id="${st.id}"><span class="si">${st.icon}</span><span>${styleName(st)}</span><small>${st.bpm}</small></button>`).join('');
 }
+/* variantes del estilo elegido: cada una inspirada en un artista o canción */
+function variantId(base,k){return k?base+'~'+k:base;}
+function renderVariants(){
+  const b=baseId(S.style),cur=varIdx(S.style),vs=variantsOf(b);
+  if(!vs.length){$('variants').innerHTML='';return;}
+  $('variants').innerHTML=`<div class="varHead"><b>${styleById(b).icon} ${styleName(styleById(b))}</b> · ${T('variants')}</div>
+    <div class="varList">${vs.map((v,k)=>`<button type="button" class="var${k===cur?' on':''}" data-v="${k}"><span class="vn">${k+1}. ${v.n}</span><small>${v.ref}</small></button>`).join('')}</div>
+    <p class="hint">${T('varHint')}</p>`;
+}
+$('variants').addEventListener('click',e=>{
+  const b=e.target.closest('.var');if(!b)return;
+  chooseStyle(variantId(baseId(S.style),+b.dataset.v));
+});
 $('styles').addEventListener('click',e=>{
   const b=e.target.closest('.style');if(!b)return;
-  const keep=S;S=defaultState(b.dataset.id,keep);for(const t of TRACKS)HIST[t]=[];
+  if(b.dataset.id===baseId(S.style)&&varIdx(S.style)===0)return;
+  chooseStyle(b.dataset.id);
+});
+function chooseStyle(id){
+  const keep=S;S=defaultState(id,keep);for(const t of TRACKS)HIST[t]=[];
   if(styleById(S.style).progs[0].length===12&&keep.bars%12!==0){S.bars=12;S.prog=expandProg(styleById(S.style).progs[0],12);}
   const um=keep.tracks.melody.user;
   if(um&&um.length){S.key=keep.key;S.mode=keep.mode;S.bars=keep.bars;S.prog=keep.prog.slice();S.tracks.melody.user=um;S.tracks.melody.inst=keep.tracks.melody.inst;}
   syncControls();regenerate();renderStyles();renderTracks();preloadSounds();
-});
+}
 
 /* -------------------- tonalidad y tempo -------------------- */
 function renderKey(){
@@ -166,9 +184,13 @@ $('randomProg').addEventListener('click',()=>{
 /* lista de todos los estilos para elegir el ritmo de una pista */
 function styleSelect(t){
   const cur=S.mix&&S.mix[t]||'';const main=styleById(S.style);
-  const opts=[`<option value=""${cur?'':' selected'}>${main.icon} ${styleName(main)} · ${T('mainStyle')}</option>`]
-    .concat([...STYLES].filter(x=>x.id!==S.style).sort((a,b)=>styleName(a).localeCompare(styleName(b),S.lang))
-      .map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>${x.icon} ${styleName(x)}</option>`));
+  const mv=variantsOf(S.style)[varIdx(S.style)];
+  const opts=[`<option value=""${cur?'':' selected'}>${main.icon} ${styleName(main)}${mv?' · '+mv.n:''} · ${T('mainStyle')}</option>`]
+    .concat([...STYLES].sort((a,b)=>styleName(a).localeCompare(styleName(b),S.lang)).map(x=>{
+      const vs=variantsOf(x.id);
+      if(!vs.length)return`<option value="${x.id}"${x.id===cur?' selected':''}>${x.icon} ${styleName(x)}</option>`;
+      return`<optgroup label="${x.icon} ${styleName(x)}">${vs.map((v,k)=>{const id=variantId(x.id,k);
+        return id===S.style?'':`<option value="${id}"${id===cur?' selected':''}>${v.n}</option>`;}).join('')}</optgroup>`;}));
   return`<select data-t="${t}" class="tstyle${cur?' mixed':''}">${opts.join('')}</select>`;
 }
 /* la pista toma el ritmo, el instrumento (y el tipo de melodía) del estilo elegido */
@@ -260,10 +282,12 @@ function undoTrack(t){
   S.tracks[t]=h.tr;S.mix=S.mix||{};if(h.mix)S.mix[t]=h.mix;else delete S.mix[t];
   GEN[t]=generateTrack(t,S);afterGen();renderTracks();if(typeof preloadSounds==='function')preloadSounds();
 }
+/* un estilo cualquiera, en una de sus variantes */
+function randomVariant(){const b=STYLES[Math.floor(Math.random()*STYLES.length)];const n=variantsOf(b.id).length;return styleById(variantId(b.id,n?Math.floor(Math.random()*n):0));}
 function trackMagic(t){
   pushHist(t);
   const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
-  const src=pk(STYLES);S.mix=S.mix||{};
+  const src=randomVariant();S.mix=S.mix||{};
   if(src.id===S.style)delete S.mix[t];else S.mix[t]=src.id;
   const tr=S.tracks[t];
   if(t==='melody'){
@@ -287,14 +311,14 @@ function randomProgLoop(mode){
 function magic(){
   for(const t of TRACKS)HIST[t]=[];
   const R=Math.random,pk=a=>a[Math.floor(R()*a.length)];
-  const st=pk(STYLES);
+  const st=randomVariant();
   const keep=S;S=defaultState(st.id,keep);
   S.key=Math.floor(R()*12);
   if(R()<.25)S.mode=S.mode==='major'?'minor':'major';
   // cada pista toma el ritmo de un estilo cualquiera (entre todos los estilos)
   S.mix={};
   const srcs={};
-  for(const t of TRACKS){const src=R()<.25?st:pk(STYLES);srcs[t]=src;if(src.id!==st.id)S.mix[t]=src.id;}
+  for(const t of TRACKS){const src=R()<.25?st:randomVariant();srcs[t]=src;if(src.id!==st.id)S.mix[t]=src.id;}
   // tempo: entre el del estilo principal y el del estilo de la batería
   const b2=srcs.drums.bpm;S.bpm=Math.max(50,Math.min(200,Math.round((st.bpm+b2)/2*(0.9+R()*0.2))));
   S.bars=st.progs[0].length===12?12:pk([8,8,16]);
