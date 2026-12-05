@@ -836,6 +836,11 @@ if(THEME.art){
   art.hidden=false;
   $('jamIntro').classList.add('withArt');
 }
+if(THEME.gallery){
+  const gallery=$('jamGallery');
+  gallery.innerHTML=THEME.gallery.map(src=>`<img class="intro-art" src="${src}" alt="" width="1050" height="700" loading="lazy">`).join('');
+  gallery.hidden=false;
+}
 J.recording=false;
 applyLang();
 if(!localStorage.getItem('lfgc_jam_seen')){$('help').open=true;try{localStorage.setItem('lfgc_jam_seen','1');}catch(e){}}
