@@ -13,3 +13,13 @@
 .lg.mine{background:#f2c14e}
 .lg.orig{background:rgba(180,150,255,.55)}
 .lg.acc{background:rgba(124,198,254,.28)}
+
+.mTransport{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 12px;padding:10px;border-radius:14px;background:var(--well,var(--bg2));border:1px solid var(--line)}
+.mTransport button{min-height:44px}
+.mTransport .on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.mTime{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
+.selBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px;border-radius:12px;border:1px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.selBar.empty{border-color:var(--line);background:transparent}
+.selBar.empty .selCount{color:var(--mut);font-weight:500}
+.selCount{font-weight:700;margin-right:4px}
+#mRuler{cursor:pointer}

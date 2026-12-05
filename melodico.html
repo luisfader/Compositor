@@ -47,11 +47,7 @@
       <label><span data-i="mineVol"></span><input type="range" id="mineVol" min="0" max="1.5" step="0.01"></label>
       <label class="check"><input type="checkbox" id="muteOrig"> <span data-i="muteOrig"></span></label>
     </div>
-    <div class="btnRow">
-      <button type="button" class="primary" id="mPlay"></button>
-      <button type="button" class="ghost" id="mPlayHere">⏵ <span data-i="playHere"></span></button>
-      <span class="soundStatus" id="mStatus"></span>
-    </div>
+    <span class="soundStatus" id="mStatus"></span>
   </section>
 
   <section class="card drawCard" id="meloCard" hidden>
@@ -62,12 +58,23 @@
       <label><span data-i="instrument"></span><select id="mInst"></select></label>
     </div>
     <div class="btnRow dTools">
+      <button type="button" class="ghost dtool" data-tool="select">⬚ <span data-i="select"></span></button>
       <button type="button" class="ghost dtool" data-tool="pen">✏️ <span data-i="pen"></span></button>
       <button type="button" class="ghost dtool" data-tool="erase">🧽 <span data-i="erase"></span></button>
       <button type="button" class="ghost dtool" data-tool="move">✋ <span data-i="move"></span></button>
       <button type="button" class="ghost" id="mUndo">↩ <span data-i="undo"></span></button>
       <button type="button" class="ghost" id="mClear">🗑 <span data-i="clear"></span></button>
       <button type="button" class="ghost" id="mCopyOrig">📥 <span data-i="copyOrig"></span></button>
+    </div>
+    <div class="selBar" id="selBar">
+      <span class="selCount" id="selCount"></span>
+      <button type="button" class="ghost sm" data-sel="up">⬆ <span data-i="semiUp"></span></button>
+      <button type="button" class="ghost sm" data-sel="down">⬇ <span data-i="semiDown"></span></button>
+      <button type="button" class="ghost sm" data-sel="octUp">⏫ <span data-i="octUp"></span></button>
+      <button type="button" class="ghost sm" data-sel="octDown">⏬ <span data-i="octDown"></span></button>
+      <button type="button" class="ghost sm" data-sel="dup">⧉ <span data-i="dup"></span></button>
+      <button type="button" class="ghost sm" data-sel="del">🗑 <span data-i="del"></span></button>
+      <button type="button" class="ghost sm" data-sel="none">✕ <span data-i="unsel"></span></button>
     </div>
     <div class="dWrap mWrap">
       <canvas id="mKeys"></canvas>
@@ -78,6 +85,13 @@
       <input type="range" id="mPos" min="0" max="1000" value="0" aria-label="posición">
       <button type="button" class="ghost" id="mRight">▶</button>
       <span class="dPosTxt" id="mPosTxt"></span>
+    </div>
+    <div class="mTransport">
+      <button type="button" class="primary" id="mPlay">▶ <span data-i="play"></span></button>
+      <button type="button" class="ghost" id="mPause">⏸ <span data-i="pause"></span></button>
+      <button type="button" class="ghost" id="mStop">■ <span data-i="stop"></span></button>
+      <button type="button" class="ghost" id="mPlayHere">⏵ <span data-i="playHere"></span></button>
+      <span class="mTime" id="mTime">0:00</span>
     </div>
     <p class="hint mLegend"><span class="lg mine"></span><span data-i="lgMine"></span> <span class="lg orig"></span><span data-i="lgOrig"></span> <span class="lg acc"></span><span data-i="lgAcc"></span></p>
   </section>

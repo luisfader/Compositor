@@ -20,8 +20,8 @@ const TX={
     songTitle:'Tu canción',from_compositor:'del Compositor',from_cancion:'de «Armar la canción»',from_jam:'del Jam',
     tempo:'Tempo',key:'Tonalidad',bars:'Compases',length:'Duración',notes:'notas',
     songVol:'Volumen de la canción',mineVol:'Volumen de tu melodía',muteOrig:'Quitar la melodía que ya tenía la canción',
-    play:'▶ Escuchar todo',stop:'■ Parar',playHere:'Escuchar desde lo que ves',loading:'Cargando sonidos…',ready:'Sonidos listos',
-    meloTitle:'Tu melodía',meloHint:'Dibujá con el lápiz sobre la canción (tocá una nota para borrarla). Arriba ves los acordes de cada compás y en celeste lo que toca la canción, así sabés qué notas encajan. Las filas resaltadas son las de la tonalidad.',
+    play:'Reproducir',pause:'Pausa',stop:'Stop',playHere:'Desde lo que ves',select:'Seleccionar',semiUp:'Semitono',semiDown:'Semitono',octUp:'Octava',octDown:'Octava',dup:'Duplicar',del:'Borrar',unsel:'Quitar selección',selCount:'seleccionadas',selNone:'Ninguna nota seleccionada',loading:'Cargando sonidos…',ready:'Sonidos listos',
+    meloTitle:'Tu melodía',meloHint:'Dibujá con el lápiz sobre la canción (tocá una nota para borrarla). Con ⬚ Seleccionar arrastrá un recuadro para elegir varias notas y después movelas, duplicalas, transportalas o borralas (también con el teclado: flechas, Supr, Ctrl+A, Ctrl+C / Ctrl+V). Tocá la regla de acordes para elegir desde dónde suena.',
     dLen:'Duración de la nota',lens:['1/16 (semicorchea)','1/8 (corchea)','1/4 (negra)','1/2 (blanca)','1 (redonda)'],instrument:'Instrumento',
     pen:'Lápiz',erase:'Goma',move:'Mover',undo:'Deshacer',clear:'Borrar mi melodía',copyOrig:'Copiar la melodía de la canción',clearQ:'¿Borrar toda tu melodía?',
     lgMine:'tu melodía',lgOrig:'melodía que traía la canción',lgAcc:'acompañamiento',barTxt:'Compases',
@@ -33,8 +33,8 @@ const TX={
     songTitle:'Ваша песня',from_compositor:'из Композитора',from_cancion:'из «Собрать песню»',from_jam:'из Джема',
     tempo:'Темп',key:'Тональность',bars:'Такты',length:'Длительность',notes:'нот',
     songVol:'Громкость песни',mineVol:'Громкость вашей мелодии',muteOrig:'Убрать мелодию, которая уже была в песне',
-    play:'▶ Слушать всё',stop:'■ Стоп',playHere:'Слушать с видимого места',loading:'Загружаю звуки…',ready:'Звуки готовы',
-    meloTitle:'Ваша мелодия',meloHint:'Рисуйте карандашом поверх песни (нажмите на ноту, чтобы стереть). Сверху — аккорды каждого такта, голубым — что играет песня, чтобы было видно, какие ноты подходят. Подсвечены строки тональности.',
+    play:'Играть',pause:'Пауза',stop:'Стоп',playHere:'С видимого места',select:'Выделить',semiUp:'Полутон',semiDown:'Полутон',octUp:'Октава',octDown:'Октава',dup:'Дублировать',del:'Удалить',unsel:'Снять выделение',selCount:'выделено',selNone:'Ничего не выделено',loading:'Загружаю звуки…',ready:'Звуки готовы',
+    meloTitle:'Ваша мелодия',meloHint:'Рисуйте карандашом поверх песни (нажмите на ноту, чтобы стереть). Инструментом ⬚ Выделить обведите рамкой несколько нот и затем двигайте, дублируйте, транспонируйте или удаляйте их (также с клавиатуры: стрелки, Del, Ctrl+A, Ctrl+C / Ctrl+V). Нажмите на линейку аккордов, чтобы выбрать, откуда играть.',
     dLen:'Длительность ноты',lens:['1/16 (шестнадцатая)','1/8 (восьмая)','1/4 (четверть)','1/2 (половинная)','1 (целая)'],instrument:'Инструмент',
     pen:'Карандаш',erase:'Ластик',move:'Двигать',undo:'Отменить',clear:'Стереть мою мелодию',copyOrig:'Скопировать мелодию песни',clearQ:'Стереть всю вашу мелодию?',
     lgMine:'ваша мелодия',lgOrig:'мелодия, которая была в песне',lgAcc:'аккомпанемент',barTxt:'Такты',
@@ -60,6 +60,7 @@ const sp=()=>60/M.pkg.bpm/4;
 const steps=()=>bars()*16;
 function bars(){return Math.max(1,Math.ceil((M.pkg.len-1e-3)/(16*sp())));}
 let tool='pen',undo=[],drag=null;
+let SEL=new Set(),clip=null;     // notas seleccionadas y portapapeles
 
 /* ---------------------- interfaz ---------------------- */
 function applyLang(){
@@ -67,6 +68,12 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=T(el.dataset.i);});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   if(M)render();
+}
+function showTime(sec){const s=Math.max(0,Math.floor(sec));$('mTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function renderSel(){
+  for(const n of [...SEL])if(!M.mine.notes.includes(n))SEL.delete(n);
+  $('selBar').classList.toggle('empty',!SEL.size);$('selCount').textContent=SEL.size?`${SEL.size} ${T('selCount')}`:T('selNone');
+  document.querySelectorAll('#selBar [data-sel]').forEach(b=>b.disabled=!SEL.size);
 }
 function render(){
   const P=M.pkg,mode=P.mode==='minor'?(LANG==='ru'?'минор':'menor'):(LANG==='ru'?'мажор':'mayor');
@@ -80,7 +87,8 @@ function render(){
   document.querySelectorAll('.dtool').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));
   $('mGrid').style.touchAction=tool==='move'?'pan-x pan-y':'none';
   $('mUndo').disabled=!undo.length;
-  $('mPlay').textContent=MP.playing?T('stop'):T('play');
+  $('mPlay').classList.toggle('on',MP.playing);$('mPause').disabled=!MP.playing;
+  renderSel();showTime(M.cursor||0);
   draw();setTimeout(syncBar,0);
 }
 
@@ -111,9 +119,13 @@ function draw(head){
     const x=e.t/stepSec*G.STEP,w=Math.max(3,e.d/stepSec*G.STEP),y=(G.HI-fit(e.p))*G.ROW;
     c.fillStyle=e.m?(M.muteOrig?'rgba(180,150,255,.18)':'rgba(180,150,255,.55)'):'rgba(124,198,254,.16)';c.fillRect(x,y+2,w,G.ROW-4);}
   for(const n of M.mine.notes){const x=n.t*G.STEP,y=(G.HI-n.p)*G.ROW,w=n.d*G.STEP;
-    c.fillStyle='#f2c14e';c.beginPath();if(c.roundRect)c.roundRect(x+1,y+1,w-2,G.ROW-2,3);else c.rect(x+1,y+1,w-2,G.ROW-2);c.fill();
+    if(SEL.has(n)){c.fillStyle='#ffffff';c.fillRect(x,y,w,G.ROW);}
+    c.fillStyle=SEL.has(n)?'#ffb347':'#f2c14e';c.beginPath();if(c.roundRect)c.roundRect(x+1,y+1,w-2,G.ROW-2,3);else c.rect(x+1,y+1,w-2,G.ROW-2);c.fill();
     c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x+w-4,y+2,2,G.ROW-4);}
+  if(drag&&drag.mode==='box'){const x=Math.min(drag.x0,drag.x1),y=Math.min(drag.y0,drag.y1),w=Math.abs(drag.x1-drag.x0),h=Math.abs(drag.y1-drag.y0);
+    c.fillStyle='rgba(124,198,254,.15)';c.fillRect(x,y,w,h);c.strokeStyle='#7cc6fe';c.setLineDash([5,4]);c.strokeRect(x+.5,y+.5,w,h);c.setLineDash([]);}
   if(head!=null){c.fillStyle='#ff5d8f';c.fillRect(head*G.STEP,0,2,H);}
+  else if(M.cursor){c.fillStyle='#5be0a0';c.fillRect(M.cursor/stepSec*G.STEP,0,2,H);}
 }
 
 /* ---------------------- barra para moverse ---------------------- */
@@ -132,6 +144,48 @@ function place(st,p){
 }
 function gridPos(e){const r=$('mGrid').getBoundingClientRect();
   return{st:Math.max(0,Math.min(steps()-1,Math.floor((e.clientX-r.left)/G.STEP))),p:Math.max(G.LO,Math.min(G.HI,G.HI-Math.floor((e.clientY-r.top)/G.ROW)))};}
+
+/* ---------------------- selección ---------------------- */
+function gridXY(e){const r=$('mGrid').getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+function boxSelect(add){
+  const x0=Math.min(drag.x0,drag.x1),x1=Math.max(drag.x0,drag.x1),y0=Math.min(drag.y0,drag.y1),y1=Math.max(drag.y0,drag.y1);
+  if(!add)SEL.clear();
+  for(const n of M.mine.notes){const nx=n.t*G.STEP,nx2=nx+n.d*G.STEP,ny=(G.HI-n.p)*G.ROW,ny2=ny+G.ROW;
+    if(nx2>x0&&nx<x1&&ny2>y0&&ny<y1)SEL.add(n);}
+}
+/* después de mover: las notas no seleccionadas que quedan debajo se quitan (una nota a la vez) */
+function resolveOverlaps(){
+  const keep=M.mine.notes.filter(n=>SEL.has(n)||![...SEL].some(s=>s.t<n.t+n.d&&n.t<s.t+s.d));
+  M.mine.notes=keep.sort((a,b)=>a.t-b.t);
+}
+function shiftSel(dt,dp){
+  if(!SEL.size)return;const list=[...SEL];
+  const minT=Math.min(...list.map(n=>n.t)),maxE=Math.max(...list.map(n=>n.t+n.d)),minP=Math.min(...list.map(n=>n.p)),maxP=Math.max(...list.map(n=>n.p));
+  dt=Math.max(-minT,Math.min(steps()-maxE,dt));dp=Math.max(G.LO-minP,Math.min(G.HI-maxP,dp));
+  for(const n of list){n.t+=dt;n.p+=dp;}
+}
+function selAction(a){
+  if(!SEL.size&&a!=='all')return;
+  pushUndo();
+  if(a==='up')shiftSel(0,1);else if(a==='down')shiftSel(0,-1);else if(a==='octUp')shiftSel(0,12);else if(a==='octDown')shiftSel(0,-12);
+  else if(a==='left')shiftSel(-1,0);else if(a==='right')shiftSel(1,0);
+  else if(a==='del'){M.mine.notes=M.mine.notes.filter(n=>!SEL.has(n));SEL.clear();}
+  else if(a==='none'){SEL.clear();undo.pop();}
+  else if(a==='all'){SEL=new Set(M.mine.notes);undo.pop();}
+  else if(a==='dup'){const list=[...SEL];const a0=Math.min(...list.map(n=>n.t)),e0=Math.max(...list.map(n=>n.t+n.d));const len=e0-a0;
+    if(e0+len>steps()){undo.pop();return;}
+    const copies=list.map(n=>({t:n.t+len,d:n.d,p:n.p,v:n.v}));M.mine.notes.push(...copies);SEL=new Set(copies);}
+  if(['up','down','octUp','octDown','left','right','dup'].includes(a))resolveOverlaps();
+  if(['up','down','octUp','octDown'].includes(a)){const n=[...SEL][0];if(n)previewNote(n.p,n.d);}
+  save();render();
+}
+function copySel(){if(!SEL.size)return;const list=[...SEL];const a0=Math.min(...list.map(n=>n.t));clip=list.map(n=>({t:n.t-a0,d:n.d,p:n.p,v:n.v}));}
+function pasteClip(){
+  if(!clip||!clip.length)return;pushUndo();
+  let at=SEL.size?Math.max(...[...SEL].map(n=>n.t+n.d)):Math.round((M.cursor||0)/sp());
+  const len=Math.max(...clip.map(n=>n.t+n.d));if(at+len>steps())at=Math.max(0,steps()-len);
+  const copies=clip.map(n=>({t:n.t+at,d:n.d,p:n.p,v:n.v}));M.mine.notes.push(...copies);SEL=new Set(copies);resolveOverlaps();save();render();
+}
 
 /* ---------------------- sonido ---------------------- */
 const MP={ctx:null,G:null,playing:false,list:null,idx:0,t0:0,timer:null,raf:0};
@@ -174,7 +228,7 @@ async function loadSoundsM(){
   soundsOk=true;$('mStatus').textContent='✓ '+T('ready');$('mStatus').className='soundStatus ok';
 }
 async function play(fromSec){
-  if(MP.playing){stop();return;}
+  if(MP.playing)return;
   const ctx=ensureCtx();
   if(!soundsOk)await Promise.race([loadSoundsM(),new Promise(r=>setTimeout(r,9000))]);
   MP.G=buildMGraph(ctx);MP.list=allEvents();MP.idx=MP.list.findIndex(e=>e.t>=fromSec-1e-3);if(MP.idx<0)MP.idx=MP.list.length;
@@ -185,13 +239,15 @@ function tick(){
   const ctx=MP.ctx,ahead=ctx.currentTime+(document.hidden?1.6:.4);
   while(MP.idx<MP.list.length){const e=MP.list[MP.idx];const when=MP.t0+e.t;if(when>ahead)break;
     if(when>=ctx.currentTime-.03)fireM(ctx,MP.G,e,Math.max(when,ctx.currentTime));MP.idx++;}
-  if(MP.idx>=MP.list.length&&ctx.currentTime>MP.t0+M.pkg.len+1.5)stop();
+  if(MP.idx>=MP.list.length&&ctx.currentTime>MP.t0+M.pkg.len+1.5){stop();M.cursor=0;save();render();}
 }
 function anim(){
-  if(!MP.playing)return;const pos=MP.ctx.currentTime-MP.t0;const head=Math.max(0,pos/sp());draw(head);
+  if(!MP.playing)return;const pos=MP.ctx.currentTime-MP.t0;const head=Math.max(0,pos/sp());draw(head);showTime(pos);
   const sc=$('mScroll'),x=head*G.STEP;if(x>sc.scrollLeft+sc.clientWidth-40||x<sc.scrollLeft)sc.scrollLeft=x-40;
   MP.raf=requestAnimationFrame(anim);
 }
+/* pausa: se detiene y recuerda dónde quedó */
+function pause(){if(!MP.playing)return;const pos=MP.ctx.currentTime-MP.t0;M.cursor=Math.max(0,Math.min(M.pkg.len,pos));stop();save();render();}
 function stop(){
   if(!MP.playing)return;MP.playing=false;clearInterval(MP.timer);cancelAnimationFrame(MP.raf);
   const g=MP.G;g.master.gain.setTargetAtTime(0,MP.ctx.currentTime,.03);setTimeout(()=>{try{g.master.disconnect();}catch(e){}},500);
@@ -262,14 +318,45 @@ function init(){
   for(const id of ['songCard','meloCard','saveCard'])$(id).hidden=false;
   const g=$('mGrid');
   g.addEventListener('pointerdown',e=>{if(tool==='move')return;e.preventDefault();g.setPointerCapture(e.pointerId);
-    const {st,p}=gridPos(e);pushUndo();const i=noteAt(st,p);
+    const {st,p}=gridPos(e);
+    if(tool==='select'){
+      const i=noteAt(st,p);const xy=gridXY(e);
+      if(i>=0){const n=M.mine.notes[i];if(!SEL.has(n)){if(!e.shiftKey)SEL.clear();SEL.add(n);}
+        pushUndo();drag={mode:'moveSel',st0:st,p0:p,orig:[...SEL].map(n=>[n,n.t,n.p]),dt:0,dp:0};}
+      else drag={mode:'box',x0:xy.x,y0:xy.y,x1:xy.x,y1:xy.y,add:e.shiftKey};
+      renderSel();draw();return;
+    }
+    pushUndo();const i=noteAt(st,p);
     if(tool==='erase'||i>=0){if(i>=0)M.mine.notes.splice(i,1);drag={mode:'erase'};}else{drag={mode:'draw',t:place(st,p),p};}
     draw();});
   g.addEventListener('pointermove',e=>{if(!drag)return;const {st,p}=gridPos(e);
+    if(drag.mode==='box'){const xy=gridXY(e);drag.x1=xy.x;drag.y1=xy.y;draw();return;}
+    if(drag.mode==='moveSel'){
+      let dt=st-drag.st0,dp=p-drag.p0;
+      const o=drag.orig,minT=Math.min(...o.map(x=>x[1])),maxE=Math.max(...o.map(x=>x[1]+x[0].d)),minP=Math.min(...o.map(x=>x[2])),maxP=Math.max(...o.map(x=>x[2]));
+      dt=Math.max(-minT,Math.min(steps()-maxE,dt));dp=Math.max(G.LO-minP,Math.min(G.HI-maxP,dp));
+      if(dt!==drag.dt||dp!==drag.dp){for(const [n,t0,p0] of o){n.t=t0+dt;n.p=p0+dp;}if(dp!==drag.dp)previewNote(o[0][2]+dp,o[0][0].d);drag.dt=dt;drag.dp=dp;draw();}
+      return;}
     if(drag.mode==='erase'){const i=noteAt(st,p);if(i>=0){M.mine.notes.splice(i,1);draw();}return;}
     const snap=Math.min(M.mine.len,4),t=Math.floor(st/snap)*snap;if(t!==drag.t||p!==drag.p){place(st,p);drag.t=t;drag.p=p;draw();}});
-  const end=()=>{if(drag){drag=null;save();render();}};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
-  document.querySelectorAll('.dtool').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;render();}));
+  const end=()=>{if(!drag)return;
+    if(drag.mode==='box'){boxSelect(drag.add);}
+    else if(drag.mode==='moveSel'){if(!drag.dt&&!drag.dp)undo.pop();else resolveOverlaps();}
+    drag=null;save();render();};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  document.querySelectorAll('.dtool').forEach(b=>b.addEventListener('click',()=>{tool=b.dataset.tool;$('mGrid').style.cursor=tool==='select'?'default':'crosshair';render();}));
+  $('selBar').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(b)selAction(b.dataset.sel);});
+  addEventListener('keydown',e=>{
+    if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName))return;
+    const k=e.key,ctrl=e.ctrlKey||e.metaKey;
+    if(ctrl&&(k==='a'||k==='A')){e.preventDefault();selAction('all');return;}
+    if(ctrl&&(k==='c'||k==='C')){copySel();return;}
+    if(ctrl&&(k==='v'||k==='V')){e.preventDefault();pasteClip();return;}
+    if(ctrl&&(k==='z'||k==='Z')){e.preventDefault();$('mUndo').click();return;}
+    if(k===' '){e.preventDefault();MP.playing?pause():play(M.cursor||0);return;}
+    if(!SEL.size)return;
+    const map={Delete:'del',Backspace:'del',Escape:'none',ArrowUp:e.shiftKey?'octUp':'up',ArrowDown:e.shiftKey?'octDown':'down',ArrowLeft:'left',ArrowRight:'right'};
+    if(map[k]){e.preventDefault();selAction(map[k]);}
+  });
   $('mUndo').addEventListener('click',()=>{const u=undo.pop();if(u!=null){M.mine.notes=JSON.parse(u);save();render();}});
   $('mClear').addEventListener('click',()=>{if(!M.mine.notes.length||!confirm(T('clearQ')))return;pushUndo();M.mine.notes=[];save();render();});
   $('mCopyOrig').addEventListener('click',()=>{const s=sp();pushUndo();const out=[];
@@ -282,8 +369,12 @@ function init(){
   $('songVol').addEventListener('input',e=>{M.songVol=+e.target.value;updateMix();save();});
   $('mineVol').addEventListener('input',e=>{M.mineVol=+e.target.value;updateMix();save();});
   $('muteOrig').addEventListener('change',e=>{M.muteOrig=e.target.checked;updateMix();save();draw();});
-  $('mPlay').addEventListener('click',()=>play(0));
-  $('mPlayHere').addEventListener('click',()=>{const sc=$('mScroll');const bar=Math.floor(sc.scrollLeft/(16*G.STEP));if(MP.playing)stop();play(bar*16*sp());});
+  $('mPlay').addEventListener('click',()=>{if(!MP.playing)play(M.cursor||0);});
+  $('mPause').addEventListener('click',pause);
+  $('mStop').addEventListener('click',()=>{if(MP.playing)stop();M.cursor=0;save();render();$('mScroll').scrollLeft=0;});
+  $('mPlayHere').addEventListener('click',()=>{const sc=$('mScroll');const bar=Math.floor(sc.scrollLeft/(16*G.STEP));if(MP.playing)stop();M.cursor=bar*16*sp();play(M.cursor);});
+  $('mRuler').addEventListener('click',e=>{const r=$('mRuler').getBoundingClientRect();const st=Math.max(0,Math.min(steps()-1,Math.round((e.clientX-r.left)/G.STEP/4)*4));
+    M.cursor=st*sp();save();if(MP.playing){stop();play(M.cursor);}else render();});
   const sc=$('mScroll');sc.addEventListener('scroll',syncBar,{passive:true});
   $('mPos').addEventListener('input',e=>{const max=sc.scrollWidth-sc.clientWidth;sc.scrollLeft=+e.target.value/1000*max;syncBar();});
   $('mLeft').addEventListener('click',()=>sc.scrollTo({left:sc.scrollLeft-16*G.STEP,behavior:'smooth'}));
