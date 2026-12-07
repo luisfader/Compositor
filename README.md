@@ -49,7 +49,7 @@ Cada parte (intro, estrofa, estribillo, puente, outro) tiene su propio dibujo; c
 se ponen todas en la misma tonalidad, se les agregan acordes, bajo y batería y se ordenan en «Armar la canción» para bajarla.
 
 ## Bit-box / Бит-бокс (`box.html`)
-**ES** — Tres bancos de 3×3 cuadrados (batería, bajo, melodía): tocás un cuadrado y su loop entra en el compás siguiente.
+**ES** — Cuatro bancos de 3×3 cuadrados (batería, bajo, melodía y pads: aéreo, etéreo, grave, agudo, cálido, oscuro, barrido, cristal y cosmos): tocás un cuadrado y su loop entra en el compás siguiente.
 Temas: **Nu metal** (guitarras distorsionadas, slap, doble bombo y scratch de DJ), **Anatolian nu metal** (saz, clarinete, darbuka y melodías en Hicaz), **Dark pop francés** (sintes de los 80, cuerdas y piano), **Chillstep** (suave y melódico), **Electro tango** (con batería de rock y guitarra distorsionada, al estilo de «Предчувствие»), **Rap misterioso · Волны любви** y **Dubstep** (la primera versión).
 Las partes melódicas siguen los acordes de cada tema, así que todo suena junto. Usa los instrumentos grabados de `samples/`.
 La pestaña **Волны любви** trae las 17 canciones de Ondas de amor (Волны любви 1–4 y Rap misterioso 2): al elegir una,
@@ -57,7 +57,7 @@ los cuadrados usan **los mismos instrumentos, kit de batería, ritmo, tempo y ac
 más los otros sonidos de la familia; «Аккорды» cambia entre las progresiones del estilo.
 Se graba lo que tocás y se baja en **MP3**. Está en ruso.
 
-**RU** — Три блока по 3×3 квадрата (ударные, бас, мелодия): нажимаешь квадрат — луп вступает со следующего такта.
+**RU** — Четыре блока по 3×3 квадрата (ударные, бас, мелодия и пэды): нажимаешь квадрат — луп вступает со следующего такта.
 Темы: **Ню-метал**, **Анатолийский ню-метал**, **Французский мрачный поп**, **Чиллстеп**, **Электротанго**, **Таинственный рэп · Волны любви** и **Дабстеп**. Мелодии идут по аккордам темы,
 поэтому всё звучит вместе. Во вкладке «Волны любви» — 17 песен: те же инструменты, ударные, ритм и аккорды, что в каждой песне. Запись сохраняется в **MP3**. Кнопка «🎚 Бит-бокс» на главной странице.
 
