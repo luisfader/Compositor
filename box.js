@@ -7,7 +7,7 @@
 const $=id=>document.getElementById(id);
 const BASS_INST=['fingerBass','pickBass','synthBass','upright','tuba','slapBass','fretless'];
 const REL={piano:.6,epiano:.6,nylon:.5,harp:.8,bell:1.2,musicBox:1,pad:.9,darkPad:1,strings:.6,choir:.6,violin:.35,bandoneon:.25,accordion:.25,flute:.3,panFlute:.4,vibraphone:1,cello:.4};
-const TRIM={flute:4,panFlute:5,accordion:3,violin:2,distGuitar:5,bandoneon:3,clarinet:4,oboe:5};
+const TRIM={flute:4,panFlute:5,accordion:3,violin:2,distGuitar:5,bandoneon:3,clarinet:4,oboe:5,synthLead:4,squareLead:5};
 const C=(r,iv,n)=>({r,iv,n});
 const m7=[0,3,7,10],M7=[0,4,7,11],mi=[0,3,7],MA=[0,4,7],D7=[0,4,7,10];
 
@@ -205,6 +205,42 @@ const KITS=[
     {n:'Тёмный пэд',k:'тёмный рэп',c:{i:'darkPad',h:[[0,16,.7]],cen:57}},
     {n:'Струнные',k:'длинные',c:{i:'strings',h:[[0,16,.7]],cen:62}}]}
   ]},
+ {id:'popfr',name:'Французский мрачный поп',sub:'тёмный и драматичный',bpm:116,cb:1,kit:'LINN',swing:0,wet:.4,dv:1.25,
+  note:'Ля минор, гармонический: драма, ночь и синтезаторы 80-х. Внутри — оттенки Myriam Fermier, Alizia, Indocéane, Indira, Désirable и Stromo.',
+  progRom:[['i','VI','III','VII'],['i','iv','VI','V'],['i','VI','VII','i'],['iv','i','VII','III'],['i','III','VI','V'],['VI','VII','i','i']],tonic:45,
+  prog:[C(45,mi,'Am'),C(41,MA,'F'),C(48,MA,'C'),C(43,MA,'G')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Мрачный поп',k:'Myriam Fermier',d:{kick:'x.......x.x.....',snare:'....x.......x...',hihat:'o.-.o.-.o.-.o.-.',shk:'..o...o...o...o.'}},
+    {n:'Электро',k:'Alizia',d:{kick:'x...x...x...x...',clap:'....x.......x...',ohat:'..o...o...o...o.'}},
+    {n:'Баллада',k:'вполовину',d:{kick:'x.........x.....',snare:'........x.......',hihat:'-.-.-.-.-.-.-.-.'}},
+    {n:'Stromo',k:'сухой бит',d:{kick:'x...x...x...x...',clap:'....o.......o...',hihat:'..o...o...o...o.'}},
+    {n:'80-е',k:'Désirable',d:{kick:'x...x...x...x...',snare:'....x.......x...',hihat:'-o-o-o-o-o-o-o-o'}},
+    {n:'Малый',k:'2 и 4',d:{snare:'....x.......x...'}},
+    {n:'Шейкер',k:'шуршит',d:{shk:'-o-o-o-o-o-o-o-o'}},
+    {n:'Томы',k:'проход',d:{tom1:'.'.repeat(24)+'x.x.....',tom2:'.'.repeat(28)+'x.x.',tom3:'.'.repeat(30)+'xx'}},
+    {n:'Тарелка',k:'крэш',fx:'crash'}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'Myriam',k:'синт-бас',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,0],[4,2,12],[6,2,0],[8,2,0],[10,2,0],[12,2,12],[14,2,7]]}},
+    {n:'Désirable',k:'октавы 80-х',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,7]]}},
+    {n:'Indocéane',k:'медиатор',b:{t:'smp',i:'pickBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,7],[14,2,12]]}},
+    {n:'Stromo',k:'восьмые',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,0],[14,2,0]]}},
+    {n:'Виолончель',k:'драма',b:{t:'smp',i:'cello',oc:12,p:[[0,8,0],[8,8,7]]}},
+    {n:'Пальцевый',k:'живой',b:{t:'smp',i:'fingerBass',p:[[0,3,0],[3,3,0],[6,2,7],[8,4,0],[12,2,7],[14,2,12]]}},
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,8,0],[8,8,7]]}},
+    {n:'808',k:'с ударом',b:{t:'808',p:[[0,7,0],[7,1,0],[10,6,7]]}},
+    {n:'Волна',k:'мягкая',b:{t:'wob',r:1,lo:100,hi:800,q:3,p:[[0,8,0],[8,8,0]]}}]},
+   {name:'Мелодия',hint:'можно все',pads:[
+    {n:'Плак',k:'арпеджио',a:{i:'pluck',g:1,seq:[0,1,2,3,2,1,2,3],cen:64}},
+    {n:'Струнные',k:'мелодия',m:{i:'strings',ph:PH.long,cen:72,v:.9}},
+    {n:'Синт-лид',k:'Alizia',m:{i:'synthLead',ph:PH.box,cen:74,v:.7}},
+    {n:'Гитара',k:'Indocéane',c:{i:'cleanGuitar',h:[[0,2,1],[2,2,.7],[4,2,.85],[6,2,.7],[8,2,.95],[10,2,.7],[12,2,.85],[14,2,.7]],cen:60,s:.018}},
+    {n:'Стаккато',k:'струнные Indira',c:{i:'strings',h:[[0,1,1],[2,1,.7],[4,1,.85],[6,1,.7],[8,1,.95],[10,1,.7],[12,1,.85],[14,1,.7]],cen:64,v:1.4}},
+    {n:'Пианино',k:'Stromo',c:{i:'piano',h:[[0,2,1],[3,1,.7],[6,2,.85],[10,2,.8],[14,2,.7]],cen:62}},
+    {n:'Квадрат',k:'Désirable',m:{i:'squareLead',ph:PH.lyr,cen:74,v:.6}},
+    {n:'Синт-пэд',k:'ночь',c:{i:'synthLead',h:[[0,8,.6],[8,8,.55]],cen:62,v:1}},
+    {n:'Хор',k:'баллада',c:{i:'choir',h:[[0,16,.6]],cen:64}}]}
+  ]},
  {id:'dub',name:'Дабстеп',sub:'жёсткий, как раньше',bpm:140,cb:2,kit:'Techno',swing:0,wet:.3,
   note:'Фа минор · Fm → Db → Ab → Eb. Воблы, гроул и лазеры — первая версия бокса.',
   prog:[C(41,mi,'Fm'),C(37,MA,'Db'),C(44,MA,'Ab'),C(39,MA,'Eb')],
@@ -374,7 +410,8 @@ function impulse(c,sec){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,
 function build(c){
   ctx=c;
   comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
-  master=ctx.createGain();master.gain.value=1.1;master.connect(comp);comp.connect(ctx.destination);
+  master=ctx.createGain();master.gain.value=1.1;master.connect(comp);
+  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.08;comp.connect(lim);lim.connect(ctx.destination);comp=lim;
   const rev=ctx.createConvolver();rev.buffer=impulse(ctx,2.8);revIn=ctx.createGain();revOut=ctx.createGain();revOut.gain.value=K.wet;
   const pre=ctx.createBiquadFilter();pre.type='highpass';pre.frequency.value=250;revIn.connect(pre);pre.connect(rev);rev.connect(revOut);revOut.connect(master);
   const vol={d:.9,b:.8,s:.75};for(const k in vol){bus[k]=ctx.createGain();bus[k].gain.value=vol[k];bus[k].connect(master)}
@@ -490,7 +527,7 @@ function makePlay(p){
 /* ---------- интерфейс ---------- */
 let pads=[],playing=false,step=0,nextT=0,timer=null,vis=[];
 const leds=$('leds');
-const KK=id=>KITS.find(k=>k.id===id),TABS=[KK('chill'),KK('tango'),KK('numetal'),KK('anatolia'),KK('rap'),{id:'volny',name:'Волны любви',sub:'звуки песен Луиса'},KK('dub')];
+const KK=id=>KITS.find(k=>k.id===id),TABS=[KK('chill'),KK('tango'),KK('numetal'),KK('anatolia'),KK('popfr'),KK('rap'),{id:'volny',name:'Волны любви',sub:'звуки песен Луиса'},KK('dub')];
 let songIdx=0;
 function renderKits(){$('kits').innerHTML=TABS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${!!K&&k.id===K.id}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
 function noteText(){
