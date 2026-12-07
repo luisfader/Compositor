@@ -7,7 +7,7 @@
 const $=id=>document.getElementById(id);
 const BASS_INST=['fingerBass','pickBass','synthBass','upright','tuba','slapBass','fretless'];
 const REL={piano:.6,epiano:.6,nylon:.5,harp:.8,bell:1.2,musicBox:1,pad:.9,darkPad:1,strings:.6,choir:.6,violin:.35,bandoneon:.25,accordion:.25,flute:.3,panFlute:.4,vibraphone:1,cello:.4};
-const TRIM={flute:4,panFlute:5,accordion:3,violin:2,distGuitar:5,bandoneon:3};
+const TRIM={flute:4,panFlute:5,accordion:3,violin:2,distGuitar:5,bandoneon:3,clarinet:4,oboe:5};
 const C=(r,iv,n)=>({r,iv,n});
 const m7=[0,3,7,10],M7=[0,4,7,11],mi=[0,3,7],MA=[0,4,7],D7=[0,4,7,10];
 
@@ -20,6 +20,10 @@ const PH={
  box:[[0,2,2],[2,2,1],[4,4,0],[10,2,1],[12,4,2],[16,2,3],[18,2,2],[20,4,1],[26,2,0],[28,4,1],[32,2,2],[34,2,1],[36,4,0],[42,2,1],[44,4,2],[48,4,3],[52,4,4],[56,8,2]],
  call:[[0,4,3],[4,4,2],[8,8,1],[24,2,1],[26,2,2],[28,4,3],[32,4,4],[36,4,3],[40,8,2],[56,2,1],[58,2,2],[60,4,0]]
 };
+PH.hicaz=[[0,2,0],[2,2,1],[4,4,2],[8,2,1],[10,2,0],[12,4,1],[16,2,2],[18,2,3],[20,4,4],[24,2,3],[26,2,2],[28,4,1],[32,2,4],[34,2,5],[36,4,4],[40,2,3],[42,2,2],[44,4,1],[48,4,2],[52,4,1],[56,8,0]];
+PH.hicaz2=[[0,1,4],[1,1,3],[2,1,2],[3,1,1],[4,2,0],[6,2,1],[8,1,2],[9,1,3],[10,2,4],[12,4,2],[16,1,7],[17,1,6],[18,1,5],[19,1,4],[20,2,3],[22,2,2],[24,4,1],[28,4,0],[32,1,4],[33,1,5],[34,2,4],[36,2,3],[38,2,2],[40,4,1],[44,4,2],[48,2,1],[50,2,0],[52,2,1],[54,2,2],[56,8,0]];
+PH.hicazLong=[[0,8,0],[8,4,1],[12,4,2],[16,12,1],[28,4,0],[32,8,4],[40,4,3],[44,4,2],[48,16,1]];
+const HICAZ=[0,1,4,5,7,8,10];
 const ARP1=[0,1,2,3,2,1,2,3],ARP2=[0,1,2,1,2,3,2,1],ARP3=[0,2,1,3,2,4,3,2];
 
 const KITS=[
@@ -164,6 +168,42 @@ const KITS=[
     {n:'Восток',k:'Sistema Abajo',m:{i:'distGuitar',ph:PH.tango,cen:64,v:.8}},
     {n:'Тёмный пэд',k:'туман',c:{i:'darkPad',h:[[0,16,.7]],cen:57}},
     {n:'Хор',k:'мрачный',c:{i:'choir',h:[[0,16,.6]],cen:60}}]}
+  ]},
+ {id:'anatolia',name:'Анатолийский ню-метал',sub:'саз и перегруз',bpm:96,cb:1,kit:'acoustic-kit',swing:0,wet:.3,dv:.7,
+  note:'Ми хиджаз (восточный лад): гитары с перегрузом, саз, кларнет, дарбука и тяжёлый бас. Внутри — оттенки meNgo, Hexagram, Karşılama, тёмного турецкого рэпа и Barış Mango.',
+  progRom:[['I','bII','I','I'],['I','bII','iv','I'],['iv','bII','I','I'],['I','I','bII','bII'],['I','iv','bII','I']],tonic:40,
+  prog:[C(40,MA,'E'),C(41,MA,'F'),C(40,MA,'E'),C(40,MA,'E')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Ню-мистерия',k:'основной бит',d:{kick:'x..x..x...x.x...',snare:'....x.......x...',rim:'..o...o.....o.o.'}},
+    {n:'Дарбука',k:'максум',d:{dum:'x.......x.......',tek:'..x...x.....x...',ka:'...o.......o...o'}},
+    {n:'Саиди',k:'дарбука',d:{dum:'x.....x.x.......',tek:'..x.........x...',ka:'.o..o.....o...o.'}},
+    {n:'Hexagram',k:'рок',d:{kick:'x.......x.x.....',snare:'....x.......x...',hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Двойная бочка',k:'молотит',d:{kick:'xoxoxoxoxoxoxoxo',snare:'....x.......x...'}},
+    {n:'Бендир',k:'рамочный барабан',d:{dum:'o...o...o...o...'}},
+    {n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Томы',k:'проход',d:{tom1:'.'.repeat(24)+'x.x.....',tom2:'.'.repeat(28)+'x.x.',tom3:'.'.repeat(30)+'xx'}},
+    {n:'Крэш',k:'раз в 2 такта',fx:'crash'}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'meNgo',k:'бас медиатором',b:{t:'smp',i:'pickBass',p:[[0,1,0],[1,1,0],[3,2,0],[6,1,0],[8,1,0],[10,1,0],[11,2,0],[14,2,12]]}},
+    {n:'Слэп',k:'щёлкает',b:{t:'smp',i:'slapBass',p:[[0,1,0],[2,1,12],[3,1,0],[6,1,0],[8,1,0],[10,1,12],[11,1,0],[14,2,7]]}},
+    {n:'Восьмые',k:'медиатор',b:{t:'smp',i:'pickBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,0],[14,2,0]]}},
+    {n:'Barış Mango',k:'октавы 70-х',b:{t:'smp',i:'fingerBass',p:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,7]]}},
+    {n:'Тёмный рэп',k:'808',b:{t:'808',p:[[0,7,0],[7,1,0],[10,6,7]]}},
+    {n:'Синт-бас',k:'электро',b:{t:'smp',i:'synthBass',p:[[0,3,0],[3,3,0],[6,2,0],[8,3,0],[11,3,0],[14,2,12]]}},
+    {n:'Гроул',k:'грязный',b:{t:'wob',r:2,lo:180,hi:1600,q:8,saw:1,dist:1,p:[[0,8,0],[8,8,0]]}},
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,8,0],[8,8,0]]}},
+    {n:'Грув',k:'пальцевый',b:{t:'smp',i:'fingerBass',p:[[0,3,0],[3,3,0],[7,1,0],[10,2,7],[12,4,0]]}}]},
+   {name:'Гитары и Восток',hint:'можно все',pads:[
+    {n:'Риффы',k:'перегруз',c:{i:'distGuitar',pw:1,h:[[0,1,1],[1,1,.7],[3,2,.9],[6,1,.85],[8,1,1],[10,1,.75],[11,2,.9],[14,1,.8]],cen:46}},
+    {n:'Саз',k:'хиджаз',m:{i:'saz',hz:1,ph:PH.hicaz,cen:64,v:.9}},
+    {n:'Hexagram',k:'гитара хиджаз',m:{i:'distGuitar',hz:1,ph:PH.hicaz,cen:64,v:.8}},
+    {n:'Кларнет',k:'Karşılama',m:{i:'clarinet',hz:1,ph:PH.hicaz2,cen:68,v:.8}},
+    {n:'Гобой',k:'как зурна',m:{i:'oboe',hz:1,ph:PH.hicazLong,cen:70,v:.75}},
+    {n:'Чаги',k:'глушёные',c:{i:'distGuitar',pw:1,h:[[0,1,1],[1,1,.55],[2,1,.55],[3,1,.9],[4,1,.55],[5,1,.55],[6,2,.95],[8,1,1],[9,1,.55],[10,1,.55],[11,1,.9],[12,4,1]],cen:46}},
+    {n:'Орган',k:'Barış Mango',c:{i:'organ',h:[[0,2,.9],[2,2,.6],[4,2,.8],[6,2,.6],[8,2,.9],[10,2,.6],[12,2,.8],[14,2,.6]],cen:60}},
+    {n:'Тёмный пэд',k:'тёмный рэп',c:{i:'darkPad',h:[[0,16,.7]],cen:57}},
+    {n:'Струнные',k:'длинные',c:{i:'strings',h:[[0,16,.7]],cen:62}}]}
   ]},
  {id:'dub',name:'Дабстеп',sub:'жёсткий, как раньше',bpm:140,cb:2,kit:'Techno',swing:0,wet:.3,
   note:'Фа минор · Fm → Db → Ab → Eb. Воблы, гроул и лазеры — первая версия бокса.',
@@ -312,6 +352,7 @@ let loadDone=0,loadTotal=0;
 function tickLoad(){loadDone++;showLoad()}
 function showLoad(){const el=$('load');if(!el)return;el.textContent=loadDone<loadTotal?`Загрузка звуков: ${Math.round(loadDone/loadTotal*100)}%`:''}
 function loadInst(k){
+  if(k==='saz')k='steel';
   if(SAMP[k])return Promise.resolve(true);if(_ld[k])return _ld[k];
   const info=BANK&&BANK.inst[k];if(!info)return Promise.resolve(false);
   loadTotal+=info.notes.length;showLoad();
@@ -360,6 +401,7 @@ function pluck(m,t,dur,v,b,send){const f=mf(m),g=ctx.createGain(),lp=filt('lowpa
 function smp(inst,m,t,dur,v,b,send){
   const I=SAMP[inst],rel=REL[inst]||.2;
   if(inst==='pluck'){pluck(m,t,dur,v,b,send);return}
+  if(inst==='saz'){const step=.065;if(dur<=step*2){smp('steel',m,t,dur,v,b,send);return}for(let x=0,i=0;x<dur-.02;x+=step,i++)smp('steel',m,t+x,Math.min(step,dur-x),v*(i?.6:1),b,send);return}
   if(!I){const o=osc(inst&&BASS_INST.includes(inst)?'triangle':'sine',mf(m),t,dur+rel),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v,t+.01);g.gain.setValueAtTime(.12*v,t+dur);g.gain.exponentialRampToValueAtTime(.0001,t+dur+rel);o.connect(g);out(g,b,send);return}
   let n=I.notes[0];for(const x of I.notes)if(Math.abs(x-m)<Math.abs(n-m))n=x;
   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=I.bufs.get(n);src.playbackRate.value=Math.pow(2,(m-n)/12);
@@ -380,7 +422,11 @@ function rim(t,v){const n=noise(t,.06),g=ctx.createGain(),f=filt('bandpass',3000
 function clap(t,v){const n=noise(t,.4),f=filt('bandpass',1300,1.1),g=ctx.createGain(),p=1.3*v;g.gain.setValueAtTime(.0001,t);
   [0,.011,.022].forEach(o=>{g.gain.setValueAtTime(p,t+o);g.gain.exponentialRampToValueAtTime(p*.15,t+o+.009)});g.gain.setValueAtTime(p,t+.033);g.gain.exponentialRampToValueAtTime(.0001,t+.24);n.connect(f);f.connect(g);out(g,'d',.5)}
 function ohat(t,v){const n=noise(t,.4),g=ctx.createGain(),h=filt('highpass',7000);ad(g,t,.002,.2*v,.32);n.connect(h);h.connect(g);out(g,'d',.15)}
-function hit(name,t,v){if(name==='shk')shk(t,v);else if(name==='rim')rim(t,v);else if(name==='clap')clap(t,v);else if(name==='ohat')ohat(t,v);else dsmp(name,t,v)}
+function dum(t,v){const o=osc('sine',140,t,.4),g=ctx.createGain();o.frequency.exponentialRampToValueAtTime(75,t+.15);ad(g,t,.003,1.2*v,.35);o.connect(g);out(g,'d',.15);
+  const n=noise(t,.05),f=filt('lowpass',600),g2=ctx.createGain();ad(g2,t,.001,.3*v,.04);n.connect(f);f.connect(g2);out(g2,'d')}
+function tek(t,v,soft){const n=noise(t,.08),f=filt('bandpass',soft?2600:3800,2.5),g=ctx.createGain();ad(g,t,.0008,(soft?1:1.7)*v,soft?.05:.07);n.connect(f);f.connect(g);out(g,'d',.2);
+  const o=osc('triangle',soft?900:1300,t,.04),og=ctx.createGain();ad(og,t,.0008,.25*v,.03);o.connect(og);out(og,'d')}
+function hit(name,t,v){if(name==='dum')return dum(t,v);if(name==='tek')return tek(t,v);if(name==='ka')return tek(t,v,1);if(name==='shk')shk(t,v);else if(name==='rim')rim(t,v);else if(name==='clap')clap(t,v);else if(name==='ohat')ohat(t,v);else dsmp(name,t,v)}
 
 /* басы */
 function env(g,t,dur,pk){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.012);g.gain.setValueAtTime(pk,t+Math.max(.02,dur-.04));g.gain.linearRampToValueAtTime(0,t+dur)}
@@ -436,14 +482,15 @@ function makePlay(p){
       if(B.t==='smp')smp(B.i,m,t,dur*.92,1,'b',0);else if(B.t==='sub')sub(t,dur,mf(m));else if(B.t==='808')b808(t,dur,mf(m),o);else wob(t,dur,mf(m),o)}}}
   if(p.c){const c=p.c;p.len=c.len||BAR();return(s,t,st)=>{for(const h of c.h){if(h[0]!==s)continue;(c.pw?power(chordAt(st),c.cen):voice(chordAt(st),c.cen)).forEach((m,i)=>smp(c.i,m,t+i*(c.s||0),h[1]*sd(),h[2]*(c.v||1)*.75,'s',K.wet*.6))}}}
   if(p.a){const a=p.a;p.len=BAR();return(s,t,st)=>{if(s%a.g)return;const ts=voice(chordAt(st),a.cen),i=a.seq[(s/a.g)%a.seq.length];smp(a.i,toneOf(ts,i),t,(a.l||a.g)*sd(),a.v||.75,'s',K.wet*.5)}}
-  if(p.m){const m=p.m,ph=typeof m.ph==='string'?PH[m.ph]:m.ph;p.len=m.len||4*BAR();return(s,t,st)=>{for(const n of ph){if(n[0]!==s)continue;smp(m.i,toneOf(voice(chordAt(st),m.cen),n[2]),t,n[1]*sd()*.95,m.v||.8,'s',K.wet*.7)}}}
+  if(p.m){const m=p.m,ph=typeof m.ph==='string'?PH[m.ph]:m.ph;p.len=m.len||4*BAR();let tb=(K.tonic||40);while(tb<m.cen-6)tb+=12;while(tb>=m.cen+6)tb-=12;
+    return(s,t,st)=>{for(const n of ph){if(n[0]!==s)continue;smp(m.i,m.hz?tb+HICAZ[n[2]%7]+12*Math.floor(n[2]/7):toneOf(voice(chordAt(st),m.cen),n[2]),t,n[1]*sd()*.95,m.v||.8,'s',K.wet*.7)}}}
   return()=>{};
 }
 
 /* ---------- интерфейс ---------- */
 let pads=[],playing=false,step=0,nextT=0,timer=null,vis=[];
 const leds=$('leds');
-const KK=id=>KITS.find(k=>k.id===id),TABS=[KK('chill'),KK('tango'),KK('numetal'),KK('rap'),{id:'volny',name:'Волны любви',sub:'звуки песен Луиса'},KK('dub')];
+const KK=id=>KITS.find(k=>k.id===id),TABS=[KK('chill'),KK('tango'),KK('numetal'),KK('anatolia'),KK('rap'),{id:'volny',name:'Волны любви',sub:'звуки песен Луиса'},KK('dub')];
 let songIdx=0;
 function renderKits(){$('kits').innerHTML=TABS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${!!K&&k.id===K.id}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
 function noteText(){
