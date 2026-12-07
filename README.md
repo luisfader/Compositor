@@ -50,7 +50,7 @@ se ponen todas en la misma tonalidad, se les agregan acordes, bajo y batería y 
 
 ## Bit-box / Бит-бокс (`box.html`)
 **ES** — Tres bancos de 3×3 cuadrados (batería, bajo, melodía): tocás un cuadrado y su loop entra en el compás siguiente.
-Cuatro temas: **Chillstep** (suave y melódico), **Electro tango** (con batería de rock y guitarra distorsionada, al estilo de «Предчувствие»), **Rap misterioso · Волны любви** y **Dubstep** (la primera versión).
+Temas: **Nu metal** (guitarras distorsionadas, slap, doble bombo y scratch de DJ), **Chillstep** (suave y melódico), **Electro tango** (con batería de rock y guitarra distorsionada, al estilo de «Предчувствие»), **Rap misterioso · Волны любви** y **Dubstep** (la primera versión).
 Las partes melódicas siguen los acordes de cada tema, así que todo suena junto. Usa los instrumentos grabados de `samples/`.
 La pestaña **Волны любви** trae las 17 canciones de Ondas de amor (Волны любви 1–4 y Rap misterioso 2): al elegir una,
 los cuadrados usan **los mismos instrumentos, kit de batería, ritmo, tempo y acordes** que esa canción (vals en 3 para «Танцуй со мной под луной»),
@@ -58,7 +58,7 @@ más los otros sonidos de la familia; «Аккорды» cambia entre las progre
 Se graba lo que tocás y se baja en **MP3**. Está en ruso.
 
 **RU** — Три блока по 3×3 квадрата (ударные, бас, мелодия): нажимаешь квадрат — луп вступает со следующего такта.
-Четыре темы: **Чиллстеп**, **Электротанго**, **Таинственный рэп · Волны любви** и **Дабстеп**. Мелодии идут по аккордам темы,
+Темы: **Ню-метал**, **Чиллстеп**, **Электротанго**, **Таинственный рэп · Волны любви** и **Дабстеп**. Мелодии идут по аккордам темы,
 поэтому всё звучит вместе. Во вкладке «Волны любви» — 17 песен: те же инструменты, ударные, ритм и аккорды, что в каждой песне. Запись сохраняется в **MP3**. Кнопка «🎚 Бит-бокс» на главной странице.
 
 ## Modo Jam / Режим джема (`jam.html`)
