@@ -7,7 +7,7 @@
 const $=id=>document.getElementById(id);
 const BASS_INST=['fingerBass','pickBass','synthBass','upright','tuba','slapBass','fretless'];
 const REL={piano:.6,epiano:.6,nylon:.5,harp:.8,bell:1.2,musicBox:1,pad:.9,darkPad:1,strings:.6,choir:.6,violin:.35,bandoneon:.25,accordion:.25,flute:.3,panFlute:.4,vibraphone:1,cello:.4};
-const TRIM={flute:4,panFlute:5,accordion:3,violin:2};
+const TRIM={flute:4,panFlute:5,accordion:3,violin:2,distGuitar:5,bandoneon:3};
 const C=(r,iv,n)=>({r,iv,n});
 const m7=[0,3,7,10],M7=[0,4,7,11],mi=[0,3,7],MA=[0,4,7],D7=[0,4,7,10];
 
@@ -58,39 +58,40 @@ const KITS=[
     {n:'Э-пиано',k:'мягкое',c:{i:'epiano',h:[[2,2,.55],[6,2,.45],[10,2,.55],[14,2,.45]],cen:62}},
     {n:'Подъём',k:'2 такта',fx:'riser'}]}
   ]},
- {id:'tango',name:'Электротанго',sub:'бандонеон и бит',bpm:100,cb:1,kit:'Kit8',swing:0,wet:.25,
-  note:'Ре минор · Dm → Gm → A7 → Dm. Маркато, синкопа 3-3-2, бандонеон, скрипка и электронный бит.',
-  prog:[C(38,mi,'Dm'),C(43,mi,'Gm'),C(45,D7,'A7'),C(38,mi,'Dm')],
+ {id:'tango',name:'Электротанго',sub:'рок, бандонеон, ню-метал',bpm:98,cb:1,kit:'Kit8',swing:0,wet:.22,dv:1.15,
+  note:'В стиле «Предчувствия»: танго + рок и ню-метал. Рок-барабаны, гитара с перегрузом, бас медиатором и бандонеон.',
+  progRom:[['i','iv','bII','V'],['iv','VII','III','III'],['iv','bII','VII','I'],['i','VI','iv','V'],['i','iv','V7','i'],['i','VII','VI','V7']],
+  prog:[C(38,mi,'Dm'),C(43,mi,'Gm'),C(39,MA,'Eb'),C(45,MA,'A')],
   banks:[
    {name:'Ударные',hint:'можно все',pads:[
-    {n:'Электробит',k:'на каждую долю',d:{kick:'x...o...x...o...'}},
+    {n:'Рок-бит',k:'как в «Предчувствии»',d:{kick:'x......x..x.....',snare:'....x.......x...',hihat:'o.o.o.o.o.o.o.o.'}},
+    {n:'Ню-метал',k:'двойная бочка',d:{kick:'x.x...x.x.x...x.',snare:'....x.......x...'}},
+    {n:'Марш',k:'бочка на доли',d:{kick:'x...x...x...x...'}},
     {n:'Малый',k:'2 и 4',d:{snare:'....x.......x...'}},
-    {n:'Хэты',k:'между долями',d:{hihat:'..o...o...o...o.'}},
-    {n:'Синкопа',k:'3-3-2',d:{tom2:'x..o..o.x..o..o.'}},
-    {n:'Шейкер',k:'шуршит',d:{shk:'-o-o-o-o-o-o-o-o'}},
-    {n:'Хлопок',k:'танго-шаг',d:{clap:'....o.......o..-'}},
-    {n:'Рим',k:'клаве',d:{rim:'x..x..x...x.x...'}},
-    {n:'Томы',k:'проход',d:{tom1:'........................x.x.....',tom2:'............................x.x.',tom3:'..............................xx'}},
-    {n:'Тарелка',k:'волна',fx:'swell'}]},
+    {n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Синкопа',k:'танго 3-3-2',d:{tom2:'x..o..o.x..o..o.',rim:'x..x..x.........'}},
+    {n:'Сбивка',k:'раз в 2 такта',d:{snare:'....x.......x...'+'....x.......xoxx',tom1:'.'.repeat(24)+'x.x.....',tom3:'.'.repeat(28)+'..x.'}},
+    {n:'Тарелка',k:'крэш',fx:'crash'},
+    {n:'Хлопок',k:'с эхом',d:{clap:'....o.......o..-'}}]},
    {name:'Бас',hint:'один за раз',pads:[
+    {n:'Предчувствие',k:'бас медиатором',b:{t:'smp',i:'pickBass',p:[[0,3,0],[4,2,7],[7,1,0],[8,2,0],[10,2,0],[12,2,7],[15,1,12]]}},
+    {n:'Рок-восьмые',k:'медиатор',b:{t:'smp',i:'pickBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,0],[14,2,0]]}},
     {n:'Маркато',k:'синт',b:{t:'smp',i:'synthBass',p:[[0,3,0],[4,3,7],[8,3,0],[12,2,7],[15,1,12]]}},
-    {n:'Контрабас',k:'живой',b:{t:'smp',i:'upright',p:[[0,4,0],[4,4,7],[8,4,0],[12,4,7]]}},
-    {n:'Синкопа',k:'3-3-2',b:{t:'smp',i:'synthBass',p:[[0,3,0],[3,3,0],[6,2,7],[8,3,0],[11,3,0],[14,2,7]]}},
+    {n:'Синкопа',k:'3-3-2',b:{t:'smp',i:'pickBass',p:[[0,3,0],[3,3,0],[6,2,7],[8,3,0],[11,3,0],[14,2,7]]}},
+    {n:'Контрабас',k:'танго',b:{t:'smp',i:'upright',p:[[0,4,0],[4,4,7],[8,4,0],[12,4,7]]}},
     {n:'Шаги',k:'пальцевый',b:{t:'smp',i:'fingerBass',p:[[0,4,0],[4,4,'T1'],[8,4,7],[12,4,'T1']]}},
-    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,8,0],[8,8,7]]}},
-    {n:'Протяжка',k:'тянет',b:{t:'808',p:[[0,4,0],[6,2,0],[8,8,7]]}},
     {n:'Октавы',k:'восьмые',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,12]]}},
-    {n:'Волна',k:'электро',b:{t:'wob',r:2,lo:120,hi:1100,q:4,p:[[0,8,0],[8,8,7]]}},
-    {n:'Пульс',k:'восьмые',b:{t:'smp',i:'pickBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,0],[14,2,7]]}}]},
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,8,0],[8,8,7]]}},
+    {n:'Протяжка',k:'808',b:{t:'808',p:[[0,4,0],[6,2,0],[8,8,7]]}}]},
    {name:'Мелодия',hint:'можно все',pads:[
-    {n:'Бандонеон',k:'маркато',c:{i:'bandoneon',h:[[0,1,1],[4,1,.8],[8,1,1],[12,1,.8]],cen:62}},
-    {n:'Пианино',k:'3-3-2',c:{i:'piano',h:[[0,2,1],[3,2,.8],[6,2,.9],[8,2,1],[11,2,.8],[14,2,.9]],cen:60}},
-    {n:'Скрипка',k:'мелодия',m:{i:'violin',ph:PH.long,cen:76,v:.8}},
+    {n:'Перегруз',k:'как в «Предчувствии»',c:{i:'distGuitar',pw:1,h:[[0,1,1],[4,1,.85],[8,1,1],[12,1,.85],[14,1,.7],[15,1,.6]],cen:52}},
+    {n:'Риффы',k:'гитара восьмыми',c:{i:'distGuitar',pw:1,h:[[0,1,1],[2,1,.7],[3,2,.9],[6,1,.85],[8,1,1],[10,1,.75],[11,2,.9],[14,1,.8]],cen:52}},
     {n:'Бандонеон соло',k:'мелодия',m:{i:'bandoneon',ph:PH.tango,cen:72}},
+    {n:'Бандонеон',k:'маркато',c:{i:'bandoneon',h:[[0,1,1],[4,1,.8],[8,1,1],[12,1,.8]],cen:62}},
+    {n:'Скрипка',k:'мелодия',m:{i:'violin',ph:PH.long,cen:76,v:.8}},
+    {n:'Пианино',k:'3-3-2',c:{i:'piano',h:[[0,2,1],[3,2,.8],[6,2,.9],[8,2,1],[11,2,.8],[14,2,.9]],cen:60}},
     {n:'Струнные',k:'длинные',c:{i:'strings',h:[[0,16,.7]],cen:64}},
     {n:'Гитара',k:'нейлон',a:{i:'nylon',g:2,seq:ARP2,cen:64}},
-    {n:'Арфа',k:'пиццикато',a:{i:'harp',g:1,seq:[0,2,1,2,0,2,1,2,0,2,1,2,0,2,1,3],cen:72,v:.6}},
-    {n:'Аккордеон',k:'вздохи',c:{i:'accordion',h:[[2,2,.6],[6,2,.5],[10,2,.6],[14,2,.5]],cen:67}},
     {n:'Подъём',k:'2 такта',fx:'riser'}]}
   ]},
  {id:'rap',name:'Таинственный рэп',sub:'Волны любви',bpm:80,cb:1,kit:'acoustic-kit',swing:.18,wet:.4,
@@ -226,6 +227,7 @@ function roman(sym,tonic,major){
   let iv=dim?[0,3,6]:up?[0,4,7]:[0,3,7];if(sev)iv=[...iv,10];
   const r=tonic+semi;return C(r,iv,NN[r%12]+(dim?'°':up?'':'m')+(sev?'7':''));
 }
+{const t=KITS.find(k=>k.id==='tango');t.progs=t.progRom.map(pr=>pr.map(r=>roman(r,38,false)));t.pi=0;t.prog=t.progs[0]}
 function songKit(si){
   const [sid,title,o]=SONGS[si],base=ST[sid],S={...base,...o},tri=!!S.tri,B=tri?12:16,H=tri?HITS3:HITS,P=tri?BP3:BP;
   const ph=x=>tri?(TRI_PH[x]||x):x,hits=h=>typeof h==='string'?H[h]||H.pad2:h,bp=p=>typeof p==='string'?P[p]:p;
@@ -366,6 +368,7 @@ function wob(t,dur,f,o){
 const FX={
  swell:{len:()=>2*BAR(),p:(s,t)=>{if(s!==BAR())return;const d=BAR()*sd(),n=noise(t,d),f=filt('highpass',300),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(5000,t+d);
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+d-.01);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'d',.5)}},
+ crash:{len:()=>2*BAR(),p:(s,t)=>{if(s!==0)return;const n=noise(t,1.8),h=filt('highpass',3500),g=ctx.createGain();ad(g,t,.002,.32,1.6);n.connect(h);h.connect(g);out(g,'d',.2)}},
  riser:{len:()=>2*BAR(),p:(s,t)=>{if(s!==0)return;const d=2*BAR()*sd(),n=noise(t,d),f=filt('bandpass',300,2.5),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(7000,t+d);
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'s',.55)}},
  vinyl:{len:()=>BAR(),p:(s,t)=>{if(s===0){const d=BAR()*sd(),n=noise(t,d),f=filt('bandpass',2500,.6),g=ctx.createGain();g.gain.value=.012;n.connect(f);f.connect(g);out(g,'d')}
@@ -405,7 +408,7 @@ const TABS=[...KITS.slice(0,3),{id:'volny',name:'Волны любви',sub:'з�
 let songIdx=0;
 function renderKits(){$('kits').innerHTML=TABS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${!!K&&k.id===K.id}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
 function noteText(){
-  if(K.id!=='volny')return K.note;
+  if(K.id!=='volny')return K.note+(K.progs?` Аккорды: ${K.prog.map(c=>c.n).join(' → ')}.`:'');
   return `${K.title} — ${K.album}. Аккорды: ${K.prog.map(c=>c.n).join(' → ')}. Те же инструменты, ритм и аккорды, что в песне${K.bar===12?' (вальс на 3)':''}.`;
 }
 function renderBanks(){
