@@ -48,6 +48,16 @@ y le agrega acompañamiento, bajo y batería del estilo elegido; tu melodía se 
 Cada parte (intro, estrofa, estribillo, puente, outro) tiene su propio dibujo; con **«Unir mis partes en una canción»**
 se ponen todas en la misma tonalidad, se les agregan acordes, bajo y batería y se ordenan en «Armar la canción» para bajarla.
 
+## Bit-box / Бит-бокс (`box.html`)
+**ES** — Tres bancos de 3×3 cuadrados (batería, bajo, melodía): tocás un cuadrado y su loop entra en el compás siguiente.
+Cuatro temas: **Chillstep** (suave y melódico), **Electro tango**, **Rap misterioso · Волны любви** y **Dubstep** (la primera versión).
+Las partes melódicas siguen los acordes de cada tema, así que todo suena junto. Usa los instrumentos grabados de `samples/`.
+Se graba lo que tocás y se baja en **MP3**. Está en ruso.
+
+**RU** — Три блока по 3×3 квадрата (ударные, бас, мелодия): нажимаешь квадрат — луп вступает со следующего такта.
+Четыре темы: **Чиллстеп**, **Электротанго**, **Таинственный рэп · Волны любви** и **Дабстеп**. Мелодии идут по аккордам темы,
+поэтому всё звучит вместе. Запись сохраняется в **MP3**. Кнопка «🎚 Бит-бокс» на главной странице.
+
 ## Modo Jam / Режим джема (`jam.html`)
 Como Music Maker Jam, con los mismos estilos y sonidos. Botón **🎛 Jam** arriba a la derecha.
 - 7 pistas (batería, percusión, bajo, acordes, colchón, melodía, arpegios), cada una con 5 a 8 **loops** del estilo.

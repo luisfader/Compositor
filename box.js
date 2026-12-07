@@ -1,0 +1,390 @@
+/* Луис Фадер · Бит-бокс
+   Квадраты с лупами в четырёх темах. Лупы вступают с начала следующего такта.
+   Мелодические партии строятся по аккордам темы, поэтому всё звучит вместе.
+   Звуки: записанные инструменты из samples/ (FluidR3 GM) + несколько синтезированных. */
+'use strict';
+{
+const $=id=>document.getElementById(id);
+const BASS_INST=['fingerBass','pickBass','synthBass','upright','tuba','slapBass','fretless'];
+const REL={piano:.6,epiano:.6,nylon:.5,harp:.8,bell:1.2,musicBox:1,pad:.9,darkPad:1,strings:.6,choir:.6,violin:.35,bandoneon:.25,accordion:.25,flute:.3,panFlute:.4,vibraphone:1,cello:.4};
+const TRIM={flute:4,panFlute:5,accordion:3,violin:2};
+const C=(r,iv,n)=>({r,iv,n});
+const m7=[0,3,7,10],M7=[0,4,7,11],mi=[0,3,7],MA=[0,4,7],D7=[0,4,7,10];
+
+/* фразы мелодий: [шаг, длина, номер звука аккорда] — номер выше числа звуков уходит на октаву вверх */
+const PH={
+ lyr:[[0,6,2],[6,2,1],[8,8,0],[16,4,3],[20,4,2],[24,8,1],[32,6,2],[38,2,3],[40,8,4],[48,4,2],[52,4,1],[56,8,0]],
+ bell:[[0,2,4],[4,2,3],[8,4,2],[16,2,4],[20,2,5],[24,6,3],[40,2,2],[44,2,3],[48,8,4]],
+ long:[[0,12,0],[12,4,1],[16,8,2],[24,8,1],[32,12,3],[44,4,2],[48,16,1]],
+ tango:[[0,3,2],[3,3,1],[6,2,0],[8,4,1],[12,4,2],[16,3,3],[19,3,2],[22,2,1],[24,8,0],[32,2,2],[34,2,3],[36,4,4],[40,4,3],[44,4,2],[48,3,1],[51,3,2],[54,2,1],[56,8,0]],
+ box:[[0,2,2],[2,2,1],[4,4,0],[10,2,1],[12,4,2],[16,2,3],[18,2,2],[20,4,1],[26,2,0],[28,4,1],[32,2,2],[34,2,1],[36,4,0],[42,2,1],[44,4,2],[48,4,3],[52,4,4],[56,8,2]],
+ call:[[0,4,3],[4,4,2],[8,8,1],[24,2,1],[26,2,2],[28,4,3],[32,4,4],[36,4,3],[40,8,2],[56,2,1],[58,2,2],[60,4,0]]
+};
+const ARP1=[0,1,2,3,2,1,2,3],ARP2=[0,1,2,1,2,3,2,1],ARP3=[0,2,1,3,2,4,3,2];
+
+const KITS=[
+ {id:'chill',name:'Чиллстеп',sub:'мягко и мелодично',bpm:140,cb:2,kit:'Kit3',swing:0,wet:.55,
+  note:'Ля минор · Am7 → Fmaj7 → Cmaj7 → Gadd9, по два такта. Всё на тёплых записанных инструментах.',
+  prog:[C(45,m7,'Am7'),C(41,M7,'Fmaj7'),C(48,M7,'Cmaj7'),C(43,[0,4,7,14],'Gadd9')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Мягкий бит',k:'основа',d:{kick:'x.........o.....',snare:'........o.......'}},
+    {n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Шейкер',k:'шуршит',d:{shk:'-o-o-o-o-o-o-o-o'}},
+    {n:'Хлопок',k:'с эхом',d:{clap:'........o.......'}},
+    {n:'Рим',k:'лёгкий',d:{rim:'...o...o...o.o..'}},
+    {n:'Перкуссия',k:'томы',d:{tom3:'......o.......-.',tom2:'..........-.....'}},
+    {n:'Брейк',k:'живее',d:{kick:'x.....o...x.....',snare:'....o.......o..-',hihat:'-.-.-.-.-.-.-.-.'}},
+    {n:'Роллы',k:'хэты дробью',d:{hihat:'-.-.-.-.-.-.rrrr'}},
+    {n:'Тарелка',k:'волна',fx:'swell'}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,10,0],[10,6,0]]}},
+    {n:'Тёплый бас',k:'синт',b:{t:'smp',i:'synthBass',p:[[0,8,0],[8,4,7],[12,4,12]]}},
+    {n:'Пальцевый',k:'живой',b:{t:'smp',i:'fingerBass',p:[[0,3,0],[3,3,0],[6,2,7],[8,4,0],[12,2,7],[14,2,12]]}},
+    {n:'Мягкая волна',k:'1/4',b:{t:'wob',r:1,lo:90,hi:650,q:2,p:[[0,16,0]]}},
+    {n:'Медленная волна',k:'1/2',b:{t:'wob',r:.5,lo:80,hi:520,q:1.5,p:[[0,16,0]]}},
+    {n:'Фретлесс',k:'поёт',b:{t:'smp',i:'fretless',p:[[0,12,0],[12,4,7]]}},
+    {n:'808',k:'с ударом',b:{t:'808',p:[[0,7,0],[7,1,0],[10,6,7]]}},
+    {n:'Пульс',k:'восьмые',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,7],[14,2,0]]}},
+    {n:'Октавы',k:'прыгают',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,12]]}}]},
+   {name:'Мелодия',hint:'можно все',pads:[
+    {n:'Пэд',k:'облако',c:{i:'pad',h:[[0,16,.8]],cen:60}},
+    {n:'Пианино',k:'аккорды',c:{i:'piano',h:[[0,4,.8],[6,2,.45],[8,4,.65],[14,2,.45]],cen:62,s:.012}},
+    {n:'Арфа',k:'арпеджио',a:{i:'harp',g:2,seq:ARP1,cen:67}},
+    {n:'Мелодия',k:'пианино',m:{i:'piano',ph:PH.lyr,cen:74}},
+    {n:'Звоночки',k:'высоко',m:{i:'musicBox',ph:PH.bell,cen:79,v:.8}},
+    {n:'Хор',k:'аа-аа',c:{i:'choir',h:[[0,16,.6]],cen:64}},
+    {n:'Флейта',k:'дыхание',m:{i:'flute',ph:PH.long,cen:76,v:.7}},
+    {n:'Э-пиано',k:'мягкое',c:{i:'epiano',h:[[2,2,.55],[6,2,.45],[10,2,.55],[14,2,.45]],cen:62}},
+    {n:'Подъём',k:'2 такта',fx:'riser'}]}
+  ]},
+ {id:'tango',name:'Электротанго',sub:'бандонеон и бит',bpm:100,cb:1,kit:'Kit8',swing:0,wet:.25,
+  note:'Ре минор · Dm → Gm → A7 → Dm. Маркато, синкопа 3-3-2, бандонеон, скрипка и электронный бит.',
+  prog:[C(38,mi,'Dm'),C(43,mi,'Gm'),C(45,D7,'A7'),C(38,mi,'Dm')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Электробит',k:'на каждую долю',d:{kick:'x...o...x...o...'}},
+    {n:'Малый',k:'2 и 4',d:{snare:'....x.......x...'}},
+    {n:'Хэты',k:'между долями',d:{hihat:'..o...o...o...o.'}},
+    {n:'Синкопа',k:'3-3-2',d:{tom2:'x..o..o.x..o..o.'}},
+    {n:'Шейкер',k:'шуршит',d:{shk:'-o-o-o-o-o-o-o-o'}},
+    {n:'Хлопок',k:'танго-шаг',d:{clap:'....o.......o..-'}},
+    {n:'Рим',k:'клаве',d:{rim:'x..x..x...x.x...'}},
+    {n:'Томы',k:'проход',d:{tom1:'........................x.x.....',tom2:'............................x.x.',tom3:'..............................xx'}},
+    {n:'Тарелка',k:'волна',fx:'swell'}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'Маркато',k:'синт',b:{t:'smp',i:'synthBass',p:[[0,3,0],[4,3,7],[8,3,0],[12,2,7],[15,1,12]]}},
+    {n:'Контрабас',k:'живой',b:{t:'smp',i:'upright',p:[[0,4,0],[4,4,7],[8,4,0],[12,4,7]]}},
+    {n:'Синкопа',k:'3-3-2',b:{t:'smp',i:'synthBass',p:[[0,3,0],[3,3,0],[6,2,7],[8,3,0],[11,3,0],[14,2,7]]}},
+    {n:'Шаги',k:'пальцевый',b:{t:'smp',i:'fingerBass',p:[[0,4,0],[4,4,'T1'],[8,4,7],[12,4,'T1']]}},
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,8,0],[8,8,7]]}},
+    {n:'Протяжка',k:'тянет',b:{t:'808',p:[[0,4,0],[6,2,0],[8,8,7]]}},
+    {n:'Октавы',k:'восьмые',b:{t:'smp',i:'synthBass',p:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,12]]}},
+    {n:'Волна',k:'электро',b:{t:'wob',r:2,lo:120,hi:1100,q:4,p:[[0,8,0],[8,8,7]]}},
+    {n:'Пульс',k:'восьмые',b:{t:'smp',i:'pickBass',p:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,0],[14,2,7]]}}]},
+   {name:'Мелодия',hint:'можно все',pads:[
+    {n:'Бандонеон',k:'маркато',c:{i:'bandoneon',h:[[0,1,1],[4,1,.8],[8,1,1],[12,1,.8]],cen:62}},
+    {n:'Пианино',k:'3-3-2',c:{i:'piano',h:[[0,2,1],[3,2,.8],[6,2,.9],[8,2,1],[11,2,.8],[14,2,.9]],cen:60}},
+    {n:'Скрипка',k:'мелодия',m:{i:'violin',ph:PH.long,cen:76,v:.8}},
+    {n:'Бандонеон соло',k:'мелодия',m:{i:'bandoneon',ph:PH.tango,cen:72}},
+    {n:'Струнные',k:'длинные',c:{i:'strings',h:[[0,16,.7]],cen:64}},
+    {n:'Гитара',k:'нейлон',a:{i:'nylon',g:2,seq:ARP2,cen:64}},
+    {n:'Арфа',k:'пиццикато',a:{i:'harp',g:1,seq:[0,2,1,2,0,2,1,2,0,2,1,2,0,2,1,3],cen:72,v:.6}},
+    {n:'Аккордеон',k:'вздохи',c:{i:'accordion',h:[[2,2,.6],[6,2,.5],[10,2,.6],[14,2,.5]],cen:67}},
+    {n:'Подъём',k:'2 такта',fx:'riser'}]}
+  ]},
+ {id:'rap',name:'Таинственный рэп',sub:'Волны любви',bpm:80,cb:1,kit:'acoustic-kit',swing:.18,wet:.4,
+  note:'Ми минор · Em → Cmaj7 → G → D. Шкатулка, скрипка, хор и мягкий 808 — ночь, море и тайна.',
+  prog:[C(40,[0,3,7,14],'Em(add9)'),C(36,M7,'Cmaj7'),C(43,MA,'G'),C(38,MA,'D')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Бум-бэп',k:'классика',d:{kick:'x......x..x.....',snare:'....x.......x...'}},
+    {n:'Медленный',k:'вполовину',d:{kick:'x......x..x.....',snare:'........x.......'}},
+    {n:'Хэты',k:'с качем',d:{hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Трэп-хэты',k:'дробь',d:{hihat:'-.-.-.-r-.-.rrr-'}},
+    {n:'Шейкер',k:'шуршит',d:{shk:'..o...o...o...o.'}},
+    {n:'Щелчки',k:'с эхом',d:{clap:'....o.......o...'}},
+    {n:'Рим',k:'тихо',d:{rim:'..-...-..-...-..'}},
+    {n:'Винил',k:'треск',fx:'vinyl'},
+    {n:'Тарелка',k:'волна',fx:'swell'}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'808',k:'с ударом',b:{t:'808',p:[[0,7,0],[7,1,0],[10,6,7]]}},
+    {n:'808 длинный',k:'гудит',b:{t:'808',p:[[0,16,0]]}},
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,6,0],[8,8,0]]}},
+    {n:'808 вверх',k:'скользит',b:{t:'808',p:[[0,6,0],[6,4,0,{up:12}],[10,6,7]]}},
+    {n:'Пальцевый',k:'живой',b:{t:'smp',i:'fingerBass',p:[[0,3,0],[3,3,0],[8,4,7],[12,4,0]]}},
+    {n:'Фретлесс',k:'поёт',b:{t:'smp',i:'fretless',p:[[0,10,0],[10,6,7]]}},
+    {n:'Тёмный',k:'синт',b:{t:'smp',i:'synthBass',p:[[0,3,0],[3,3,0],[8,8,0]]}},
+    {n:'Волна',k:'медленная',b:{t:'wob',r:.5,lo:70,hi:480,q:2,p:[[0,16,0]]}},
+    {n:'Синкопа',k:'808',b:{t:'808',p:[[0,3,0],[3,3,0],[6,2,7],[10,4,0]]}}]},
+   {name:'Мелодия',hint:'можно все',pads:[
+    {n:'Шкатулка',k:'тайна',m:{i:'musicBox',ph:PH.box,cen:79,v:.85}},
+    {n:'Пианино',k:'арпеджио',a:{i:'piano',g:2,seq:ARP1,cen:67,v:.7}},
+    {n:'Скрипка',k:'волны',m:{i:'violin',ph:PH.long,cen:74,v:.75}},
+    {n:'Хор',k:'ночь',c:{i:'choir',h:[[0,16,.55]],cen:62}},
+    {n:'Тёмный пэд',k:'туман',c:{i:'darkPad',h:[[0,16,.7]],cen:57}},
+    {n:'Э-пиано',k:'аккорды',c:{i:'epiano',h:[[0,6,.6],[7,3,.4],[10,6,.5]],cen:62,s:.015}},
+    {n:'Колокол',k:'редко',m:{i:'bell',ph:PH.call,cen:76,v:.6}},
+    {n:'Арфа',k:'перебор',a:{i:'harp',g:2,seq:ARP3,cen:64,v:.7}},
+    {n:'Свирель',k:'зов',m:{i:'panFlute',ph:PH.lyr,cen:76,v:.65}}]}
+  ]},
+ {id:'dub',name:'Дабстеп',sub:'жёсткий, как раньше',bpm:140,cb:2,kit:'Techno',swing:0,wet:.3,
+  note:'Фа минор · Fm → Db → Ab → Eb. Воблы, гроул и лазеры — первая версия бокса.',
+  prog:[C(41,mi,'Fm'),C(37,MA,'Db'),C(44,MA,'Ab'),C(39,MA,'Eb')],
+  banks:[
+   {name:'Ударные',hint:'можно все',pads:[
+    {n:'Бочка',k:'вполовину',d:{kick:'x.........x.....'}},
+    {n:'Малый',k:'на 3',d:{snare:'........x.......'}},
+    {n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.o.-.'}},
+    {n:'Хэты 16',k:'с дробью',d:{hihat:'-o-o-o-o-o-o-orr'}},
+    {n:'Хлопок',k:'с эхом',d:{clap:'........x.......'}},
+    {n:'Открытый',k:'хэт',d:{ohat:'......o.......o.'}},
+    {n:'Брейк',k:'быстрый',d:{kick:'x.....x...x.....',snare:'....x.......x..-'}},
+    {n:'Томы',k:'проход',d:{tom1:'........................x.x.....',tom2:'............................x.x.',tom3:'..............................xx'}},
+    {n:'Рим',k:'перкуссия',d:{rim:'...o...o...o.o..'}}]},
+   {name:'Бас',hint:'один за раз',pads:[
+    {n:'Саб',k:'глубокий',b:{t:'sub',p:[[0,6,0],[8,4,0],[12,4,0]]}},
+    {n:'Вобл 1/4',k:'медленный',b:{t:'wob',r:1,lo:110,hi:1900,q:9,saw:1,p:[[0,16,0]]}},
+    {n:'Вобл 1/8',k:'классика',b:{t:'wob',r:2,lo:110,hi:2200,q:9,saw:1,p:[[0,8,0],[8,8,0]]}},
+    {n:'Вобл 1/16',k:'быстрый',b:{t:'wob',r:4,lo:140,hi:2400,q:9,saw:1,p:[[0,6,0],[6,4,0],[10,6,0]]}},
+    {n:'Триоль',k:'вобл 1/12',b:{t:'wob',r:3,lo:120,hi:2000,q:9,saw:1,p:[[0,16,0]]}},
+    {n:'Гроул',k:'грязный',b:{t:'wob',r:4,lo:300,hi:2600,q:13,saw:1,dist:1,p:[[0,2,0],[3,1,0],[6,2,12],[10,2,0],[12,4,7]]}},
+    {n:'Риз',k:'тёмный',b:{t:'wob',r:.25,lo:160,hi:900,q:4,saw:1,det:22,p:[[0,16,0]]}},
+    {n:'Падение',k:'вниз',b:{t:'wob',r:2,lo:150,hi:2000,q:9,saw:1,slide:.5,p:[[0,6,12],[8,8,12]]}},
+    {n:'Йой',k:'скорости',b:{t:'wob',lo:120,hi:2300,q:9,saw:1,p:[[0,4,0,{r:1}],[4,4,0,{r:2}],[8,4,7,{r:4}],[12,4,0,{r:3}]]}}]},
+   {name:'Синты и FX',hint:'можно все',pads:[
+    {n:'Аккорды',k:'пэд',c:{i:'pad',h:[[0,16,.7]],cen:60}},
+    {n:'Арпеджио',k:'квадрат',a:{i:'squareLead',g:1,seq:[0,1,2,1,0,1,2,3,0,1,2,1,0,1,2,3],cen:72,v:.45,l:.8}},
+    {n:'Лид',k:'мелодия',m:{i:'synthLead',ph:PH.lyr,cen:74,v:.6}},
+    {n:'Хор',k:'нарезка',c:{i:'choir',h:[[0,2,.7],[3,2,.6],[6,2,.7],[8,2,.7],[11,2,.6],[14,2,.7]],cen:67}},
+    {n:'Сирена',k:'тревога',fx:'siren'},
+    {n:'Лазер',k:'пиу',fx:'laser'},
+    {n:'Подъём',k:'2 такта',fx:'riser'},
+    {n:'Колокола',k:'блеск',m:{i:'bell',ph:PH.bell,cen:79,v:.6}},
+    {n:'Удар',k:'раз в 2 такта',fx:'impact'}]}
+  ]}
+];
+const BCOL=['d','b','s'];
+
+/* ---------- звук ---------- */
+let ctx=null,master,comp,revIn,revOut,bus={},noiseBuf,distCurve,softCurve,K=KITS[0],bpm=K.bpm;
+const SAMP={},DRUM={},_ld={};
+const sd=()=>60/bpm/4,beat=()=>60/bpm;
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const dbGain=(db,target)=>Math.pow(10,(target-db)/20);
+let _dec=null;
+function decodeCtx(){if(!_dec){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;_dec=new O(2,1,44100)}return _dec}
+function decode(ab){const c=decodeCtx();return new Promise((res,rej)=>{const p=c.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)})}
+async function fetchBuf(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return decode(await r.arrayBuffer())}
+const BANK=typeof SAMPLE_BANK!=='undefined'?SAMPLE_BANK:null;
+let loadDone=0,loadTotal=0;
+function tickLoad(){loadDone++;showLoad()}
+function showLoad(){const el=$('load');if(!el)return;el.textContent=loadDone<loadTotal?`Загрузка звуков: ${Math.round(loadDone/loadTotal*100)}%`:''}
+function loadInst(k){
+  if(SAMP[k])return Promise.resolve(true);if(_ld[k])return _ld[k];
+  const info=BANK&&BANK.inst[k];if(!info)return Promise.resolve(false);
+  loadTotal+=info.notes.length;showLoad();
+  return _ld[k]=Promise.all(info.notes.map(n=>fetchBuf(`samples/inst/${k}/${n}.mp3`).then(b=>{tickLoad();return[n,b]})))
+   .then(l=>{SAMP[k]={notes:info.notes,bufs:new Map(l),gain:dbGain(info.db,(BASS_INST.includes(k)?-19:-23)+(TRIM[k]||0))};return true})
+   .catch(e=>{console.warn('звук',k,e);delete _ld[k];return false});
+}
+function loadKit(kit){
+  if(DRUM[kit])return Promise.resolve(true);if(_ld['kit:'+kit])return _ld['kit:'+kit];
+  const lv=BANK&&BANK.drums[kit];if(!lv)return Promise.resolve(false);
+  const T={kick:-16,snare:-19,hihat:-28,tom1:-21,tom2:-21,tom3:-21};loadTotal+=6;showLoad();
+  return _ld['kit:'+kit]=Promise.all(Object.keys(T).map(f=>fetchBuf(`samples/drums/${kit}/${f}.mp3`).then(b=>{tickLoad();return[f,{buf:b,gain:dbGain(lv[f],T[f])}]})))
+   .then(l=>{DRUM[kit]=Object.fromEntries(l);return true}).catch(e=>{console.warn('кит',kit,e);delete _ld['kit:'+kit];return false});
+}
+function kitInstruments(k){const s=new Set();k.banks.forEach(b=>b.pads.forEach(p=>{const i=(p.c||p.a||p.m||{}).i||(p.b&&p.b.i);if(i)s.add(i)}));return[...s]}
+function loadKitSounds(k){return Promise.all([loadKit(k.kit),...kitInstruments(k).map(loadInst)])}
+
+function impulse(c,sec){const n=Math.floor(c.sampleRate*sec),b=c.createBuffer(2,n,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
+function build(c){
+  ctx=c;
+  comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;
+  master=ctx.createGain();master.gain.value=1.1;master.connect(comp);comp.connect(ctx.destination);
+  const rev=ctx.createConvolver();rev.buffer=impulse(ctx,2.8);revIn=ctx.createGain();revOut=ctx.createGain();revOut.gain.value=K.wet;
+  const pre=ctx.createBiquadFilter();pre.type='highpass';pre.frequency.value=250;revIn.connect(pre);pre.connect(rev);rev.connect(revOut);revOut.connect(master);
+  const vol={d:.9,b:.8,s:.75};for(const k in vol){bus[k]=ctx.createGain();bus[k].gain.value=vol[k];bus[k].connect(master)}
+  noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  distCurve=new Float32Array(1024);softCurve=new Float32Array(1024);
+  for(let i=0;i<1024;i++){const x=i/512-1;distCurve[i]=Math.tanh(x*4);softCurve[i]=Math.tanh(x*1.6)/Math.tanh(1.6)}
+}
+function init(){
+  if(ctx)return;
+  build(new (window.AudioContext||window.webkitAudioContext)());
+  if(ctx.createScriptProcessor){const rp=ctx.createScriptProcessor(4096,2,2),z=ctx.createGain();z.gain.value=0;comp.connect(rp);rp.connect(z);z.connect(ctx.destination);
+    rp.onaudioprocess=e=>{if(!R.on)return;const b=e.inputBuffer;R.ch[0].push(new Float32Array(b.getChannelData(0)));R.ch[1].push(new Float32Array(b.numberOfChannels>1?b.getChannelData(1):b.getChannelData(0)));R.len+=b.length}}
+}
+function out(node,b,send){node.connect(bus[b]);if(send>0){const s=ctx.createGain();s.gain.value=send;node.connect(s);s.connect(revIn)}}
+function ad(g,t,a,peak,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(peak,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
+function noise(t,dur){const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=true;s.start(t,Math.random());s.stop(t+dur);return s}
+function osc(type,f,t,dur){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.start(t);o.stop(t+dur+.05);return o}
+function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q!=null)b.Q.value=q;return b}
+
+/* записанный инструмент; пока не загрузился — мягкий синтезатор */
+function smp(inst,m,t,dur,v,b,send){
+  const I=SAMP[inst],rel=REL[inst]||.2;
+  if(!I){const o=osc(inst&&BASS_INST.includes(inst)?'triangle':'sine',mf(m),t,dur+rel),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v,t+.01);g.gain.setValueAtTime(.12*v,t+dur);g.gain.exponentialRampToValueAtTime(.0001,t+dur+rel);o.connect(g);out(g,b,send);return}
+  let n=I.notes[0];for(const x of I.notes)if(Math.abs(x-m)<Math.abs(n-m))n=x;
+  const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=I.bufs.get(n);src.playbackRate.value=Math.pow(2,(m-n)/12);
+  const pk=I.gain*v;g.gain.setValueAtTime(pk,t);g.gain.setValueAtTime(pk,t+dur);g.gain.exponentialRampToValueAtTime(.0001,t+dur+rel);
+  src.connect(g);src.start(t);src.stop(t+dur+rel+.05);out(g,b,send);
+}
+function dsmp(name,t,v){
+  const D=DRUM[K.kit];
+  if(!D){({kick:()=>kick(t,v),snare:()=>snareS(t,v),hihat:()=>hatS(t,v),tom1:()=>tomS(t,180,v),tom2:()=>tomS(t,140,v),tom3:()=>tomS(t,110,v)})[name]();return}
+  const s=D[name],src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=s.buf;g.gain.value=s.gain*v;src.connect(g);src.start(t);out(g,'d',name==='snare'||name.startsWith('tom')?.18:0);
+}
+function kick(t,v){const o=osc('sine',150,t,.45),g=ctx.createGain();o.frequency.exponentialRampToValueAtTime(45,t+.12);ad(g,t,.003,.8*v,.4);o.connect(g);out(g,'d')}
+function snareS(t,v){const n=noise(t,.25),g=ctx.createGain(),h=filt('highpass',1000);ad(g,t,.002,.4*v,.2);n.connect(h);h.connect(g);out(g,'d',.25)}
+function hatS(t,v){const n=noise(t,.08),g=ctx.createGain(),h=filt('highpass',7500);ad(g,t,.001,.2*v,.05);n.connect(h);h.connect(g);out(g,'d')}
+function tomS(t,f,v){const o=osc('sine',f*1.6,t,.35),g=ctx.createGain();o.frequency.exponentialRampToValueAtTime(f,t+.1);ad(g,t,.003,.5*v,.3);o.connect(g);out(g,'d',.2)}
+function shk(t,v){const n=noise(t,.1),g=ctx.createGain(),f=filt('bandpass',6500,.9);ad(g,t,.004,.32*v,.06);n.connect(f);f.connect(g);out(g,'d',.1)}
+function rim(t,v){const n=noise(t,.06),g=ctx.createGain(),f=filt('bandpass',3000,7);ad(g,t,.001,1.4*v,.045);n.connect(f);f.connect(g);out(g,'d',.25)}
+function clap(t,v){const n=noise(t,.4),f=filt('bandpass',1300,1.1),g=ctx.createGain(),p=1.3*v;g.gain.setValueAtTime(.0001,t);
+  [0,.011,.022].forEach(o=>{g.gain.setValueAtTime(p,t+o);g.gain.exponentialRampToValueAtTime(p*.15,t+o+.009)});g.gain.setValueAtTime(p,t+.033);g.gain.exponentialRampToValueAtTime(.0001,t+.24);n.connect(f);f.connect(g);out(g,'d',.5)}
+function ohat(t,v){const n=noise(t,.4),g=ctx.createGain(),h=filt('highpass',7000);ad(g,t,.002,.2*v,.32);n.connect(h);h.connect(g);out(g,'d',.15)}
+function hit(name,t,v){if(name==='shk')shk(t,v);else if(name==='rim')rim(t,v);else if(name==='clap')clap(t,v);else if(name==='ohat')ohat(t,v);else dsmp(name,t,v)}
+
+/* басы */
+function env(g,t,dur,pk){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.012);g.gain.setValueAtTime(pk,t+Math.max(.02,dur-.04));g.gain.linearRampToValueAtTime(0,t+dur)}
+function sub(t,dur,f){const o=osc('sine',f,t,dur),g=ctx.createGain();env(g,t,dur,.17);o.connect(g);out(g,'b')}
+function b808(t,dur,f,o){const x=osc('sine',f*1.5,t,dur),g=ctx.createGain(),ws=ctx.createWaveShaper();ws.curve=softCurve;
+  x.frequency.exponentialRampToValueAtTime(f,t+.05);if(o&&o.up){x.frequency.setValueAtTime(f,t+dur*.45);x.frequency.exponentialRampToValueAtTime(f*Math.pow(2,o.up/12),t+dur*.9)}
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.22,t+.008);g.gain.setValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.11,t+Math.min(dur,1.2));g.gain.linearRampToValueAtTime(0,t+dur);
+  x.connect(ws);ws.connect(g);out(g,'b')}
+function wob(t,dur,f,o){
+  const g=ctx.createGain(),fl=filt('lowpass',o.lo,o.q||4);
+  const ws=o.saw?['sawtooth','square']:['sawtooth','triangle'];
+  ws.forEach((w,i)=>{const x=osc(w,f,t,dur);x.detune.value=(i?1:-1)*(o.det||7);if(o.slide)x.frequency.exponentialRampToValueAtTime(f*o.slide,t+dur);x.connect(fl)});
+  let node=fl;if(o.dist){const d=ctx.createWaveShaper();d.curve=distCurve;fl.connect(d);node=d}
+  const s=osc('sine',f,t,dur),sg=ctx.createGain();sg.gain.value=.55;if(o.slide)s.frequency.exponentialRampToValueAtTime(f*o.slide,t+dur);s.connect(sg);sg.connect(g);
+  node.connect(g);env(g,t,dur,o.saw?.16:.13);
+  if(o.r){const p=beat()/o.r;for(let k=0;k*p<dur;k++){const a=t+k*p;fl.frequency.setValueAtTime(o.lo,a);fl.frequency.exponentialRampToValueAtTime(o.hi,a+p*.45);fl.frequency.exponentialRampToValueAtTime(o.lo,a+p*.95)}}
+  out(g,'b');
+}
+
+/* эффекты */
+const FX={
+ swell:{len:32,p:(s,t)=>{if(s!==16)return;const d=16*sd(),n=noise(t,d),f=filt('highpass',300),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(5000,t+d);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+d-.01);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'d',.5)}},
+ riser:{len:32,p:(s,t)=>{if(s!==0)return;const d=32*sd(),n=noise(t,d),f=filt('bandpass',300,2.5),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(7000,t+d);
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'s',.55)}},
+ vinyl:{len:16,p:(s,t)=>{if(s===0){const d=16*sd(),n=noise(t,d),f=filt('bandpass',2500,.6),g=ctx.createGain();g.gain.value=.012;n.connect(f);f.connect(g);out(g,'d')}
+   const k=Math.random()<.6?1:Math.random()<.5?2:0;for(let i=0;i<k;i++){const tt=t+Math.random()*sd(),n=noise(tt,.01),f=filt('highpass',1500),g=ctx.createGain();ad(g,tt,.0005,.05+Math.random()*.12,.004);n.connect(f);f.connect(g);out(g,'d')}}},
+ siren:{len:32,p:(s,t)=>{if(s!==0)return;const d=32*sd(),o=osc('sine',600,t,d),g=ctx.createGain();for(let k=0;k<4;k++){o.frequency.setValueAtTime(600,t+k*d/4);o.frequency.linearRampToValueAtTime(1300,t+k*d/4+d/8);o.frequency.linearRampToValueAtTime(600,t+(k+1)*d/4)}
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.1);g.gain.setValueAtTime(.06,t+d-.1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);out(g,'s',.4)}},
+ laser:{len:16,p:(s,t)=>{if(s!==2&&s!==6&&s!==14)return;const o=osc('square',2400,t,.25),g=ctx.createGain();o.frequency.exponentialRampToValueAtTime(90,t+.22);ad(g,t,.002,.1,.22);o.connect(g);out(g,'s',.3)}},
+ impact:{len:32,p:(s,t)=>{if(s!==0)return;const o=osc('sine',120,t,1.5),g=ctx.createGain();o.frequency.exponentialRampToValueAtTime(28,t+.5);ad(g,t,.003,.9,1.4);o.connect(g);out(g,'s',.3);
+   const n=noise(t,2),f=filt('lowpass',6000),g2=ctx.createGain();f.frequency.exponentialRampToValueAtTime(300,t+1.5);ad(g2,t,.003,.35,1.6);n.connect(f);f.connect(g2);out(g2,'s',.6)}}
+};
+
+/* аккорды */
+function chordAt(st){return K.prog[Math.floor(st/16/K.cb)%K.prog.length]}
+function voice(ch,cen){const s=new Set(ch.iv.map(i=>{let n=ch.r+i;while(n<cen-6)n+=12;while(n>=cen+6)n-=12;return n}));return[...s].sort((a,b)=>a-b)}
+const toneOf=(ts,i)=>ts[i%ts.length]+12*Math.floor(i/ts.length);
+function bassRoot(ch){let r=ch.r;while(r>=40)r-=12;while(r<28)r+=12;return r}
+
+/* превращает описание квадрата в функцию p(шаг, время, глобальный шаг) */
+function makePlay(p){
+  if(p.d){const L=Math.max(...Object.values(p.d).map(x=>x.length)),V={x:1,o:.6,'-':.35};p.len=L;
+    return(s,t)=>{for(const k in p.d){const c=p.d[k][s%p.d[k].length];if(c==='r'){hit(k,t,.45);hit(k,t+sd()/2,.35)}else if(V[c])hit(k,t,V[c])}}}
+  if(p.fx){p.len=FX[p.fx].len;return FX[p.fx].p}
+  if(p.b){const B=p.b;p.len=16;return(s,t,st)=>{for(const n of B.p){if(n[0]!==s)continue;const ch=chordAt(st),r=bassRoot(ch);
+      const m=typeof n[2]==='string'?r+ch.iv[+n[2].slice(1)]:r+n[2],dur=n[1]*sd(),o=n[3]?{...B,...n[3]}:B;
+      if(B.t==='smp')smp(B.i,m,t,dur*.92,1,'b',0);else if(B.t==='sub')sub(t,dur,mf(m));else if(B.t==='808')b808(t,dur,mf(m),o);else wob(t,dur,mf(m),o)}}}
+  if(p.c){const c=p.c;p.len=c.len||16;return(s,t,st)=>{for(const h of c.h){if(h[0]!==s)continue;voice(chordAt(st),c.cen).forEach((m,i)=>smp(c.i,m,t+i*(c.s||0),h[1]*sd(),h[2]*(c.v||1)*.75,'s',K.wet*.6))}}}
+  if(p.a){const a=p.a;p.len=16;return(s,t,st)=>{if(s%a.g)return;const ts=voice(chordAt(st),a.cen),i=a.seq[(s/a.g)%a.seq.length];smp(a.i,toneOf(ts,i),t,(a.l||a.g)*sd(),a.v||.75,'s',K.wet*.5)}}
+  if(p.m){const m=p.m;p.len=m.len||64;return(s,t,st)=>{for(const n of m.ph){if(n[0]!==s)continue;smp(m.i,toneOf(voice(chordAt(st),m.cen),n[2]),t,n[1]*sd()*.95,m.v||.8,'s',K.wet*.7)}}}
+  return()=>{};
+}
+
+/* ---------- интерфейс ---------- */
+let pads=[],playing=false,step=0,nextT=0,timer=null,vis=[];
+const leds=$('leds');leds.innerHTML='<i></i>'.repeat(16);
+function renderKits(){$('kits').innerHTML=KITS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${k===K}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
+function renderBanks(){
+  $('banks').innerHTML=K.banks.map((b,bi)=>`<div class="bank" style="--c:var(--${BCOL[bi]});--t:var(--${BCOL[bi]}t)"><h2><b></b>${b.name} <em>· ${b.hint}</em></h2><div class="grid">${b.pads.map((p,i)=>`<button class="pad" data-b="${bi}" data-i="${i}"><span>${p.n}</span><small>${p.k}</small></button>`).join('')}</div></div>`).join('');
+  pads=[];K.banks.forEach((b,bi)=>b.pads.forEach((p,i)=>{p.bank=bi;p.on=false;p.want=undefined;p.start=0;p.play=p.play||makePlay(p);p.el=document.querySelector(`.pad[data-b="${bi}"][data-i="${i}"]`);pads.push(p)}));
+  $('kitNote').textContent=K.note;$('chord').textContent='';
+}
+function setKit(id){
+  const k=KITS.find(x=>x.id===id);if(!k||k===K&&pads.length)return;
+  if(playing)stop();K=k;bpm=k.bpm;$('bv').textContent=bpm+' BPM';document.body.dataset.kit=k.id;
+  if(revOut)revOut.gain.value=k.wet;
+  renderKits();renderBanks();loadKitSounds(k).then(showLoad);
+  try{localStorage.setItem('lfgc_box_kit',k.id)}catch(e){}
+}
+function paint(p){p.el.classList.toggle('on',p.on);p.el.classList.toggle('q',!p.on&&p.want===true);p.el.classList.toggle('qo',p.on&&p.want===false);if(!p.on)p.el.style.setProperty('--p','0%')}
+function tap(p){
+  init();if(ctx.state==='suspended')ctx.resume();
+  if(p.want!==undefined)p.want=undefined;
+  else if(p.on)p.want=false;
+  else{p.want=true;if(p.bank===1)pads.forEach(q=>{if(q!==p&&q.bank===1){q.want=q.on?false:undefined;paint(q)}})}
+  paint(p);if(!playing&&p.want)start();
+}
+function sched(st,t){
+  if(st%16===0){for(const p of pads)if(p.want!==undefined){p.on=p.want;p.want=undefined;p.start=st;vis.push({t,f:()=>paint(p)})}
+    const ch=chordAt(st);vis.push({t,f:()=>{$('chord').textContent=ch.n}})}
+  const tt=t+(st%2?K.swing*sd():0);
+  for(const p of pads)if(p.on){const s=(st-p.start)%p.len;try{p.play(s,tt,st)}catch(e){console.warn(e)}if(st%2===0)vis.push({t,f:()=>p.on&&p.el.style.setProperty('--p',(s+1)/p.len*100+'%')})}
+  vis.push({t,f:()=>{[...leds.children].forEach((l,i)=>l.classList.toggle('l',i===st%16));if(st%4===0){const g=document.querySelectorAll('.grid');g.forEach(x=>x.classList.add('b'));setTimeout(()=>g.forEach(x=>x.classList.remove('b')),90)}}});
+}
+function tick(){while(nextT<ctx.currentTime+.12){sched(step,nextT);nextT+=sd();step++}}
+const playB=$('play');
+function start(){init();ctx.resume();playing=true;step=0;nextT=ctx.currentTime+.06;tick();timer=setInterval(tick,25);playB.classList.add('on');playB.textContent='■ Стоп'}
+function stop(){playing=false;clearInterval(timer);vis=[];pads.forEach(p=>{p.on=false;p.want=undefined;paint(p)});[...leds.children].forEach(l=>l.classList.remove('l'));$('chord').textContent='';playB.classList.remove('on');playB.textContent='▶ Играть'}
+(function loop(){if(ctx&&ctx.currentTime!=null){const now=ctx.currentTime;vis=vis.filter(v=>{if(v.t<=now){v.f();return false}return true})}requestAnimationFrame(loop)})();
+
+$('kits').addEventListener('click',e=>{const b=e.target.closest('.kit');if(b)setKit(b.dataset.k)});
+$('banks').addEventListener('pointerdown',e=>{const el=e.target.closest('.pad');if(!el)return;e.preventDefault();tap(K.banks[+el.dataset.b].pads[+el.dataset.i])});
+$('banks').addEventListener('keydown',e=>{const el=e.target.closest('.pad');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(K.banks[+el.dataset.b].pads[+el.dataset.i])}});
+playB.onclick=()=>{if(playing)stop();else{start();if(!pads.some(p=>p.want)){const B=K.banks;[B[0].pads[0],B[1].pads[0],B[2].pads[0]].forEach(p=>{p.want=true;paint(p)})}}};
+$('clr').onclick=()=>pads.forEach(p=>{p.want=p.on?false:undefined;paint(p)});
+const setB=d=>{bpm=Math.min(180,Math.max(60,bpm+d));$('bv').textContent=bpm+' BPM'};
+$('bm').onclick=()=>setB(-5);$('bp').onclick=()=>setB(5);
+
+/* ---------- запись в MP3 ---------- */
+const R={on:false,ch:[[],[]],len:0,n:0,t0:0,iv:null},recB=$('rec'),rl=$('rl'),msg=$('msg');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function loadLame(){if(window.lamejs)return Promise.resolve(true);return new Promise(res=>{const s=document.createElement('script');s.src='vendor/lame.min.js';s.onload=()=>res(!!window.lamejs);s.onerror=()=>res(false);document.head.appendChild(s)})}
+function joinCh(c,len){const a=new Float32Array(len);let o=0;for(const x of c){a.set(x.subarray(0,Math.min(x.length,len-o)),o);o+=x.length;if(o>=len)break}return a}
+const i16=f=>{const a=new Int16Array(f.length);for(let i=0;i<f.length;i++){const c=Math.max(-1,Math.min(1,f[i]));a[i]=c<0?c*0x8000:c*0x7fff}return a};
+async function encode(L,Rr,sr){
+  if(await loadLame()){const enc=new lamejs.Mp3Encoder(2,sr,192),l=i16(L),r=i16(Rr),out=[];
+    for(let i=0;i<l.length;i+=1152){const m=enc.encodeBuffer(l.subarray(i,i+1152),r.subarray(i,i+1152));if(m.length)out.push(new Uint8Array(m))}
+    const e=enc.flush();if(e.length)out.push(new Uint8Array(e));return{blob:new Blob(out,{type:'audio/mpeg'}),ext:'mp3'}}
+  const n=L.length,buf=new ArrayBuffer(44+n*4),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*4,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*4,true);
+  const l=i16(L),r=i16(Rr);for(let i=0,o=44;i<n;i++,o+=4){v.setInt16(o,l[i],true);v.setInt16(o+2,r[i],true)}
+  return{blob:new Blob([buf],{type:'audio/wav'}),ext:'wav'};
+}
+recB.onclick=async()=>{
+  init();ctx.resume();
+  if(!R.on){R.ch=[[],[]];R.len=0;R.on=true;R.t0=Date.now();recB.classList.add('on');rl.textContent='0:00';R.iv=setInterval(()=>rl.textContent=fmt((Date.now()-R.t0)/1000),250);msg.textContent='Идёт запись…';return}
+  R.on=false;clearInterval(R.iv);recB.classList.remove('on');rl.textContent='Запись';
+  if(!R.len){msg.textContent='Ничего не записалось.';return}
+  msg.textContent='Сохраняю в MP3…';
+  const len=R.len,L=joinCh(R.ch[0],len),Rr=joinCh(R.ch[1],len);R.ch=[[],[]];
+  const{blob,ext}=await encode(L,Rr,ctx.sampleRate),url=URL.createObjectURL(blob),n=++R.n,name=`bit-boks-${K.id}-${n}.${ext}`;
+  const d=document.createElement('div');d.className='take';
+  d.innerHTML=`<b></b><audio controls src="${url}"></audio><a class="btn" href="${url}" download="${name}">Скачать ${ext.toUpperCase()}</a><button class="btn del">Удалить</button>`;
+  d.querySelector('b').textContent=`${K.name} · трек ${n} · ${fmt(len/ctx.sampleRate)}`;
+  d.querySelector('.del').onclick=()=>{URL.revokeObjectURL(url);d.remove()};
+  $('list').prepend(d);msg.textContent='';
+};
+
+/* ---------- старт ---------- */
+let saved='chill';try{saved=localStorage.getItem('lfgc_box_kit')||'chill'}catch(e){}
+K=null;setKit(KITS.some(k=>k.id===saved)?saved:'chill');
+
+/* проверка громкости без звука (для разработки): BOX.render('chill',0,0) */
+window.BOX={KITS,async render(kid,bi,pi,bars=4){
+  const k=KITS.find(x=>x.id===kid);await loadKitSounds(k);const prevK=K,G=[ctx,master,comp,revIn,revOut,bus,noiseBuf];K=k;bus={};
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(2,Math.ceil(44100*(bars*16*60/k.bpm/4+3)),44100);bpm=k.bpm;build(c);
+  const p=k.banks[bi].pads[pi],play=p.play||makePlay(p);let t=.05;for(let st=0;st<bars*16;st++){play(st%p.len,t+(st%2?k.swing*sd():0),st);t+=sd()}
+  const buf=await c.startRendering(),d=buf.getChannelData(0);let s=0,pk=0;for(const x of d){s+=x*x;pk=Math.max(pk,Math.abs(x))}
+  K=prevK;[ctx,master,comp,revIn,revOut,bus,noiseBuf]=G;bpm=K.bpm;
+  return{name:p.n,rms:+(20*Math.log10(Math.sqrt(s/d.length)+1e-9)).toFixed(1),peak:+(20*Math.log10(pk+1e-9)).toFixed(1)}}};
+}
