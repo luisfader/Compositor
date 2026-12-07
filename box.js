@@ -166,10 +166,103 @@ const KITS=[
 ];
 const BCOL=['d','b','s'];
 
+
+/* ---------- «Волны любви»: те же звуки, что в песнях Луиса (стили ondedamore, volny2–4, rapmist2 из data.js и variants.js) ---------- */
+PH.waltz=[[0,8,2],[8,4,1],[12,12,0],[24,8,3],[32,4,2],[36,12,1]];
+PH.waltz2=[[0,12,0],[12,12,1],[24,6,2],[30,6,3],[36,12,2]];
+const TRI_PH={lyr:'waltz',long:'waltz2',box:'waltz',bell:'waltz2',tango:'waltz',call:'waltz2'};
+const HITS={pad2:[[0,8,.8],[8,8,.75]],off:[[2,1,.9],[6,1,.85],[10,1,.9],[14,1,.85]],eighth:[[0,2,1],[2,2,.7],[4,2,.85],[6,2,.7],[8,2,.95],[10,2,.7],[12,2,.85],[14,2,.7]],
+  pluck:[[2,1,.9],[3,1,.6],[6,1,.85],[7,1,.6],[10,1,.9],[11,1,.6],[14,1,.85],[15,1,.6]],whole:[[0,16,.8]]};
+const HITS3={pad2:[[0,12,.8]],off:[[4,2,.7],[8,2,.7]],eighth:[[0,2,1],[2,2,.7],[4,2,.85],[6,2,.7],[8,2,.85],[10,2,.7]],pluck:[[4,1,.9],[5,1,.6],[8,1,.9],[9,1,.6]],whole:[[0,12,.8]],waltz:[[0,4,.9],[4,4,.5],[8,4,.5]]};
+const BP={long:[[0,8,0],[8,8,7]],oct8:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,12],[12,2,0],[14,2,7]],root8:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0],[12,2,7],[14,2,12]],
+  one3:[[0,4,0],[4,4,7],[8,4,0],[12,4,7]],b808:[[0,7,0],[7,1,0],[10,6,7]],fing:[[0,4,0],[6,2,0],[8,4,7],[12,4,0]]};
+const BP3={long:[[0,12,0]],oct8:[[0,2,0],[2,2,12],[4,2,0],[6,2,12],[8,2,0],[10,2,7]],root8:[[0,2,0],[2,2,0],[4,2,0],[6,2,0],[8,2,0],[10,2,0]],
+  one3:[[0,4,0],[4,4,7],[8,4,7]],b808:[[0,8,0],[8,4,7]],fing:[[0,4,0],[6,2,0],[8,4,7]]};
+const INAME={piano:'Пианино',violin:'Скрипка',cello:'Виолончель',choir:'Хор',strings:'Струнные',harp:'Арфа',nylon:'Гитара',pluck:'Плак',bell:'Колокол',musicBox:'Шкатулка',
+  synthBass:'Синт-бас',pickBass:'Бас-медиатор',upright:'Контрабас',fingerBass:'Пальцевый',fretless:'Фретлесс',cleanGuitar:'Чистая гитара',steel:'Акустика',distGuitar:'Перегруз',
+  brass:'Медь',whistle:'Свистулька',synthLead:'Синт-лид',pad:'Пэд',sub:'Саб','808':'808',wob:'Волна'};
+const ST={
+ ondedamore:{album:'Волны любви',bpm:76,kit:'Kit3',dv:.55,wet:.5,dr:{kick:'x.......x.......',rim:'............o...',shk:'..o...o...o...o.'},
+  progs:[['i','VI','III','VII'],['VI','III','VII','i'],['i','iv','VI','V'],['i','VI','iv','V7'],['VI','VII','III','i'],['i','VII','VI','VII']],
+  comp:{a:{i:'piano',g:2,seq:[0,1,2,3,2,1,2,1],cen:64}},bass:{t:'smp',i:'cello',oc:12,p:'long'},mel:{i:'violin',ph:'lyr',cen:74}},
+ volny2:{album:'Волны любви 2 · Крепость в полумраке',bpm:76,kit:'acoustic-kit',dv:.65,wet:.55,dr:{kick:'x.......x.......',snare:'........o.......',tom3:'............o.o.',tom2:'..............o.'},
+  progs:[['i','bII','i','i'],['i','iv','i','bII'],['VI','iv','V','i'],['VI','VII','i','i'],['i','VII','VI','v'],['i','III','iv','bII']],
+  comp:{c:{i:'strings',h:'pad2',cen:62}},bass:{t:'smp',i:'cello',oc:12,p:[[0,8,0],[8,6,0],[14,2,7]]},mel:{i:'choir',ph:'long',cen:69}},
+ volny3:{album:'Волны любви 3 · Город без улыбок',bpm:104,kit:'Techno',dv:1,wet:.35,dr:{kick:'x...x...x...x...',clap:'....o.......o...',ohat:'..o...o...o...o.',hihat:'-.-.-.-.-.-.-.-.'},
+  progs:[['i','VI','III','V'],['i','VI','iv','v'],['i','VII','iv','i'],['i','V','iv','i'],['VI','VII','i','i'],['i','VI','iv','V']],
+  comp:{c:{i:'pluck',h:'pluck',cen:64}},bass:{t:'smp',i:'synthBass',p:'oct8'},mel:{i:'piano',ph:'box',cen:74}},
+ volny4:{album:'Волны любви 4 · Нарисованный мир',bpm:128,kit:'acoustic-kit',dv:1,wet:.3,dr:{kick:'x.......x.x.....',snare:'....x.......x...',hihat:'o.-.o.-.o.-.o.-.'},
+  progs:[['VI','iv','i','i'],['i','VI','ii°','V'],['iv','V','i','VI'],['i','VII','VI','V'],['VI','VII','i','i'],['VI','iv','VI','VII']],
+  comp:{c:{i:'cleanGuitar',h:'eighth',cen:60,s:.018}},bass:{t:'smp',i:'pickBass',p:'root8'},mel:{i:'synthLead',ph:'lyr',cen:74}},
+ rapmist2:{album:'Таинственный рэп 2 (Волны любви)',bpm:80,kit:'acoustic-kit',dv:.9,wet:.45,swing:.2,dr:{kick:'x......x..x.....',snare:'........x.......',hihat:'o.-.o.-.o.-.o.-.',shk:'..o...o...o...o.'},
+  progs:[['i','VI','III','VII'],['VI','III','VII','i'],['i','iv','VI','V'],['i','VI','iv','V7'],['VI','VII','III','i'],['i','VII','VI','VII']],
+  comp:{a:{i:'piano',g:2,seq:[0,1,2,3,2,1,2,1],cen:64}},bass:{t:'808',p:'b808'},mel:{i:'violin',ph:'long',cen:74}}
+};
+const SONGS=[
+ ['ondedamore','«Волны любви»',{}],
+ ['ondedamore','«Глубина любви»',{bpm:68,mel:{i:'choir',ph:'long',cen:69},comp:{a:{i:'harp',g:2,seq:[0,1,2,3,2,1,2,1],cen:64}}}],
+ ['ondedamore','«Дождь»',{bpm:82,comp:{a:{i:'piano',g:1,seq:[0,2,1,3,2,1,3,2],cen:72,v:.6}},mel:{i:'strings',ph:'long',cen:72},progs:[['i','VI','iv','V'],['i','VII','VI','V'],['i','III','VII','i']]}],
+ ['ondedamore','«Тайна в твоих слезах»',{bpm:84,comp:{a:{i:'nylon',g:2,seq:[0,1,2,1,3,1,2,1],cen:62}},mel:{i:'violin',ph:'lyr',cen:74},progs:[['i','VII','VI','V'],['i','iv','V','i'],['VI','V','i','i']]}],
+ ['volny2','«Крепость в полумраке»',{}],
+ ['volny2','«Вердеград»',{bpm:80,progs:[['i','VII','VI','v'],['i','v','VI','VII'],['i','VII','i','v']],mel:{i:'cello',ph:'long',cen:60}}],
+ ['volny2','«Танцуй со мной под луной»',{bpm:96,tri:1,dr:{kick:'x...........',rim:'....o...o...'},comp:{c:{i:'strings',h:'waltz',cen:62}},bass:{t:'smp',i:'cello',oc:12,p:'one3'},mel:{i:'violin',ph:'lyr',cen:74}}],
+ ['volny2','«Гимн Вердеграда»',{bpm:84,dv:.9,dr:{kick:'x.......x.......',snare:'....x.......x...',tom3:'............xoxo'},comp:{c:{i:'brass',h:'pad2',cen:60}},mel:{i:'choir',ph:'long',cen:69},progs:[['i','VI','III','VII'],['VI','VII','i','i'],['i','iv','V','i']]}],
+ ['volny3','«Город без улыбок»',{}],
+ ['volny3','«Улыбаюсь без страха»',{bpm:100,progs:[['i','VI','III','V'],['i','VI','III','VII']],comp:{c:{i:'piano',h:'off',cen:62}},mel:{i:'synthLead',ph:'box',cen:74}}],
+ ['volny3','«Я твоя»',{bpm:92,dr:{kick:'x.........x.....',snare:'........x.......',hihat:'-.-.-.-.-.-.-.-.'},comp:{c:{i:'pad',h:'pad2',cen:60}},mel:{i:'piano',ph:'long',cen:74}}],
+ ['volny3','«Однажды мы поедем к морю»',{bpm:108,major:1,progs:[['I','V','vi','IV'],['vi','IV','I','V'],['I','iii','IV','V']],comp:{c:{i:'steel',h:'eighth',cen:60,s:.018}},mel:{i:'whistle',ph:'lyr',cen:79}}],
+ ['volny4','«Нарисованный мир»',{}],
+ ['volny4','«Бури сердца»',{bpm:136,progs:[['i','VI','ii°','V'],['i','iv','ii°','V']],comp:{c:{i:'distGuitar',h:'eighth',cen:52,pw:1}},mel:{i:'violin',ph:'lyr',cen:76}}],
+ ['volny4','«Миражи»',{bpm:124,kit:'Techno',progs:[['iv','V','i','VI'],['VI','iv','V','i']],comp:{a:{i:'pluck',g:1,seq:[0,1,2,3,2,1,2,3],cen:67}}}],
+ ['volny4','«Каменный сон»',{bpm:118,progs:[['i','VII','VI','V'],['VI','V','i','i']],comp:{c:{i:'strings',h:'pad2',cen:62}},mel:{i:'cello',ph:'long',cen:60}}],
+ ['rapmist2','«Таинственный рэп 2»',{}]
+];
+const NN=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+function roman(sym,tonic,major){
+  let s=sym,flat=0;if(s[0]==='b'){flat=1;s=s.slice(1)}
+  const sev=/7$/.test(s);s=s.replace('7','');const dim=s.includes('°');s=s.replace('°','');
+  const up=s===s.toUpperCase(),deg=['I','II','III','IV','V','VI','VII'].indexOf(s.toUpperCase());
+  const MAJ=[0,2,4,5,7,9,11],MIN=[0,2,3,5,7,8,10],semi=flat?MAJ[deg]-1:(major?MAJ:MIN)[deg];
+  let iv=dim?[0,3,6]:up?[0,4,7]:[0,3,7];if(sev)iv=[...iv,10];
+  const r=tonic+semi;return C(r,iv,NN[r%12]+(dim?'°':up?'':'m')+(sev?'7':''));
+}
+function songKit(si){
+  const [sid,title,o]=SONGS[si],base=ST[sid],S={...base,...o},tri=!!S.tri,B=tri?12:16,H=tri?HITS3:HITS,P=tri?BP3:BP;
+  const ph=x=>tri?(TRI_PH[x]||x):x,hits=h=>typeof h==='string'?H[h]||H.pad2:h,bp=p=>typeof p==='string'?P[p]:p;
+  const fix=sp=>{if(sp.c)return{c:{...sp.c,h:hits(sp.c.h)}};if(sp.a)return{a:{...sp.a}};if(sp.m)return{m:{...sp.m,ph:ph(sp.m.ph)}};return sp};
+  const dots=n=>'.'.repeat(n);
+  const drums=[{n:'Ритм песни',k:'как в песне',d:S.dr}].concat(tri?[
+    {n:'Бочка',k:'на раз',d:{kick:'x.....-.....'}},{n:'Малый',k:'на два и три',d:{snare:'....o...o...'}},{n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.'}},
+    {n:'Шейкер',k:'шуршит',d:{shk:'-o-o-o-o-o-o'}},{n:'Рим',k:'тихо',d:{rim:'........o...'}},{n:'Литавры',k:'раскат',d:{tom3:dots(18)+'o.x.x.'}},
+    {n:'Хлопок',k:'с эхом',d:{clap:'....o.......'}},{n:'Тарелка',k:'волна',fx:'swell'}]:[
+    {n:'Тихий',k:'бочка и рим',d:{kick:'x.......x.......',rim:'....o.......o...'}},{n:'Бочка',k:'основа',d:{kick:'x.......x.x.....'}},{n:'Малый',k:'2 и 4',d:{snare:'....o.......o...'}},
+    {n:'Хэты',k:'восьмые',d:{hihat:'o.-.o.-.o.-.o.-.'}},{n:'Шейкер',k:'шуршит',d:{shk:'..o...o...o...o.'}},{n:'Рим',k:'тихо',d:{rim:'............o...'}},
+    {n:'Литавры',k:'раскат',d:{tom2:dots(24)+'o.o.....',tom3:dots(28)+'x.xx'}},{n:'Тарелка',k:'волна',fx:'swell'}]);
+  const sb={...S.bass,p:bp(S.bass.p)},bn=INAME[sb.t==='smp'?sb.i:sb.t]||'Бас';
+  const balt=[
+    {n:'Виолончель',k:'длинно',b:{t:'smp',i:'cello',oc:12,p:P.long}},{n:'Синт-бас',k:'октавы',b:{t:'smp',i:'synthBass',p:P.oct8}},
+    {n:'Бас-медиатор',k:'восьмые',b:{t:'smp',i:'pickBass',p:P.root8}},{n:'Контрабас',k:'шаги',b:{t:'smp',i:'upright',p:P.one3}},
+    {n:'808',k:'с ударом',b:{t:'808',p:P.b808}},{n:'Саб',k:'глубокий',b:{t:'sub',p:P.long}},{n:'Пальцевый',k:'живой',b:{t:'smp',i:'fingerBass',p:P.fing}},
+    {n:'Фретлесс',k:'поёт',b:{t:'smp',i:'fretless',p:P.long}},{n:'Волна',k:'мягкая',b:{t:'wob',r:.5,lo:80,hi:520,q:1.5,p:P.long}}
+  ].filter(x=>(x.b.t==='smp'?x.b.i:x.b.t)!==(sb.t==='smp'?sb.i:sb.t)).slice(0,8);
+  const ci=(S.comp.c||S.comp.a).i,mi=S.mel.i;
+  const malt=[
+    {n:'Пианино',k:'волны',a:{i:'piano',g:2,seq:[0,1,2,3,2,1,2,1],cen:64,v:.7}},{n:'Скрипка',k:'мелодия',m:{i:'violin',ph:ph('long'),cen:76,v:.8}},
+    {n:'Хор',k:'аа-аа',c:{i:'choir',h:H.whole,cen:64,v:.8}},{n:'Струнные',k:'длинные',c:{i:'strings',h:H.pad2,cen:62,v:.9}},
+    {n:'Арфа',k:'перебор',a:{i:'harp',g:2,seq:ARP3,cen:64,v:.7}},{n:'Виолончель',k:'мелодия',m:{i:'cello',ph:ph('long'),cen:60}},
+    {n:'Гитара',k:'нейлон',a:{i:'nylon',g:2,seq:ARP2,cen:62}},{n:'Шкатулка',k:'тайна',m:{i:'musicBox',ph:ph('box'),cen:79,v:.8}},
+    {n:'Колокол',k:'редко',m:{i:'bell',ph:ph('call'),cen:76,v:.6}},{n:'Плак',k:'синт',c:{i:'pluck',h:H.pluck,cen:64}}
+  ].filter(x=>{const i=(x.a||x.m||x.c).i;return i!==ci&&i!==mi}).slice(0,7);
+  const progs=S.progs.map(pr=>pr.map(r=>roman(r,S.major?48:45,S.major)));
+  return{id:'volny',song:si,name:'Волны любви',sub:'песни Луиса',title,album:S.album,bpm:S.bpm,cb:1,kit:S.kit,swing:S.swing||0,wet:S.wet,bar:B,dv:S.dv,progs,pi:0,prog:progs[0],
+    banks:[{name:'Ударные',hint:'можно все',pads:drums},
+      {name:'Бас',hint:'один за раз',pads:[{n:bn,k:'как в песне',b:sb},...balt]},
+      {name:'Мелодия',hint:'можно все',pads:[{n:INAME[ci]||'Аккомпанемент',k:'как в песне',...fix(S.comp)},{n:INAME[mi]||'Мелодия',k:'мелодия песни',...fix({m:S.mel})},...malt]}]};
+}
 /* ---------- звук ---------- */
 let ctx=null,master,comp,revIn,revOut,bus={},noiseBuf,distCurve,softCurve,K=KITS[0],bpm=K.bpm;
 const SAMP={},DRUM={},_ld={};
-const sd=()=>60/bpm/4,beat=()=>60/bpm;
+const sd=()=>60/bpm/4,beat=()=>60/bpm,BAR=()=>(K&&K.bar)||16;
 const mf=m=>440*Math.pow(2,(m-69)/12);
 const dbGain=(db,target)=>Math.pow(10,(target-db)/20);
 let _dec=null;
@@ -212,7 +305,7 @@ function build(c){
 }
 function init(){
   if(ctx)return;
-  build(new (window.AudioContext||window.webkitAudioContext)());
+  build(new (window.AudioContext||window.webkitAudioContext)());bus.d.gain.value=.9*(K.dv||1);
   if(ctx.createScriptProcessor){const rp=ctx.createScriptProcessor(4096,2,2),z=ctx.createGain();z.gain.value=0;comp.connect(rp);rp.connect(z);z.connect(ctx.destination);
     rp.onaudioprocess=e=>{if(!R.on)return;const b=e.inputBuffer;R.ch[0].push(new Float32Array(b.getChannelData(0)));R.ch[1].push(new Float32Array(b.numberOfChannels>1?b.getChannelData(1):b.getChannelData(0)));R.len+=b.length}}
 }
@@ -222,9 +315,13 @@ function noise(t,dur){const s=ctx.createBufferSource();s.buffer=noiseBuf;s.loop=
 function osc(type,f,t,dur){const o=ctx.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.start(t);o.stop(t+dur+.05);return o}
 function filt(type,f,q){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q!=null)b.Q.value=q;return b}
 
+function pluck(m,t,dur,v,b,send){const f=mf(m),g=ctx.createGain(),lp=filt('lowpass',400,3);lp.frequency.setValueAtTime(Math.min(400+f+4000,12000),t);lp.frequency.exponentialRampToValueAtTime(400+f,t+.12);
+  ['sawtooth','square'].forEach((w,i)=>{const o=osc(w,f,t,dur+.2),og=ctx.createGain();og.gain.value=i?.5:1;o.detune.value=i?7:0;o.connect(og);og.connect(lp)});
+  ad(g,t,.002,.26*v,Math.min(.45,dur+.15));lp.connect(g);out(g,b,send)}
 /* записанный инструмент; пока не загрузился — мягкий синтезатор */
 function smp(inst,m,t,dur,v,b,send){
   const I=SAMP[inst],rel=REL[inst]||.2;
+  if(inst==='pluck'){pluck(m,t,dur,v,b,send);return}
   if(!I){const o=osc(inst&&BASS_INST.includes(inst)?'triangle':'sine',mf(m),t,dur+rel),g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v,t+.01);g.gain.setValueAtTime(.12*v,t+dur);g.gain.exponentialRampToValueAtTime(.0001,t+dur+rel);o.connect(g);out(g,b,send);return}
   let n=I.notes[0];for(const x of I.notes)if(Math.abs(x-m)<Math.abs(n-m))n=x;
   const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=I.bufs.get(n);src.playbackRate.value=Math.pow(2,(m-n)/12);
@@ -267,11 +364,11 @@ function wob(t,dur,f,o){
 
 /* эффекты */
 const FX={
- swell:{len:32,p:(s,t)=>{if(s!==16)return;const d=16*sd(),n=noise(t,d),f=filt('highpass',300),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(5000,t+d);
+ swell:{len:()=>2*BAR(),p:(s,t)=>{if(s!==BAR())return;const d=BAR()*sd(),n=noise(t,d),f=filt('highpass',300),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(5000,t+d);
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+d-.01);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'d',.5)}},
- riser:{len:32,p:(s,t)=>{if(s!==0)return;const d=32*sd(),n=noise(t,d),f=filt('bandpass',300,2.5),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(7000,t+d);
+ riser:{len:()=>2*BAR(),p:(s,t)=>{if(s!==0)return;const d=2*BAR()*sd(),n=noise(t,d),f=filt('bandpass',300,2.5),g=ctx.createGain();f.frequency.exponentialRampToValueAtTime(7000,t+d);
    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);n.connect(f);f.connect(g);out(g,'s',.55)}},
- vinyl:{len:16,p:(s,t)=>{if(s===0){const d=16*sd(),n=noise(t,d),f=filt('bandpass',2500,.6),g=ctx.createGain();g.gain.value=.012;n.connect(f);f.connect(g);out(g,'d')}
+ vinyl:{len:()=>BAR(),p:(s,t)=>{if(s===0){const d=BAR()*sd(),n=noise(t,d),f=filt('bandpass',2500,.6),g=ctx.createGain();g.gain.value=.012;n.connect(f);f.connect(g);out(g,'d')}
    const k=Math.random()<.6?1:Math.random()<.5?2:0;for(let i=0;i<k;i++){const tt=t+Math.random()*sd(),n=noise(tt,.01),f=filt('highpass',1500),g=ctx.createGain();ad(g,tt,.0005,.05+Math.random()*.12,.004);n.connect(f);f.connect(g);out(g,'d')}}},
  siren:{len:32,p:(s,t)=>{if(s!==0)return;const d=32*sd(),o=osc('sine',600,t,d),g=ctx.createGain();for(let k=0;k<4;k++){o.frequency.setValueAtTime(600,t+k*d/4);o.frequency.linearRampToValueAtTime(1300,t+k*d/4+d/8);o.frequency.linearRampToValueAtTime(600,t+(k+1)*d/4)}
    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.1);g.gain.setValueAtTime(.06,t+d-.1);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);out(g,'s',.4)}},
@@ -281,8 +378,9 @@ const FX={
 };
 
 /* аккорды */
-function chordAt(st){return K.prog[Math.floor(st/16/K.cb)%K.prog.length]}
+function chordAt(st){return K.prog[Math.floor(st/BAR()/K.cb)%K.prog.length]}
 function voice(ch,cen){const s=new Set(ch.iv.map(i=>{let n=ch.r+i;while(n<cen-6)n+=12;while(n>=cen+6)n-=12;return n}));return[...s].sort((a,b)=>a-b)}
+function power(ch,cen){let r=ch.r;while(r<cen-6)r+=12;while(r>=cen+6)r-=12;return[r,r+7,r+12]}
 const toneOf=(ts,i)=>ts[i%ts.length]+12*Math.floor(i/ts.length);
 function bassRoot(ch){let r=ch.r;while(r>=40)r-=12;while(r<28)r+=12;return r}
 
@@ -290,32 +388,48 @@ function bassRoot(ch){let r=ch.r;while(r>=40)r-=12;while(r<28)r+=12;return r}
 function makePlay(p){
   if(p.d){const L=Math.max(...Object.values(p.d).map(x=>x.length)),V={x:1,o:.6,'-':.35};p.len=L;
     return(s,t)=>{for(const k in p.d){const c=p.d[k][s%p.d[k].length];if(c==='r'){hit(k,t,.45);hit(k,t+sd()/2,.35)}else if(V[c])hit(k,t,V[c])}}}
-  if(p.fx){p.len=FX[p.fx].len;return FX[p.fx].p}
-  if(p.b){const B=p.b;p.len=16;return(s,t,st)=>{for(const n of B.p){if(n[0]!==s)continue;const ch=chordAt(st),r=bassRoot(ch);
+  if(p.fx){const l=FX[p.fx].len;p.len=typeof l==='function'?l():l;return FX[p.fx].p}
+  if(p.b){const B=p.b;p.len=BAR();return(s,t,st)=>{for(const n of B.p){if(n[0]!==s)continue;const ch=chordAt(st),r=bassRoot(ch)+(B.oc||0);
       const m=typeof n[2]==='string'?r+ch.iv[+n[2].slice(1)]:r+n[2],dur=n[1]*sd(),o=n[3]?{...B,...n[3]}:B;
       if(B.t==='smp')smp(B.i,m,t,dur*.92,1,'b',0);else if(B.t==='sub')sub(t,dur,mf(m));else if(B.t==='808')b808(t,dur,mf(m),o);else wob(t,dur,mf(m),o)}}}
-  if(p.c){const c=p.c;p.len=c.len||16;return(s,t,st)=>{for(const h of c.h){if(h[0]!==s)continue;voice(chordAt(st),c.cen).forEach((m,i)=>smp(c.i,m,t+i*(c.s||0),h[1]*sd(),h[2]*(c.v||1)*.75,'s',K.wet*.6))}}}
-  if(p.a){const a=p.a;p.len=16;return(s,t,st)=>{if(s%a.g)return;const ts=voice(chordAt(st),a.cen),i=a.seq[(s/a.g)%a.seq.length];smp(a.i,toneOf(ts,i),t,(a.l||a.g)*sd(),a.v||.75,'s',K.wet*.5)}}
-  if(p.m){const m=p.m;p.len=m.len||64;return(s,t,st)=>{for(const n of m.ph){if(n[0]!==s)continue;smp(m.i,toneOf(voice(chordAt(st),m.cen),n[2]),t,n[1]*sd()*.95,m.v||.8,'s',K.wet*.7)}}}
+  if(p.c){const c=p.c;p.len=c.len||BAR();return(s,t,st)=>{for(const h of c.h){if(h[0]!==s)continue;(c.pw?power(chordAt(st),c.cen):voice(chordAt(st),c.cen)).forEach((m,i)=>smp(c.i,m,t+i*(c.s||0),h[1]*sd(),h[2]*(c.v||1)*.75,'s',K.wet*.6))}}}
+  if(p.a){const a=p.a;p.len=BAR();return(s,t,st)=>{if(s%a.g)return;const ts=voice(chordAt(st),a.cen),i=a.seq[(s/a.g)%a.seq.length];smp(a.i,toneOf(ts,i),t,(a.l||a.g)*sd(),a.v||.75,'s',K.wet*.5)}}
+  if(p.m){const m=p.m,ph=typeof m.ph==='string'?PH[m.ph]:m.ph;p.len=m.len||4*BAR();return(s,t,st)=>{for(const n of ph){if(n[0]!==s)continue;smp(m.i,toneOf(voice(chordAt(st),m.cen),n[2]),t,n[1]*sd()*.95,m.v||.8,'s',K.wet*.7)}}}
   return()=>{};
 }
 
 /* ---------- интерфейс ---------- */
 let pads=[],playing=false,step=0,nextT=0,timer=null,vis=[];
-const leds=$('leds');leds.innerHTML='<i></i>'.repeat(16);
-function renderKits(){$('kits').innerHTML=KITS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${k===K}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
+const leds=$('leds');
+const TABS=[...KITS.slice(0,3),{id:'volny',name:'Волны любви',sub:'звуки песен Луиса'},KITS[3]];
+let songIdx=0;
+function renderKits(){$('kits').innerHTML=TABS.map(k=>`<button class="kit" data-k="${k.id}" aria-pressed="${!!K&&k.id===K.id}"><b>${k.name}</b><small>${k.sub}</small></button>`).join('')}
+function noteText(){
+  if(K.id!=='volny')return K.note;
+  return `${K.title} — ${K.album}. Аккорды: ${K.prog.map(c=>c.n).join(' → ')}. Те же инструменты, ритм и аккорды, что в песне${K.bar===12?' (вальс на 3)':''}.`;
+}
 function renderBanks(){
-  $('banks').innerHTML=K.banks.map((b,bi)=>`<div class="bank" style="--c:var(--${BCOL[bi]});--t:var(--${BCOL[bi]}t)"><h2><b></b>${b.name} <em>· ${b.hint}</em></h2><div class="grid">${b.pads.map((p,i)=>`<button class="pad" data-b="${bi}" data-i="${i}"><span>${p.n}</span><small>${p.k}</small></button>`).join('')}</div></div>`).join('');
-  pads=[];K.banks.forEach((b,bi)=>b.pads.forEach((p,i)=>{p.bank=bi;p.on=false;p.want=undefined;p.start=0;p.play=p.play||makePlay(p);p.el=document.querySelector(`.pad[data-b="${bi}"][data-i="${i}"]`);pads.push(p)}));
-  $('kitNote').textContent=K.note;$('chord').textContent='';
+  $('banks').innerHTML=K.banks.map((b,bi)=>`<div class="bank" style="--c:var(--${BCOL[bi]});--t:var(--${BCOL[bi]}t)"><h2><b></b>${b.name} <em>· ${b.hint}</em></h2><div class="grid">${b.pads.map((p,i)=>`<button class="pad" data-b="${bi}" data-i="${i}"><span></span><small></small></button>`).join('')}</div></div>`).join('');
+  pads=[];K.banks.forEach((b,bi)=>b.pads.forEach((p,i)=>{p.bank=bi;p.on=false;p.want=undefined;p.start=0;p.play=p.play||makePlay(p);p.el=document.querySelector(`.pad[data-b="${bi}"][data-i="${i}"]`);
+    p.el.querySelector('span').textContent=p.n;p.el.querySelector('small').textContent=p.k;pads.push(p)}));
+  leds.innerHTML='<i></i>'.repeat(BAR());leds.style.gridTemplateColumns=`repeat(${BAR()},1fr)`;
+  $('kitNote').textContent=noteText();$('chord').textContent='';
+  const sp=$('songPick');sp.hidden=K.id!=='volny';
+  const pb=$('prog');pb.hidden=!(K.progs&&K.progs.length>1);if(!pb.hidden)pb.textContent=`Аккорды ${K.pi+1}/${K.progs.length}`;
 }
-function setKit(id){
-  const k=KITS.find(x=>x.id===id);if(!k||k===K&&pads.length)return;
-  if(playing)stop();K=k;bpm=k.bpm;$('bv').textContent=bpm+' BPM';document.body.dataset.kit=k.id;
-  if(revOut)revOut.gain.value=k.wet;
-  renderKits();renderBanks();loadKitSounds(k).then(showLoad);
-  try{localStorage.setItem('lfgc_box_kit',k.id)}catch(e){}
+function setKit(id,force){
+  if(!TABS.some(x=>x.id===id))return;if(!force&&K&&K.id===id&&id!=='volny'&&pads.length)return;
+  if(playing)stop();
+  K=id==='volny'?songKit(songIdx):KITS.find(x=>x.id===id);
+  bpm=K.bpm;$('bv').textContent=bpm+' BPM';document.body.dataset.kit=K.id;
+  if(revOut)revOut.gain.value=K.wet;if(bus.d)bus.d.gain.value=.9*(K.dv||1);
+  renderKits();renderBanks();loadKitSounds(K).then(showLoad);
+  try{localStorage.setItem('lfgc_box_kit',K.id)}catch(e){}
 }
+{const sel=$('song');let og='',html='';SONGS.forEach((x,i)=>{const al=ST[x[0]].album;if(al!==og){if(og)html+='</optgroup>';html+=`<optgroup label="${al}">`;og=al}html+=`<option value="${i}">${x[1]}</option>`});sel.innerHTML=html+'</optgroup>';
+  try{songIdx=Math.min(SONGS.length-1,+localStorage.getItem('lfgc_box_song')||0)}catch(e){}sel.value=songIdx;
+  sel.onchange=()=>{songIdx=+sel.value;try{localStorage.setItem('lfgc_box_song',songIdx)}catch(e){}setKit('volny',true)};}
+$('prog').onclick=()=>{if(!K.progs)return;K.pi=(K.pi+1)%K.progs.length;K.prog=K.progs[K.pi];$('prog').textContent=`Аккорды ${K.pi+1}/${K.progs.length}`;$('kitNote').textContent=noteText()};
 function paint(p){p.el.classList.toggle('on',p.on);p.el.classList.toggle('q',!p.on&&p.want===true);p.el.classList.toggle('qo',p.on&&p.want===false);if(!p.on)p.el.style.setProperty('--p','0%')}
 function tap(p){
   init();if(ctx.state==='suspended')ctx.resume();
@@ -325,11 +439,11 @@ function tap(p){
   paint(p);if(!playing&&p.want)start();
 }
 function sched(st,t){
-  if(st%16===0){for(const p of pads)if(p.want!==undefined){p.on=p.want;p.want=undefined;p.start=st;vis.push({t,f:()=>paint(p)})}
+  if(st%BAR()===0){for(const p of pads)if(p.want!==undefined){p.on=p.want;p.want=undefined;p.start=st;vis.push({t,f:()=>paint(p)})}
     const ch=chordAt(st);vis.push({t,f:()=>{$('chord').textContent=ch.n}})}
   const tt=t+(st%2?K.swing*sd():0);
   for(const p of pads)if(p.on){const s=(st-p.start)%p.len;try{p.play(s,tt,st)}catch(e){console.warn(e)}if(st%2===0)vis.push({t,f:()=>p.on&&p.el.style.setProperty('--p',(s+1)/p.len*100+'%')})}
-  vis.push({t,f:()=>{[...leds.children].forEach((l,i)=>l.classList.toggle('l',i===st%16));if(st%4===0){const g=document.querySelectorAll('.grid');g.forEach(x=>x.classList.add('b'));setTimeout(()=>g.forEach(x=>x.classList.remove('b')),90)}}});
+  vis.push({t,f:()=>{[...leds.children].forEach((l,i)=>l.classList.toggle('l',i===st%BAR()));if(st%4===0){const g=document.querySelectorAll('.grid');g.forEach(x=>x.classList.add('b'));setTimeout(()=>g.forEach(x=>x.classList.remove('b')),90)}}});
 }
 function tick(){while(nextT<ctx.currentTime+.12){sched(step,nextT);nextT+=sd();step++}}
 const playB=$('play');
@@ -377,13 +491,13 @@ recB.onclick=async()=>{
 
 /* ---------- старт ---------- */
 let saved='chill';try{saved=localStorage.getItem('lfgc_box_kit')||'chill'}catch(e){}
-K=null;setKit(KITS.some(k=>k.id===saved)?saved:'chill');
+K=null;setKit(TABS.some(k=>k.id===saved)?saved:'chill');
 
 /* проверка громкости без звука (для разработки): BOX.render('chill',0,0) */
-window.BOX={KITS,async render(kid,bi,pi,bars=4){
-  const k=KITS.find(x=>x.id===kid);await loadKitSounds(k);const prevK=K,G=[ctx,master,comp,revIn,revOut,bus,noiseBuf];K=k;bus={};
-  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(2,Math.ceil(44100*(bars*16*60/k.bpm/4+3)),44100);bpm=k.bpm;build(c);
-  const p=k.banks[bi].pads[pi],play=p.play||makePlay(p);let t=.05;for(let st=0;st<bars*16;st++){play(st%p.len,t+(st%2?k.swing*sd():0),st);t+=sd()}
+window.BOX={KITS,SONGS,async render(kid,bi,pi,bars=4){
+  const k=kid.startsWith('volny:')?songKit(+kid.slice(6)):KITS.find(x=>x.id===kid);await loadKitSounds(k);const prevK=K,G=[ctx,master,comp,revIn,revOut,bus,noiseBuf];K=k;bus={};
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(2,Math.ceil(44100*(bars*BAR()*60/k.bpm/4+3)),44100);bpm=k.bpm;build(c);bus.d.gain.value=.9*(k.dv||1);
+  const p=k.banks[bi].pads[pi],play=p.play||makePlay(p);let t=.05;for(let st=0;st<bars*BAR();st++){play(st%p.len,t+(st%2?k.swing*sd():0),st);t+=sd()}
   const buf=await c.startRendering(),d=buf.getChannelData(0);let s=0,pk=0;for(const x of d){s+=x*x;pk=Math.max(pk,Math.abs(x))}
   K=prevK;[ctx,master,comp,revIn,revOut,bus,noiseBuf]=G;bpm=K.bpm;
   return{name:p.n,rms:+(20*Math.log10(Math.sqrt(s/d.length)+1e-9)).toFixed(1),peak:+(20*Math.log10(pk+1e-9)).toFixed(1)}}};
