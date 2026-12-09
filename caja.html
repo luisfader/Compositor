@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luis Fader · Caja musical</title>
+<meta name="description" content="Luis Fader · Caja musical: cuadrados con loops de Nu metal, Nu rock anatolio, Chillstep, Rap apocalíptico y Luis Fader (sus propios MIDIs). Tocá, armá tu tema y grabalo en MP3.">
+<meta name="theme-color" content="#111213">
+<link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
+<link rel="stylesheet" href="caja.css?v=20261209a">
+</head>
+<body data-kit="numetal">
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="assets/logo-compositor.png" alt="" width="56" height="56">
+    <div class="ttl">
+      <h1><span data-t="title">Caja musical</span> <em>Luis Fader</em></h1>
+      <p data-t="lead"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma · Язык · Language · Lingua">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="it">IT</button>
+    </div>
+    <a class="back" href="index.html" data-t="back"></a>
+  </header>
+
+  <nav class="kits" id="kits" aria-label="Estilo"></nav>
+  <div class="songPick" id="songPick" hidden><label for="song" data-t="song"></label><select id="song"></select><button class="btn" id="reroll" type="button" data-t="reroll" hidden></button></div>
+  <p class="kitNote" id="kitNote"></p>
+
+  <section class="box">
+    <div class="tr">
+      <button class="btn" id="play"></button>
+      <div class="bpm"><button id="bm">−</button><span id="bv">100 BPM</span><button id="bp">+</button></div>
+      <button class="btn" id="rec"><span class="dot"></span><span id="rl"></span></button>
+      <button class="btn" id="prog" hidden></button>
+      <button class="btn" id="clr" data-t="clr"></button>
+      <span class="load" id="load"></span>
+    </div>
+    <div class="chord" id="chord" aria-live="polite"></div>
+    <div class="leds" id="leds"></div>
+    <div class="banks" id="banks"></div>
+  </section>
+
+  <section class="takes">
+    <h2 data-t="takesH"></h2>
+    <p data-t="takesP"></p>
+    <div id="list"></div>
+    <p id="msg" class="msg"></p>
+  </section>
+</div>
+<script src="samples/bank.js?v=20261209a"></script>
+<script src="samples/xg/bank.js?v=20261209a"></script>
+<script src="luisdata.js?v=20261209a"></script>
+<script src="caja.js?v=20261209a"></script>
+</body>
+</html>

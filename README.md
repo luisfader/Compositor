@@ -113,6 +113,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `draw.js` — «Creá tu propia melodía» (dibujar, adaptar, exportar)
 - `jam.html`, `jam.js`, `jam.css` — Modo Jam (loops en vivo)
 - `voz.html`, `voz.js`, `voz.css` — Estudio de voz (pista de música + grabación con micrófono)
+- `caja.html`, `caja.js`, `caja.css` — **Caja musical**: cuadrados con loops en 5 estilos (Nu metal, Nu rock anatolio, Chillstep, Rap apocalíptico y **Luis Fader**, con loops de 4 compases sacados de sus propios MIDIs de `luisdata.js` y sonidos Estilo XG). Graba en MP3. Idiomas: ES, RU, EN, IT.
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 - `samples/xg/` — banco «Estilo XG» (GeneralUser GS)
 
