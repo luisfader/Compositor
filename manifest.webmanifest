@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "Luis Fader Gran Compositor",
+  "short_name": "Gran Compositor",
+  "description": "Generador de música de Luis Fader: Compositor, Jam, Melódico, Estudio de voz, Bit-box, Caja musical y Aprendé piano.",
+  "lang": "es",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14112a",
+  "theme_color": "#14112a",
+  "categories": ["music", "entertainment", "education"],
+  "icons": [
+    {"src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "assets/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Jam", "url": "./jam.html", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Melódico", "url": "./melodico.html", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Estudio de voz", "url": "./voz.html", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Aprendé piano", "url": "./piano.html", "icons": [{"src": "assets/app/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

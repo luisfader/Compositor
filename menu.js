@@ -27,11 +27,11 @@
     francesa:{icon:'🥀',es:'Pop oscuro francés',ru:'Французский мрачный поп',en:'Dark French pop',tr:'Karanlık Fransız popu'},
   };
   const UI={
-    es:{menu:'Menú',apps:'Aplicaciones',close:'Cerrar',jams:'Jams temáticos'},
-    ru:{menu:'Меню',apps:'Приложения',close:'Закрыть',jams:'Тематические джемы'},
-    en:{menu:'Menu',apps:'Apps',close:'Close',jams:'Theme jams'},
-    it:{menu:'Menu',apps:'Applicazioni',close:'Chiudi',jams:'Jam a tema'},
-    tr:{menu:'Menü',apps:'Uygulamalar',close:'Kapat',jams:'Temalı jam’ler'},
+    es:{menu:'Menú',apps:'Aplicaciones',close:'Cerrar',jams:'Jams temáticos',install:'Instalar la app',installSub:'Bajala al celular: se abre como una app y funciona sin internet',ios:'En iPhone/iPad: tocá <b>Compartir</b> <span class="lfm-share">⬆︎</span> y después <b>«Agregar a pantalla de inicio»</b>.',other:'Abrí el menú del navegador (⋮) y elegí <b>«Instalar app»</b> o <b>«Agregar a pantalla de inicio»</b>.',installed:'App instalada ✓'},
+    ru:{menu:'Меню',apps:'Приложения',close:'Закрыть',jams:'Тематические джемы',install:'Установить приложение',installSub:'Открывается как приложение и работает без интернета',ios:'На iPhone/iPad: нажмите <b>«Поделиться»</b> <span class="lfm-share">⬆︎</span>, затем <b>«На экран „Домой“»</b>.',other:'Откройте меню браузера (⋮) и выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.',installed:'Приложение установлено ✓'},
+    en:{menu:'Menu',apps:'Apps',close:'Close',jams:'Theme jams',install:'Install the app',installSub:'Opens like an app and works offline',ios:'On iPhone/iPad: tap <b>Share</b> <span class="lfm-share">⬆︎</span>, then <b>“Add to Home Screen”</b>.',other:'Open the browser menu (⋮) and choose <b>“Install app”</b> or <b>“Add to Home screen”</b>.',installed:'App installed ✓'},
+    it:{menu:'Menu',apps:'Applicazioni',close:'Chiudi',jams:'Jam a tema',install:'Installa l’app',installSub:'Si apre come un’app e funziona senza internet',ios:'Su iPhone/iPad: tocca <b>Condividi</b> <span class="lfm-share">⬆︎</span> e poi <b>«Aggiungi alla schermata Home»</b>.',other:'Apri il menu del browser (⋮) e scegli <b>«Installa app»</b> o <b>«Aggiungi a schermata Home»</b>.',installed:'App installata ✓'},
+    tr:{menu:'Menü',apps:'Uygulamalar',close:'Kapat',jams:'Temalı jam’ler',install:'Uygulamayı yükle',installSub:'Uygulama gibi açılır, internetsiz çalışır',ios:'iPhone/iPad’de: <b>Paylaş</b> <span class="lfm-share">⬆︎</span> düğmesine, sonra <b>«Ana Ekrana Ekle»</b>’ye dokun.',other:'Tarayıcı menüsünü (⋮) açıp <b>«Uygulamayı yükle»</b> veya <b>«Ana ekrana ekle»</b>’yi seç.',installed:'Uygulama yüklendi ✓'},
   };
   const lang=()=>{const l=(document.documentElement.lang||'es').slice(0,2);return UI[l]?l:'es';};
   const nm=(o,l)=>o[l]||o.en||o.es;
@@ -61,6 +61,13 @@
 .lfm-sub a{padding:7px 10px;font-weight:500;font-size:13.5px;color:rgba(243,238,254,.82)}
 .lfm-subT{margin:2px 0 2px 50px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:rgba(243,238,254,.45)}
 html.lfm-lock,html.lfm-lock body{overflow:hidden}
+.lfm-foot{padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.1)}
+.lfm-inst{width:100%;display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:13px;padding:12px 14px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#f5a623,#ff4d6d);font:inherit;font-weight:700;box-shadow:0 6px 18px rgba(255,77,109,.3)}
+.lfm-inst small{display:block;font-weight:500;font-size:12px;opacity:.9;margin-top:2px}
+.lfm-inst .lfm-ico{font-size:22px}
+.lfm-help{margin:10px 2px 0;font-size:13.5px;line-height:1.45;color:rgba(243,238,254,.88);background:rgba(255,255,255,.06);border-radius:11px;padding:10px 12px}
+.lfm-share{display:inline-block;padding:0 5px;border-radius:5px;background:rgba(255,255,255,.15)}
+.lfm-ok{font-size:13.5px;color:rgba(243,238,254,.7);text-align:center}
 @media print{.lfm-btn,.lfm-side,.lfm-veil{display:none}}`;
 
   function build(){
@@ -88,8 +95,9 @@ html.lfm-lock,html.lfm-lock body{overflow:hidden}
         let h=`<li><a href="${a.href}"${on}><span class="lfm-ico">${a.icon}</span>${nm(a,l)}</a>`;
         if(a.jam)h+=`<div class="lfm-subT">${u.jams}</div><ul class="lfm-sub">${jamItems}</ul>`;
         return h+'</li>';
-      }).join('')}</ol>`;
+      }).join('')}</ol><div class="lfm-foot"></div>`;
       side.querySelector('.lfm-x').onclick=close;
+      renderInstall();
     }
     function open(){document.body.classList.add('lfm-open');document.documentElement.classList.add('lfm-lock');btn.setAttribute('aria-expanded','true');side.setAttribute('aria-hidden','false');const f=side.querySelector('a.on')||side.querySelector('a');if(f)f.focus({preventScroll:true});}
     function close(){document.body.classList.remove('lfm-open');document.documentElement.classList.remove('lfm-lock');btn.setAttribute('aria-expanded','false');side.setAttribute('aria-hidden','true');}
@@ -99,6 +107,25 @@ html.lfm-lock,html.lfm-lock body{overflow:hidden}
     /* deslizar hacia la izquierda para cerrar */
     let x0=null;side.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
     side.addEventListener('touchend',e=>{if(x0!==null&&e.changedTouches[0].clientX-x0<-50)close();x0=null;},{passive:true});
+    /* ---------- instalar como app (PWA) ---------- */
+    let deferred=null,showHelp=false;
+    const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    function renderInstall(){
+      const f=side.querySelector('.lfm-foot');if(!f)return;const u=UI[lang()];
+      if(standalone()){f.innerHTML=`<div class="lfm-ok">${u.installed}</div>`;return;}
+      f.innerHTML=`<button type="button" class="lfm-inst"><span class="lfm-ico">📲</span><span>${u.install}<small>${u.installSub}</small></span></button>`+
+        (showHelp?`<p class="lfm-help">${isIOS?u.ios:u.other}</p>`:'');
+      f.querySelector('.lfm-inst').onclick=async()=>{
+        if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;renderInstall();}
+        else{showHelp=!showHelp;renderInstall();}
+      };
+    }
+    window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showHelp=false;renderInstall();});
+    window.addEventListener('appinstalled',()=>{deferred=null;renderInstall();});
+    if('serviceWorker' in navigator&&location.protocol!=='file:'){
+      window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+    }
     render();
     new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   }

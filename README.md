@@ -13,6 +13,12 @@ En todas las páginas, el botón **☰** de arriba a la izquierda abre una barra
 1. Gran Compositor · 2. Jam (con los Jams temáticos) · 3. Melódico · 4. Estudio de voz · 5. Bit-box · 6. Caja musical · 7. Aprendé piano.
 Se cierra con ×, tocando afuera, deslizando a la izquierda o con Esc. Sigue el idioma de la página. Está en `menu.js`.
 
+## App para el celular (PWA)
+El sitio se puede **instalar como app** en Android, iPhone/iPad y computadora: ☰ → **📲 Instalar la app**.
+En Android/Chrome aparece la ventana de instalación; en iPhone se explica cómo hacerlo (Compartir → «Agregar a pantalla de inicio»).
+La app se abre a pantalla completa con su ícono y funciona **sin internet**: las páginas quedan guardadas y los sonidos se guardan la primera vez que suenan.
+Archivos: `manifest.webmanifest`, `sw.js` (subí `VERSION` al cambiar archivos) y los íconos en `assets/app/`.
+
 ## Estilos / Стили
 Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Etno-rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
