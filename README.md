@@ -114,6 +114,7 @@ Abriendo `index.html` directo desde la computadora (sin servidor) los navegadore
 - `jam.html`, `jam.js`, `jam.css` — Modo Jam (loops en vivo)
 - `voz.html`, `voz.js`, `voz.css` — Estudio de voz (pista de música + grabación con micrófono)
 - `caja.html`, `caja.js`, `caja.css` — **Caja musical**: cuadrados con loops en 5 estilos (Nu metal, Nu rock anatolio, Chillstep, Rap apocalíptico y **Luis Fader**, con loops de 4 compases sacados de sus propios MIDIs de `luisdata.js` y sonidos Estilo XG). Graba en MP3. Idiomas: ES, RU, EN, IT.
+- `piano.html`, `piano.js`, `piano.css` — **Aprendé piano**: las piezas de Luis Fader (álbum Horizonte, Llantos desde el norte y toda su música de `luisdata.js`) arregladas para piano en 4 niveles (1 · solo mano derecha en negras, 2 · dos manos con bajo, 3 · acordes, 4 · como en el disco). Notas que caen sobre el teclado; modos Escuchar, Practicar (la música espera la nota correcta) y A tiempo con estrellas. Se toca con mouse/pantalla, teclado de la compu o teclado MIDI. Idiomas: ES, RU.
 - `samples/` — sonidos grabados (`bank.js` lista las notas y volúmenes; créditos en `samples/CREDITS.md`)
 - `samples/xg/` — banco «Estilo XG» (GeneralUser GS)
 

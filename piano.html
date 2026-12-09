@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aprendé piano con Luis Fader</title>
+<meta name="description" content="Aprendé a tocar el piano con la música de Luis Fader (Horizonte, Llantos desde el norte…): cuatro niveles, notas que caen, modo espera y modo a tiempo.">
+<meta name="theme-color" content="#07061a">
+<link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
+<link rel="stylesheet" href="piano.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html" data-i="back"></a>
+  <button type="button" class="back" id="toCat" hidden data-i="allPieces"></button>
+  <div class="lang" role="group" aria-label="Idioma / Язык">
+    <button type="button" data-lang="es">ES</button><button type="button" data-lang="ru">RU</button>
+  </div>
+</header>
+
+<!-- ======= CATÁLOGO ======= -->
+<main id="cat">
+  <section class="hero">
+    <p class="eyebrow" data-i="eyebrow"></p>
+    <h1><span data-i="h1a"></span> <em data-i="h1b"></em></h1>
+    <p class="tagline" data-i="tagline"></p>
+  </section>
+
+  <section class="block">
+    <h2 data-i="chooseLevel"></h2>
+    <div class="levels" id="levels"></div>
+  </section>
+
+  <section class="block">
+    <h2 data-i="featured"></h2>
+    <div class="cards" id="featured"></div>
+  </section>
+
+  <section class="block">
+    <h2><span data-i="album"></span> <em>Horizonte</em></h2>
+    <div class="cards" id="horizonte"></div>
+  </section>
+
+  <section class="block">
+    <div class="rowHead">
+      <h2 data-i="allMusic"></h2>
+      <label class="pick"><span data-i="album"></span><select id="albumSel"></select></label>
+    </div>
+    <div class="cards" id="allList"></div>
+  </section>
+
+  <section class="block how">
+    <h2 data-i="howTitle"></h2>
+    <ol id="howList"></ol>
+    <p class="note" data-i="keyNote"></p>
+  </section>
+</main>
+
+<!-- ======= ESTUDIO ======= -->
+<main id="studio" hidden>
+  <section class="stHead">
+    <div>
+      <p class="eyebrow" id="stAlbum"></p>
+      <h2 class="stTitle" id="stTitle"></h2>
+    </div>
+    <div class="pills" id="passPills" role="group"></div>
+  </section>
+
+  <section class="bar">
+    <div class="pills" id="lvlPills" role="group"></div>
+    <div class="pills" id="handPills" role="group"></div>
+  </section>
+
+  <p class="tip" id="lvlTip"></p>
+
+  <section class="transport">
+    <button type="button" class="tbtn" id="bListen">▶ <span data-i="listen"></span></button>
+    <button type="button" class="tbtn gold" id="bWait">🎹 <span data-i="practice"></span></button>
+    <button type="button" class="tbtn" id="bRhythm">⏱ <span data-i="onTime"></span></button>
+    <button type="button" class="tbtn stop" id="bStop" disabled>■ <span data-i="stop"></span></button>
+    <label class="speed"><span data-i="speed"></span>
+      <input type="range" id="speed" min="30" max="120" step="5" value="70"><b id="speedVal"></b>
+    </label>
+  </section>
+
+  <section class="opts">
+    <label><input type="checkbox" id="oMetro"> <span data-i="metro"></span></label>
+    <label><input type="checkbox" id="oLoop"> <span data-i="loop"></span></label>
+    <label><input type="checkbox" id="oNames" checked> <span data-i="names"></span></label>
+    <label><input type="checkbox" id="oKeys"> <span data-i="pcKeys"></span></label>
+    <span class="oct" id="octBox" hidden><button type="button" id="octDn">◀</button><span data-i="octave"></span><button type="button" id="octUp">▶</button></span>
+    <button type="button" class="mini" id="bMidi">🎛 <span data-i="midi"></span></button>
+  </section>
+
+  <section class="stage" id="stage">
+    <canvas id="fall"></canvas>
+    <div class="msg" id="msg"></div>
+    <div class="result" id="result" hidden></div>
+    <div class="kbd" id="kbd"></div>
+  </section>
+  <p class="status" id="status"></p>
+</main>
+
+<footer><span data-i="foot"></span></footer>
+
+<script src="samples/xg/bank.js?v=1"></script>
+<script src="luisdata.js?v=1"></script>
+<script src="piano.js?v=1"></script>
+</body>
+</html>
