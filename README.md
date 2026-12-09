@@ -8,6 +8,11 @@ Español y ruso.
 41 стиль, аккорды можно сочетать, ритмы подстраиваются под темп, размер 4/4 (тонада и кельтская — в трёхдольном ритме 12/8). Экспорт в **MP3**, **MIDI** и **WAV**: файл можно прослушать, скачать или сразу отправить в другое приложение.
 Испанский и русский языки.
 
+## Menú lateral (☰)
+En todas las páginas, el botón **☰** de arriba a la izquierda abre una barra lateral con todas las aplicaciones en orden:
+1. Gran Compositor · 2. Jam (con los Jams temáticos) · 3. Melódico · 4. Estudio de voz · 5. Bit-box · 6. Caja musical · 7. Aprendé piano.
+Se cierra con ×, tocando afuera, deslizando a la izquierda o con Esc. Sigue el idioma de la página. Está en `menu.js`.
+
 ## Estilos / Стили
 Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Etno-rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·

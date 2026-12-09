@@ -49,7 +49,7 @@ function applyLang(){
   $('helpSteps').innerHTML=T('help').map(h=>`<li>${h}</li>`).join('');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.lang));
   renderThemes();
-  $('jamList').innerHTML=Object.keys(JAM_THEMES).map(k=>`<a href="${jamUrl(k)}">${JAM_THEMES[k].icon} ${S.lang==='ru'?JAM_THEMES[k].ru:JAM_THEMES[k].es}</a>`).join('');
+  if($('jamList'))$('jamList').innerHTML=Object.keys(JAM_THEMES).map(k=>`<a href="${jamUrl(k)}">${JAM_THEMES[k].icon} ${S.lang==='ru'?JAM_THEMES[k].ru:JAM_THEMES[k].es}</a>`).join('');
   renderStyles();renderKey();renderProg();renderTracks();renderAdapt();updatePlayBtn();drawRoll();renderSoundStatus();if(typeof renderDraw==='function')renderDraw();
 }
 
