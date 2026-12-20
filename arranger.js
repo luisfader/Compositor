@@ -43,8 +43,8 @@ const KIND_COLOR={intro:'#7cc6fe',verse:'#9be59b',chorus:'#f2c14e',bridge:'#c49b
 let SONG=loadSong()||{parts:[],order:[],next:1};
 let EDIT=null;          // id de la parte abierta en el editor
 
-function loadSong(){try{const s=JSON.parse(localStorage.getItem('lfgc_song'));if(s&&Array.isArray(s.parts)&&Array.isArray(s.order))return s;}catch(e){}return null;}
-function saveSong(){try{localStorage.setItem('lfgc_song',JSON.stringify(SONG));}catch(e){}}
+function loadSong(){try{const s=JSON.parse(localStorage.getItem(PAGE_KEY+'_song'));if(s&&Array.isArray(s.parts)&&Array.isArray(s.order))return s;}catch(e){}return null;}
+function saveSong(){try{localStorage.setItem(PAGE_KEY+'_song',JSON.stringify(SONG));}catch(e){}}
 const clone=o=>JSON.parse(JSON.stringify(o));
 const partById=id=>SONG.parts.find(p=>p.id===id);
 function partName(p){return`${T('k_'+p.kind)} ${p.num}`;}

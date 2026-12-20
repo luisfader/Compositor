@@ -9,6 +9,7 @@
 (function(){
   const APPS=[
     {href:'index.html',   icon:'🎼', es:'Gran Compositor', ru:'Великий Композитор', en:'Great Composer', it:'Gran Compositore', tr:'Büyük Besteci'},
+    {href:'argentino.html',icon:'🧉', es:'Compositor argentino', ru:'Аргентинский композитор', en:'Argentine composer', it:'Compositore argentino', tr:'Arjantin bestecisi'},
     {href:'jam.html',     icon:'🎛', es:'Jam',             ru:'Джем',               en:'Jam',            it:'Jam',              tr:'Jam', jam:true},
     {href:'melodico.html',icon:'🎤', es:'Melódico',        ru:'Мелодико',           en:'Melódico',       it:'Melodico',         tr:'Melódico'},
     {href:'voz.html',     icon:'🎙', es:'Estudio de voz',  ru:'Вокальная студия',   en:'Voice studio',   it:'Studio vocale',    tr:'Ses stüdyosu'},

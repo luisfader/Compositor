@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luis Fader Compositor argentino</title>
+<meta name="description" content="Luis Fader Compositor argentino — tango, milonga, vals criollo, chacarera, zamba, malambo, gato cuyano, cueca cuyana, tonada, carnavalito, bailecito, chamamé, rasguido doble, cumbia, cuarteto y rock nacional. Exporta en MP3 y MIDI.">
+<link rel="icon" type="image/png" href="assets/logo-compositor.png" sizes="192x192">
+<link rel="stylesheet" href="styles.css?v=20261205m">
+<link rel="stylesheet" href="argentino.css?v=20261220a">
+<script>try{var th=localStorage.getItem('lfgc_theme');if(th&&th!=='night')document.documentElement.dataset.theme=th;}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14112a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gran Compositor">
+<link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img class="logo" src="assets/logo-compositor.png" alt="" width="192" height="192">
+    <div>
+      <h1><span data-i="nameA">Luis Fader</span> <em data-i="nameB">Compositor argentino</em></h1>
+      <p data-i="subtitle"></p>
+    </div>
+  </div>
+  <div class="topRight">
+    <label class="themePick">🎨 <select id="theme" aria-label="Diseño / Дизайн"></select></label>
+    <div class="lang" role="group" aria-label="Idioma / Язык">
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <div class="arBanner" aria-hidden="true">
+      <svg viewBox="0 0 600 400" role="presentation">
+        <defs>
+          <linearGradient id="arSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74acdf"/><stop offset=".33" stop-color="#9cc6ea"/><stop offset=".34" stop-color="#ffffff"/><stop offset=".66" stop-color="#ffffff"/><stop offset=".67" stop-color="#74acdf"/><stop offset="1" stop-color="#5d97cc"/></linearGradient>
+          <radialGradient id="arSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd54a"/><stop offset=".7" stop-color="#f6b40e"/><stop offset="1" stop-color="#c98a00"/></radialGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#arSky)"/>
+        <g transform="translate(300 200)">
+          <path class="arRays" fill="#f6b40e" stroke="#c98a00" stroke-width="1.2" stroke-linejoin="round" d="M49.9 -3.5L118.0 0.0L49.9 3.5ZM49.5 7.3L90.2 17.9L48.5 12.2ZM47.4 15.9L109.0 45.2L44.7 22.3ZM42.9 25.7L76.5 51.1L40.1 29.8ZM37.7 32.8L83.4 83.4L32.8 37.7ZM29.8 40.1L51.1 76.5L25.7 42.9ZM22.3 44.7L45.2 109.0L15.9 47.4ZM12.2 48.5L17.9 90.2L7.3 49.5ZM3.5 49.9L0.0 118.0L-3.5 49.9ZM-7.3 49.5L-17.9 90.2L-12.2 48.5ZM-15.9 47.4L-45.2 109.0L-22.3 44.7ZM-25.7 42.9L-51.1 76.5L-29.8 40.1ZM-32.8 37.7L-83.4 83.4L-37.7 32.8ZM-40.1 29.8L-76.5 51.1L-42.9 25.7ZM-44.7 22.3L-109.0 45.2L-47.4 15.9ZM-48.5 12.2L-90.2 17.9L-49.5 7.3ZM-49.9 3.5L-118.0 0.0L-49.9 -3.5ZM-49.5 -7.3L-90.2 -17.9L-48.5 -12.2ZM-47.4 -15.9L-109.0 -45.2L-44.7 -22.3ZM-42.9 -25.7L-76.5 -51.1L-40.1 -29.8ZM-37.7 -32.8L-83.4 -83.4L-32.8 -37.7ZM-29.8 -40.1L-51.1 -76.5L-25.7 -42.9ZM-22.3 -44.7L-45.2 -109.0L-15.9 -47.4ZM-12.2 -48.5L-17.9 -90.2L-7.3 -49.5ZM-3.5 -49.9L-0.0 -118.0L3.5 -49.9ZM7.3 -49.5L17.9 -90.2L12.2 -48.5ZM15.9 -47.4L45.2 -109.0L22.3 -44.7ZM25.7 -42.9L51.1 -76.5L29.8 -40.1ZM32.8 -37.7L83.4 -83.4L37.7 -32.8ZM40.1 -29.8L76.5 -51.1L42.9 -25.7ZM44.7 -22.3L109.0 -45.2L47.4 -15.9ZM48.5 -12.2L90.2 -17.9L49.5 -7.3Z"/>
+          <circle r="46" fill="url(#arSun)" stroke="#c98a00" stroke-width="2"/>
+        </g>
+        <g class="arNotes" fill="#1f3b63" opacity=".85">
+          <text x="70" y="105" font-size="54">♪</text><text x="500" y="320" font-size="58">♫</text>
+          <text x="485" y="110" font-size="40">♩</text><text x="95" y="330" font-size="46">♬</text>
+        </g>
+      </svg>
+    </div>
+    <details class="card help" id="help" open>
+      <summary><span class="ico">💡</span> <span data-i="helpTitle"></span></summary>
+      <ol id="helpSteps"></ol>
+    </details>
+  </div>
+
+  <section class="card">
+    <h2><b>1</b><span data-i="sStyle"></span></h2>
+    <div id="styles" class="styles"></div>
+    <div id="variants" class="variants"></div>
+  </section>
+
+  <section class="card">
+    <h2><b>2</b><span data-i="sKeyTempo"></span></h2>
+    <div class="grid4">
+      <label><span data-i="key"></span><select id="key"></select></label>
+      <label><span data-i="mode"></span><select id="mode"><option value="major" data-i="major"></option><option value="minor" data-i="minor"></option></select></label>
+      <label><span data-i="bars"></span><select id="bars"><option>4</option><option selected>8</option><option>12</option><option>16</option><option>24</option><option>32</option></select></label>
+      <label><span data-i="meter"></span><div class="badge" id="meterBadge">6/8</div></label>
+    </div>
+    <div class="tempo">
+      <label for="bpm"><span data-i="tempo"></span>: <strong id="bpmVal">110</strong> BPM</label>
+      <div class="tempoRow">
+        <button type="button" class="mini" id="bpmDown" aria-label="-">−</button>
+        <input type="range" id="bpm" min="50" max="200" value="110">
+        <button type="button" class="mini" id="bpmUp" aria-label="+">+</button>
+        <button type="button" class="ghost" id="bpmReset" data-i="styleTempo"></button>
+      </div>
+      <p class="adapt"><span data-i="adaptTitle"></span>: <span id="adaptInfo"></span></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b>3</b><span data-i="sChords"></span></h2>
+    <div class="btnRow">
+      <button type="button" class="ghost" id="styleProg">🔄 <span data-i="styleProg"></span></button>
+      <button type="button" class="ghost" id="randomProg">🎲 <span data-i="randomProg"></span></button>
+    </div>
+    <div id="prog" class="prog"></div>
+    <p class="hint" data-i="chordHint"></p>
+  </section>
+
+  <section class="card">
+    <h2><b>4</b><span data-i="sTracks"></span></h2>
+    <div class="bankRow">
+      <label><span data-i="bank"></span>
+        <select id="bank"><option value="real" data-i="bankReal"></option><option value="xg" data-i="bankXG"></option><option value="synth" data-i="bankSynth"></option></select>
+      </label>
+      <span class="soundStatus" id="soundStatus"></span>
+    </div>
+    <div id="tracks" class="tracks"></div>
+  </section>
+
+  <section class="card rollCard">
+    <div class="rollWrap" id="rollWrap"><canvas id="roll" height="230"></canvas></div>
+  </section>
+
+  <section class="card songCard" id="songCard"></section>
+
+  <section class="card">
+    <h2><b>6</b><span data-i="sExport"></span></h2>
+    <label class="check"><input type="checkbox" id="ending" checked> <span data-i="ending"></span></label>
+    <div class="btnRow">
+      <button type="button" class="primary" id="expMp3">🎧 <span data-i="mp3"></span></button>
+      <button type="button" class="ghost" id="expWav">🎙 <span data-i="wav"></span></button>
+      <button type="button" class="ghost" id="expMidi">🎹 <span data-i="midi"></span></button>
+    </div>
+    <div class="editorBox">
+      <button type="button" class="meloBtn" id="toMelodico">🎤 <span data-i="toMelodico"></span></button>
+      <p class="hint" data-i="toMelodicoHint"></p>
+      <button type="button" class="vozBtn" id="toVoz">🎙 <span data-i="toVoz"></span></button>
+      <p class="hint" data-i="toVozHint"></p>
+      <button type="button" class="editor" id="toEditor">🎼 <span data-i="toEditor"></span></button>
+      <p class="hint" data-i="toEditorHint"></p>
+    </div>
+    <div class="progress" id="progress" hidden><div class="pbar"><i id="progBar"></i></div><span id="progText"></span></div>
+    <div class="result" id="result" hidden>
+      <div class="resName">✅ <span id="resName"></span></div>
+      <audio id="resAudio" controls preload="auto"></audio>
+      <div class="btnRow">
+        <button type="button" class="primary" id="resDownload">⬇ <span data-i="download"></span></button>
+        <button type="button" class="share" id="resShare">📤 <span data-i="share"></span></button>
+      </div>
+      <p class="hint" id="resHint" hidden></p>
+    </div>
+  </section>
+
+  <section class="card drawCard" id="drawCard">
+    <h2><b>✏️</b><span data-i="dTitle"></span></h2>
+    <p class="hint" data-i="dHint"></p>
+    <div class="dParts" id="dParts"></div>
+    <div class="dControls">
+      <label><span data-i="dBars"></span><select id="dBars"><option>4</option><option>8</option><option>12</option><option>16</option></select></label>
+      <label><span data-i="dLen"></span><select id="dLen"></select></label>
+      <label><span data-i="instrument"></span><select id="dInst"></select></label>
+    </div>
+    <div class="btnRow dTools">
+      <button type="button" class="ghost dtool" data-tool="pen">✏️ <span data-i="dPen"></span></button>
+      <button type="button" class="ghost dtool" data-tool="erase">🧽 <span data-i="dErase"></span></button>
+      <button type="button" class="ghost dtool" data-tool="move">✋ <span data-i="dMove"></span></button>
+      <button type="button" class="ghost" id="dUndoBtn">↩ <span data-i="dUndo"></span></button>
+      <button type="button" class="ghost" id="dClear">🗑 <span data-i="dClear"></span></button>
+      <button type="button" class="ghost" id="dImport">📥 <span data-i="dImport"></span></button>
+    </div>
+    <div class="dWrap"><canvas id="dKeys"></canvas><div class="dScroll"><canvas id="dGrid"></canvas></div></div>
+    <div class="dBar" id="dBar">
+      <button type="button" class="ghost" id="dLeft" aria-label="◀">◀</button>
+      <input type="range" id="dPos" min="0" max="1000" value="0" aria-label="posición">
+      <button type="button" class="ghost" id="dRight" aria-label="▶">▶</button>
+      <span class="dPosTxt" id="dPosTxt"></span>
+    </div>
+    <div class="btnRow">
+      <button type="button" class="primary" id="dPlayBtn"></button>
+      <button type="button" class="magicBtn" id="dAdapt">🪄 <span data-i="dAdapt"></span></button>
+      <button type="button" class="ghost" id="dMp3">🎧 <span data-i="dMp3"></span></button>
+      <button type="button" class="ghost" id="dMidi">🎹 <span data-i="dMidi"></span></button>
+    </div>
+    <div class="dUnify">
+      <button type="button" class="tmagic" id="dUnifyBtn">🧩 <span data-i="dUnify"></span></button>
+      <p class="hint" data-i="dUnifyHint"></p>
+    </div>
+    <p class="hint dStatus" id="dStatus" hidden></p>
+  </section>
+
+  <footer data-i="footer"></footer>
+</main>
+
+<nav class="transport">
+  <button type="button" class="magic" id="magic">🪄 <span data-i="magic"></span></button>
+  <button type="button" class="gen" id="genAll">✨ <span data-i="generateAll"></span></button>
+  <button type="button" class="play" id="play"><span id="playIco">▶</span> <span id="playTxt"></span></button>
+  <button type="button" class="loop on" id="loop" aria-pressed="true">🔁 <span data-i="loop"></span></button>
+</nav>
+
+<dialog id="chordDlg">
+  <form method="dialog">
+    <h3 id="chordDlgTitle"></h3>
+    <div id="chordOpts" class="chordOpts"></div>
+    <button class="ghost" value="cancel">✕</button>
+  </form>
+</dialog>
+
+<script src="data.js?v=20261205m"></script>
+<script src="variants.js?v=20261205m"></script>
+<script src="argentino.js?v=20261220a"></script>
+<script src="jamthemes.js?v=20261205m-rosa-turca"></script>
+<script src="samples/bank.js?v=20261205m"></script>
+<script src="samples/xg/bank.js?v=20261205m"></script>
+<script src="engine.js?v=20261205m"></script>
+<script src="app.js?v=20261220ar"></script>
+<script src="arranger.js?v=20261220ar"></script>
+<script src="draw.js?v=20261205m"></script>
+<script src="menu.js?v=3" defer></script>
+</body>
+</html>

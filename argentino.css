@@ -1,0 +1,7 @@
+/* Compositor argentino: cartel con el sol y los colores celeste y blanco */
+.arBanner{display:block;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.26);line-height:0}
+.arBanner svg{display:block;width:100%;height:auto}
+.arBanner .arRays{transform-box:fill-box;transform-origin:center;animation:arSpin 90s linear infinite}
+@keyframes arSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.arBanner .arRays{animation:none}}
+@media(max-width:720px){.arBanner{max-width:560px;justify-self:center}}

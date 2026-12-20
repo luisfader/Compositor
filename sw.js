@@ -9,12 +9,12 @@
      se usan; después funcionan sin internet.
    Al cambiar archivos importantes, subí VERSION.
    ========================================================= */
-const VERSION='gc-20261209a';
+const VERSION='gc-20261220ar';
 const SHELL='shell-'+VERSION, RUNTIME='runtime-'+VERSION, MEDIA='media-v1';
 const PRECACHE=[
-  './','index.html','jam.html','melodico.html','voz.html','box.html','caja.html','piano.html',
-  'styles.css','jam.css','melodico.css','voz.css','box.css','caja.css','piano.css',
-  'menu.js','app.js','arranger.js','draw.js','engine.js','data.js','variants.js','jamthemes.js',
+  './','index.html','argentino.html','jam.html','melodico.html','voz.html','box.html','caja.html','piano.html',
+  'styles.css','argentino.css','jam.css','melodico.css','voz.css','box.css','caja.css','piano.css',
+  'menu.js','app.js','argentino.js','arranger.js','draw.js','engine.js','data.js','variants.js','jamthemes.js',
   'jam.js','melodico.js','voz.js','box.js','caja.js','piano.js',
   'samples/bank.js','samples/xg/bank.js','vendor/lame.min.js',
   'manifest.webmanifest','assets/logo-compositor.png','assets/app/icon-192.png','assets/app/icon-512.png'

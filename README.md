@@ -10,7 +10,7 @@ Español y ruso.
 
 ## Menú lateral (☰)
 En todas las páginas, el botón **☰** de arriba a la izquierda abre una barra lateral con todas las aplicaciones en orden:
-1. Gran Compositor · 2. Jam (con los Jams temáticos) · 3. Melódico · 4. Estudio de voz · 5. Bit-box · 6. Caja musical · 7. Aprendé piano.
+1. Gran Compositor · 2. Compositor argentino · 3. Jam (con los Jams temáticos) · 4. Melódico · 5. Estudio de voz · 6. Bit-box · 7. Caja musical · 8. Aprendé piano.
 Se cierra con ×, tocando afuera, deslizando a la izquierda o con Esc. Sigue el idioma de la página. Está en `menu.js`.
 
 ## App para el celular (PWA)
@@ -23,6 +23,18 @@ Archivos: `manifest.webmanifest`, `sw.js` (subí `VERSION` al cambiar archivos) 
 Bossa Nova · Reggaetón · Reggaetón italiano romántico · Tango · Electro tango ·
 Cumbia tropical argentina · Cumbia villera · Cuarteto argentino · Lo-fi · Rock nacional argentino · Rock ruso · Etno-rock ruso · Rock ruso misterioso (Северный ветер) · Nu metal · Chillstep · Melodic dubstep · Волны любви (Onde d'amore) · Волны любви 2, 3 y 4 · Предчувствие · Rap misterioso · Rap misterioso 2 (Волны любви) ·
 Tonada mendocina · Flamenco · Celta · Música tradicional rusa · Serbia · Fado portugués · Música medieval florentina · Mistero veneziano (Amore lunare) · Nu misterio turco · Pop turco · Arabesk turco · Rock finlandés · Rock noruego · Música andina · Ska español · Chacarera argentina · Popsa (pop ruso) · Pop oscuro francés
+
+## Compositor argentino (`argentino.html`)
+**ES** — Página aparte, igual al Gran Compositor pero solo con **ritmos argentinos** (19):
+Tango · Milonga · Vals criollo · Electro tango · Chacarera · Zamba · Malambo · Gato cuyano · Cueca cuyana · Tonada mendocina ·
+Carnavalito · Bailecito · Música andina del norte · Chamamé · Rasguido doble · Cumbia tropical · Cumbia villera · Cuarteto · Rock nacional.
+- Nuevos: **zamba, gato cuyano, cueca cuyana, malambo, bailecito, carnavalito, chamamé, rasguido doble, milonga y vals criollo**, cada uno con 4 variantes (artistas inventados).
+- Los ritmos en 6/8 se tocan en tresillos (la cueca y el chamamé con la sesquiáltera 6/8–3/4); el vals criollo, en 3/4. El recuadro «Compás» muestra el compás de cada ritmo.
+- 🪄 Magia mezcla solo ritmos argentinos. Guarda su propio estado (`lfar_state`, `lfar_song`), así no pisa lo que tenés en el Gran Compositor.
+- Archivos: `argentino.html`, `argentino.js` (estilos, variantes y textos), `argentino.css`. Usa `app.js`, `engine.js` y el resto igual que `index.html`.
+- Idiomas: español y ruso.
+
+**RU** — Отдельная страница только с **аргентинскими ритмами** (19): танго, милонга, креольский вальс, чакарера, самба, маламбо, гато, куэка, тонада, карнавалито, байлесито, чамаме, расгидо добле, кумбия, куартето и аргентинский рок.
 
 ## Variantes de cada estilo
 Cada estilo tiene **al menos 4 variantes**, cada una con el carácter de una corriente del estilo

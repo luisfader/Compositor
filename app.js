@@ -7,7 +7,9 @@ const TRACKS=['melody','comp','bass','drums'];
 const COLORS={melody:'#f2c14e',comp:'#7cc6fe',bass:'#ff7a90',drums:'#9be59b'};
 const TRACK_ICONS={melody:'🎵',comp:'🎹',bass:'🎸',drums:'🥁'};
 
-let S=loadState()||defaultState('ondedamore');
+/* otra página (por ejemplo argentino.html) puede usar su propio guardado y estilo inicial */
+const PAGE_KEY=(typeof window!=='undefined'&&window.LF_PAGE_KEY)||'lfgc';
+let S=loadState()||defaultState((typeof window!=='undefined'&&window.LF_DEFAULT_STYLE)||'ondedamore');
 let GEN=null;
 const player=new Player();
 
@@ -27,9 +29,9 @@ function defaultState(styleId,keep){
   return s;
 }
 function expandProg(p,bars){const out=[];for(let i=0;i<bars;i++)out.push(p[i%p.length]);return out;}
-function saveState(){try{localStorage.setItem('lfgc_state',JSON.stringify(S));}catch(e){}}
+function saveState(){try{localStorage.setItem(PAGE_KEY+'_state',JSON.stringify(S));}catch(e){}}
 function loadState(){
-  try{const s=JSON.parse(localStorage.getItem('lfgc_state'));if(s&&s.tracks&&s.prog&&validStyle(s.style)){
+  try{const s=JSON.parse(localStorage.getItem(PAGE_KEY+'_state'));if(s&&s.tracks&&s.prog&&validStyle(s.style)){
     if(!s.bank)s.bank='real';
     if(!s.tracks.drums.kit)s.tracks.drums.kit=KIT_DEFAULT[styleById(s.style).kit]||'synth';
     for(const t of ['melody','comp'])if(!MELODIC.includes(s.tracks[t].inst))s.tracks[t].inst='piano';
